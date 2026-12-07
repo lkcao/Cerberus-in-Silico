@@ -169,6 +169,10 @@ install.sh
 - The script that matches the methods in the code to reference cards covers Python, R and Stata. For SPSS and SAS the reviewer selects the cards itself.
 - Support for Gemini CLI follows its documented command line and has not been run by the authors.
 
+## Licence
+
+The original material in this repository (the skill, its scripts and prompts, the documentation, the principle cards, the self-test examples and the notes under `design_literature/`) is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/); the full text is in [`LICENSE`](LICENSE). You may install it, run it on your own work, and share unmodified copies with attribution, for non-commercial purposes. You may adapt it for your own use; adapted versions may not be distributed. The licence does not cover third-party material, which is described in the next section.
+
 ## Third-party material and removal
 
 The principle cards quote textbooks briefly, with full attribution. The works under `reference_books/md/` are distributed under their own open licences ([`NOTICE.md`](reference_books/md/NOTICE.md)). `design_literature/` contains our notes on published papers and links to them, not the papers. No ownership of third-party work is claimed.
