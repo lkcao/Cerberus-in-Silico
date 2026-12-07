@@ -41,8 +41,16 @@ system_track() {
              else echo "  Python: NOT FOUND. TELL THE USER: install Python 3.9 or newer from python.org, tick \"Add python.exe to PATH\" in the installer, restart Claude Code, and say \"set up cerberus\" again. Stop here until that is done."; fi
              echo "  Run every script with the Bash tool (Git Bash), never with PowerShell."
              echo "  AFTER the three steps below and before  setup.sh done , run:  bash $SK/scripts/selftest.sh check"
-             echo "  (about a minute, no AI used). CHECK PASSED: go on. CHECK FAILED: show the user the lines it prints, say that"
-             echo "  Windows support is experimental, and ask them to report it at https://github.com/lkcao/Cerberus-in-Silico/issues";;
+             echo "  (about a minute, no AI used). CHECK PASSED: go on. CHECK FAILED: show the user the lines it prints and say that"
+             echo "  Windows support is experimental. Then offer the other route, WSL (Linux inside Windows):"
+             if command -v wsl.exe > /dev/null 2>&1 && wsl.exe -e true > /dev/null 2>&1; then
+               echo "  WSL is present on this computer. TELL THE USER: open the WSL terminal (Start menu: Ubuntu), install Claude Code there,"
+               echo "  run the install line of the README there, and say \"set up cerberus\" in that Claude Code. Cerberus then runs as on Linux."
+             else
+               echo "  WSL is not installed here. TELL THE USER it can be installed (PowerShell as administrator:  wsl --install ), after which"
+               echo "  Claude Code and Cerberus are installed inside it as on Linux; or they can report the failure and wait for a correction."
+             fi
+             echo "  Either way, ask them to report what the check printed at https://github.com/lkcao/Cerberus-in-Silico/issues";;
     *)       echo "== System: $(uname -s). Track: none. This system is not supported (macOS, Linux, and Windows with Git Bash are)."
              echo "  TELL THE USER that, and stop."; exit 1;;
   esac; }
@@ -129,7 +137,7 @@ TXT
   deps)
     base=$(base_python) || { echo "Python 3.9 or newer was not found: install it from python.org (on Windows, tick \"Add python.exe to PATH\" in the installer)"; exit 1; }
     "$base" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || { echo "Python 3.9+ is needed ($base is $("$base" --version 2>&1))"; exit 1; }
-    venv_python "$VENV" > /dev/null || "$base" -m venv "$VENV" || { echo "could not create $VENV"; exit 1; }; VPY=$(venv_python "$VENV") || { echo "could not create $VENV"; exit 1; }
+    venv_python "$VENV" > /dev/null || "$base" -m venv "$VENV" || { echo "could not create $VENV$([ $SYSTEM = linux ] || [ $SYSTEM = wsl ] && echo ' (on Ubuntu or Debian the venv module is a separate package: sudo apt install python3-venv)')"; exit 1; }; VPY=$(venv_python "$VENV") || { echo "could not create $VENV"; exit 1; }
     "$VPY" -m pip -q install --upgrade pip > /dev/null 2>&1
     "$VPY" -m pip -q install python-docx pyflakes pymupdf pandas || { echo "pip failed for the pipeline's packages (python-docx, pyflakes, PyMuPDF, pandas)"; exit 1; }
     "$VPY" -m pip -q install openpyxl pyarrow pyreadstat || echo "note: openpyxl / pyarrow / pyreadstat not installed; the data profile then skips Excel, Parquet and SPSS files"
