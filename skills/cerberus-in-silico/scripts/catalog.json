@@ -1,0 +1,1171 @@
+{
+ "about": "Catalog of reference books and official documentation for the Cerberus library. tier: open = an open licence is stated on the source page; free = offered free of charge by the authors, publisher or vendor with rights reserved (for the user's own use; not redistributed); subscription = not free. shipped = true marks the entries whose section files are distributed with the repository: open licences that allow adapted copies to be redistributed (CC BY, CC BY-SA, CC BY-NC-SA, BSD, MIT, PSF, the R manuals' permission notice). Entries under a no-derivatives licence (CC BY-ND, CC BY-NC-ND) and all free and subscription entries are not shipped: `booklib.py fetch <ID>` downloads them from the URL below to the user's own machine and splits them into section files.",
+ "checked": "2026-12-06",
+ "books": [
+  {
+   "id": "ESL",
+   "stem": "stat_ESL_Hastie_Tibshirani_Friedman_2009",
+   "cite": "Hastie, Tibshirani & Friedman (2009) The Elements of Statistical Learning, 2nd ed., Springer",
+   "url": "https://hastie.su.domains/Papers/ESLII.pdf",
+   "page": "https://hastie.su.domains/ElemStatLearn/",
+   "license": "free PDF offered by the authors with the publisher's agreement",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "ml",
+    "stats"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ISLP",
+   "stem": "stat_ISLP_James_etal_2023",
+   "cite": "James, Witten, Hastie, Tibshirani & Taylor (2023) An Introduction to Statistical Learning with Applications in Python, Springer",
+   "url": null,
+   "page": "https://www.statlearning.com/",
+   "license": "free PDF offered by the authors with the publisher's agreement",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "ml",
+    "stats"
+   ],
+   "note": ""
+  },
+  {
+   "id": "AoS",
+   "stem": "stat_Wasserman_AllOfStatistics_2004",
+   "cite": "Wasserman (2004) All of Statistics, Springer",
+   "url": null,
+   "page": "https://link.springer.com/book/10.1007/978-0-387-21736-9",
+   "license": "not free: needs a library subscription",
+   "tier": "subscription",
+   "kind": "book",
+   "fields": [
+    "stats"
+   ],
+   "note": ""
+  },
+  {
+   "id": "TSH",
+   "stem": "stat_LehmannRomano_TestingStatisticalHypotheses_2022",
+   "cite": "Lehmann & Romano (2022) Testing Statistical Hypotheses, 4th ed., Springer",
+   "url": null,
+   "page": "https://link.springer.com/book/10.1007/978-3-030-70578-7",
+   "license": "not free: needs a library subscription",
+   "tier": "subscription",
+   "kind": "book",
+   "fields": [
+    "stats"
+   ],
+   "note": ""
+  },
+  {
+   "id": "BDA3",
+   "stem": "stat_BDA3_Gelman_etal_2013",
+   "cite": "Gelman, Carlin, Stern, Dunson, Vehtari & Rubin (2013) Bayesian Data Analysis, 3rd ed., CRC",
+   "url": "https://sites.stat.columbia.edu/gelman/book/BDA3.pdf",
+   "page": "https://sites.stat.columbia.edu/gelman/book/",
+   "license": "free PDF from the authors, \"for non-commercial purposes only\"",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "bayes"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ROS",
+   "stem": "stat_ROS_Gelman_Hill_Vehtari_2020",
+   "cite": "Gelman, Hill & Vehtari (2020) Regression and Other Stories, Cambridge UP",
+   "url": "https://users.aalto.fi/~ave/ROS.pdf",
+   "page": "https://avehtari.github.io/ROS-Examples/",
+   "license": "free PDF for personal use, by agreement with the publisher",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "stats",
+    "bayes",
+    "causal",
+    "health"
+   ],
+   "note": ""
+  },
+  {
+   "id": "RMS",
+   "stem": "stat_Harrell_RegressionModelingStrategies_2015",
+   "cite": "Harrell (2015) Regression Modeling Strategies, 2nd ed., Springer",
+   "url": null,
+   "page": "https://link.springer.com/book/10.1007/978-3-319-19425-7",
+   "license": "not free: needs a library subscription (the author's free course notes are at hbiostat.org/rmsc)",
+   "tier": "subscription",
+   "kind": "book",
+   "fields": [
+    "stats",
+    "health"
+   ],
+   "note": ""
+  },
+  {
+   "id": "WhatIf",
+   "stem": "causal_HernanRobins_WhatIf_2026",
+   "cite": "Hernan & Robins, Causal Inference: What If, Chapman & Hall/CRC (author edition)",
+   "url": null,
+   "page": "https://miguelhernan.org/whatifbook",
+   "license": "free PDF offered by the authors",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "causal",
+    "health"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Ding",
+   "stem": "causal_Ding_FirstCourseCausalInference_2023",
+   "cite": "Ding (2023) A First Course in Causal Inference, arXiv:2305.18793 (CRC 2024)",
+   "url": "https://arxiv.org/pdf/2305.18793",
+   "page": "https://arxiv.org/abs/2305.18793",
+   "license": "CC BY 4.0",
+   "tier": "open",
+   "kind": "book",
+   "fields": [
+    "causal",
+    "econ"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "ETM",
+   "stem": "econ_DavidsonMacKinnon_ETM_2004",
+   "cite": "Davidson & MacKinnon (2004) Econometric Theory and Methods, Oxford UP",
+   "url": "https://qed.econ.queensu.ca/ETM/ETM-davidson-mackinnon-2021.pdf",
+   "page": "https://qed.econ.queensu.ca/ETM/",
+   "license": "\"freely available for download\", by agreement with the publisher",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "econ"
+   ],
+   "note": ""
+  },
+  {
+   "id": "PRML",
+   "stem": "ml_PRML_Bishop_2006",
+   "cite": "Bishop (2006) Pattern Recognition and Machine Learning, Springer",
+   "url": "https://www.microsoft.com/en-us/research/uploads/prod/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf",
+   "page": "https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/",
+   "license": "free PDF offered by the author's employer",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "ml"
+   ],
+   "note": ""
+  },
+  {
+   "id": "PML1",
+   "stem": "ml_PML1_Murphy_2022",
+   "cite": "Murphy (2022) Probabilistic Machine Learning: An Introduction, MIT Press",
+   "url": "https://github.com/probml/pml-book/releases/latest/download/book1.pdf",
+   "page": "https://probml.github.io/pml-book/book1.html",
+   "license": "CC BY-NC-ND",
+   "tier": "open",
+   "kind": "book",
+   "fields": [
+    "ml",
+    "text"
+   ],
+   "note": ""
+  },
+  {
+   "id": "PML2",
+   "stem": "ml_PML2_Murphy_2023",
+   "cite": "Murphy (2023) Probabilistic Machine Learning: Advanced Topics, MIT Press",
+   "url": "https://github.com/probml/pml2-book/releases/latest/download/book2.pdf",
+   "page": "https://probml.github.io/pml-book/book2.html",
+   "license": "CC BY-NC-ND",
+   "tier": "open",
+   "kind": "book",
+   "fields": [
+    "ml",
+    "bayes"
+   ],
+   "note": ""
+  },
+  {
+   "id": "FoML",
+   "stem": "ml_FoML_Mohri_etal_2018",
+   "cite": "Mohri, Rostamizadeh & Talwalkar (2018) Foundations of Machine Learning, 2nd ed., MIT Press",
+   "url": null,
+   "page": "https://cs.nyu.edu/~mohri/mlbook/",
+   "license": "MIT Press open access, non-commercial",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "ml"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Kolaczyk",
+   "stem": "net_Kolaczyk_StatAnalysisNetworkData_2009",
+   "cite": "Kolaczyk (2009) Statistical Analysis of Network Data, Springer",
+   "url": null,
+   "page": "https://link.springer.com/book/10.1007/978-0-387-88146-1",
+   "license": "not free: needs a library subscription",
+   "tier": "subscription",
+   "kind": "book",
+   "fields": [
+    "networks"
+   ],
+   "note": ""
+  },
+  {
+   "id": "NCM",
+   "stem": "net_NCM_Easley_Kleinberg_2010",
+   "cite": "Easley & Kleinberg (2010) Networks, Crowds, and Markets, Cambridge UP",
+   "url": "https://www.cs.cornell.edu/home/kleinber/networks-book/networks-book.pdf",
+   "page": "https://www.cs.cornell.edu/home/kleinber/networks-book/",
+   "license": "complete pre-publication draft offered by the authors",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "networks"
+   ],
+   "note": ""
+  },
+  {
+   "id": "HR",
+   "stem": "net_Hanneman_Riddle_SocialNetworkMethods_2005",
+   "cite": "Hanneman & Riddle (2005) Introduction to Social Network Methods, UC Riverside",
+   "url": "https://faculty.ucr.edu/~hanneman/nettext/Introduction_to_Social_Network_Methods.pdf",
+   "page": "https://faculty.ucr.edu/~hanneman/nettext/",
+   "license": "published online by the authors as a free text",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "networks"
+   ],
+   "note": ""
+  },
+  {
+   "id": "DiDGuide",
+   "stem": "causal_Baker_etal_DiDPractitionersGuide_2025",
+   "cite": "Baker, Callaway, Cunningham, Goodman-Bacon & Sant'Anna (2025) Difference-in-Differences Designs: A Practitioner's Guide, arXiv:2503.13323",
+   "url": "https://arxiv.org/pdf/2503.13323",
+   "page": "https://arxiv.org/abs/2503.13323",
+   "license": "CC BY-NC-ND 4.0",
+   "tier": "open",
+   "kind": "guide",
+   "fields": [
+    "causal",
+    "econ"
+   ],
+   "note": "modern difference-in-differences"
+  },
+  {
+   "id": "RDExt",
+   "stem": "causal_Cattaneo_Idrobo_Titiunik_RDExtensions_2023",
+   "cite": "Cattaneo, Idrobo & Titiunik (2023) A Practical Introduction to Regression Discontinuity Designs: Extensions, arXiv:2301.08958",
+   "url": "https://arxiv.org/pdf/2301.08958",
+   "page": "https://arxiv.org/abs/2301.08958",
+   "license": "CC BY 4.0",
+   "tier": "open",
+   "kind": "guide",
+   "fields": [
+    "causal",
+    "econ"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "DRReview",
+   "stem": "causal_Kennedy_DoublyRobustReview_2022",
+   "cite": "Kennedy (2022) Semiparametric doubly robust targeted double machine learning: a review, arXiv:2203.06469",
+   "url": "https://arxiv.org/pdf/2203.06469",
+   "page": "https://arxiv.org/abs/2203.06469",
+   "license": "CC BY 4.0",
+   "tier": "open",
+   "kind": "guide",
+   "fields": [
+    "causal",
+    "ml"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "ECI",
+   "stem": "causal_Peters_Janzing_Scholkopf_ElementsCausalInference_2017",
+   "cite": "Peters, Janzing & Scholkopf (2017) Elements of Causal Inference, MIT Press",
+   "url": "https://library.oapen.org/bitstream/20.500.12657/26040/1/11283.pdf",
+   "page": "https://library.oapen.org/handle/20.500.12657/26040",
+   "license": "CC BY-NC-ND 4.0",
+   "tier": "open",
+   "kind": "book",
+   "fields": [
+    "causal",
+    "ml"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ITER",
+   "stem": "econ_Hanck_etal_IntroEconometricsWithR_2024",
+   "cite": "Hanck, Arnold, Gerber & Schmelzer, Introduction to Econometrics with R, University of Duisburg-Essen",
+   "url": "https://www.econometrics-with-r.org/ITER.pdf",
+   "page": "https://www.econometrics-with-r.org/",
+   "license": "CC BY-NC-SA 4.0",
+   "tier": "open",
+   "kind": "book",
+   "fields": [
+    "econ",
+    "stats"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "Lakens",
+   "stem": "stat_Lakens_ImprovingYourStatisticalInferences_2022",
+   "cite": "Lakens (2022) Improving Your Statistical Inferences",
+   "url": "https://lakens.github.io/statistical_inferences/Improving-Your-Statistical-Inferences.pdf",
+   "page": "https://lakens.github.io/statistical_inferences/",
+   "license": "CC BY-NC-SA 4.0",
+   "tier": "open",
+   "kind": "book",
+   "fields": [
+    "stats",
+    "health",
+    "psych"
+   ],
+   "note": "p-values, power, multiple testing, equivalence",
+   "shipped": true
+  },
+  {
+   "id": "StanUG",
+   "stem": "stat_StanUsersGuide_2_40",
+   "cite": "Stan Development Team, Stan User's Guide, version 2.40",
+   "url": "https://mc-stan.org/docs/2_40/stan-users-guide-2_40.pdf",
+   "page": "https://mc-stan.org/docs/stan-users-guide/",
+   "license": "CC BY-ND 4.0",
+   "tier": "open",
+   "kind": "docs",
+   "fields": [
+    "bayes"
+   ],
+   "note": ""
+  },
+  {
+   "id": "PPA",
+   "stem": "ml_Hardt_Recht_PatternsPredictionsActions_2022",
+   "cite": "Hardt & Recht (2022) Patterns, Predictions, and Actions, Princeton UP",
+   "url": "https://mlstory.org/pdf/patterns.pdf",
+   "page": "https://mlstory.org/",
+   "license": "CC BY-NC-ND 4.0",
+   "tier": "open",
+   "kind": "book",
+   "fields": [
+    "ml",
+    "causal"
+   ],
+   "note": ""
+  },
+  {
+   "id": "FairML",
+   "stem": "ml_Barocas_Hardt_Narayanan_FairnessAndML_2023",
+   "cite": "Barocas, Hardt & Narayanan (2023) Fairness and Machine Learning, MIT Press",
+   "url": "https://fairmlbook.org/pdf/fairmlbook.pdf",
+   "page": "https://fairmlbook.org/",
+   "license": "CC BY-NC-ND 4.0",
+   "tier": "open",
+   "kind": "book",
+   "fields": [
+    "ml"
+   ],
+   "note": ""
+  },
+  {
+   "id": "EisNLP",
+   "stem": "text_Eisenstein_NaturalLanguageProcessing_2018",
+   "cite": "Eisenstein (2018) Natural Language Processing (notes; MIT Press 2019)",
+   "url": "https://raw.githubusercontent.com/jacobeisenstein/gt-nlp-class/master/notes/eisenstein-nlp-notes.pdf",
+   "page": "https://github.com/jacobeisenstein/gt-nlp-class/tree/master/notes",
+   "license": "CC BY-NC-ND",
+   "tier": "open",
+   "kind": "book",
+   "fields": [
+    "text",
+    "ml"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Atlas",
+   "stem": "net_Coscia_AtlasForTheAspiringNetworkScientist_2021",
+   "cite": "Coscia (2021) The Atlas for the Aspiring Network Scientist, arXiv:2101.00863",
+   "url": "https://arxiv.org/pdf/2101.00863",
+   "page": "https://arxiv.org/abs/2101.00863",
+   "license": "CC BY 4.0",
+   "tier": "open",
+   "kind": "book",
+   "fields": [
+    "networks"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "JSSsandwich",
+   "stem": "stat_Zeileis_Koll_Graham_ClusteredCovariancesSandwich_2020",
+   "cite": "Zeileis, Koll & Graham (2020) Various Versatile Variances: An Object-Oriented Implementation of Clustered Covariances in R, Journal of Statistical Software 95(1)",
+   "url": "https://www.jstatsoft.org/index.php/jss/article/download/v095i01/1379",
+   "page": "https://www.jstatsoft.org/article/view/v095i01",
+   "license": "CC BY",
+   "tier": "open",
+   "kind": "guide",
+   "fields": [
+    "econ",
+    "stats"
+   ],
+   "note": "clustered standard errors",
+   "shipped": true
+  },
+  {
+   "id": "JSSmice",
+   "stem": "stat_vanBuuren_GroothuisOudshoorn_mice_2011",
+   "cite": "van Buuren & Groothuis-Oudshoorn (2011) mice: Multivariate Imputation by Chained Equations in R, Journal of Statistical Software 45(3)",
+   "url": "https://www.jstatsoft.org/index.php/jss/article/download/v045i03/550",
+   "page": "https://www.jstatsoft.org/article/view/v045i03",
+   "license": "CC BY",
+   "tier": "open",
+   "kind": "guide",
+   "fields": [
+    "stats",
+    "health"
+   ],
+   "note": "multiple imputation",
+   "shipped": true
+  },
+  {
+   "id": "JSSlme4",
+   "stem": "stat_Bates_etal_lme4_2015",
+   "cite": "Bates, Machler, Bolker & Walker (2015) Fitting Linear Mixed-Effects Models Using lme4, Journal of Statistical Software 67(1)",
+   "url": "https://www.jstatsoft.org/index.php/jss/article/download/v067i01/946",
+   "page": "https://www.jstatsoft.org/article/view/v067i01",
+   "license": "CC BY",
+   "tier": "open",
+   "kind": "guide",
+   "fields": [
+    "stats",
+    "bayes",
+    "psych"
+   ],
+   "note": "mixed models",
+   "shipped": true
+  },
+  {
+   "id": "JSSergm",
+   "stem": "net_Hunter_etal_ergm_2008",
+   "cite": "Hunter, Handcock, Butts, Goodreau & Morris (2008) ergm: A Package to Fit, Simulate and Diagnose Exponential-Family Models for Networks, Journal of Statistical Software 24(3)",
+   "url": "https://www.jstatsoft.org/index.php/jss/article/download/v024i03/218",
+   "page": "https://www.jstatsoft.org/article/view/v024i03",
+   "license": "CC BY",
+   "tier": "open",
+   "kind": "guide",
+   "fields": [
+    "networks"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "JSSmatchit",
+   "stem": "causal_Ho_Imai_King_Stuart_MatchIt_2011",
+   "cite": "Ho, Imai, King & Stuart (2011) MatchIt: Nonparametric Preprocessing for Parametric Causal Inference, Journal of Statistical Software 42(8)",
+   "url": "https://www.jstatsoft.org/index.php/jss/article/download/v042i08/505",
+   "page": "https://www.jstatsoft.org/article/view/v042i08",
+   "license": "CC BY",
+   "tier": "open",
+   "kind": "guide",
+   "fields": [
+    "causal"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "Rintro",
+   "stem": "doc_R_AnIntroductionToR",
+   "cite": "R Core Team, An Introduction to R (R manual)",
+   "url": "https://cran.r-project.org/doc/manuals/r-release/R-intro.pdf",
+   "page": "https://cran.r-project.org/manuals.html",
+   "license": "R manuals' permission notice (modified versions permitted under the same notice)",
+   "tier": "open",
+   "kind": "docs",
+   "fields": [
+    "lang-r"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "Rlang",
+   "stem": "doc_R_LanguageDefinition",
+   "cite": "R Core Team, R Language Definition (R manual)",
+   "url": "https://cran.r-project.org/doc/manuals/r-release/R-lang.pdf",
+   "page": "https://cran.r-project.org/manuals.html",
+   "license": "R manuals' permission notice (modified versions permitted under the same notice)",
+   "tier": "open",
+   "kind": "docs",
+   "fields": [
+    "lang-r"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "Rdata",
+   "stem": "doc_R_DataImportExport",
+   "cite": "R Core Team, R Data Import/Export (R manual)",
+   "url": "https://cran.r-project.org/doc/manuals/r-release/R-data.pdf",
+   "page": "https://cran.r-project.org/manuals.html",
+   "license": "R manuals' permission notice (modified versions permitted under the same notice)",
+   "tier": "open",
+   "kind": "docs",
+   "fields": [
+    "lang-r"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "StataU",
+   "stem": "doc_Stata_UsersGuide",
+   "cite": "StataCorp, Stata User's Guide [U]",
+   "url": "https://www.stata.com/manuals/u.pdf",
+   "page": "https://www.stata.com/features/documentation/",
+   "license": "vendor documentation, free to read and download; copyright StataCorp",
+   "tier": "free",
+   "kind": "docs",
+   "fields": [
+    "lang-stata"
+   ],
+   "note": ""
+  },
+  {
+   "id": "StataD",
+   "stem": "doc_Stata_DataManagement",
+   "cite": "StataCorp, Stata Data Management Reference Manual [D]",
+   "url": "https://www.stata.com/manuals/d.pdf",
+   "page": "https://www.stata.com/features/documentation/",
+   "license": "vendor documentation, free to read and download; copyright StataCorp",
+   "tier": "free",
+   "kind": "docs",
+   "fields": [
+    "lang-stata"
+   ],
+   "note": ""
+  },
+  {
+   "id": "StataR",
+   "stem": "doc_Stata_BaseReference",
+   "cite": "StataCorp, Stata Base Reference Manual [R]",
+   "url": "https://www.stata.com/manuals/r.pdf",
+   "page": "https://www.stata.com/features/documentation/",
+   "license": "vendor documentation, free to read and download; copyright StataCorp",
+   "tier": "free",
+   "kind": "docs",
+   "fields": [
+    "lang-stata"
+   ],
+   "note": "31 MB"
+  },
+  {
+   "id": "StataXT",
+   "stem": "doc_Stata_LongitudinalPanel",
+   "cite": "StataCorp, Stata Longitudinal-Data/Panel-Data Reference Manual [XT]",
+   "url": "https://www.stata.com/manuals/xt.pdf",
+   "page": "https://www.stata.com/features/documentation/",
+   "license": "vendor documentation, free to read and download; copyright StataCorp",
+   "tier": "free",
+   "kind": "docs",
+   "fields": [
+    "lang-stata"
+   ],
+   "note": ""
+  },
+  {
+   "id": "StataCausal",
+   "stem": "doc_Stata_CausalInference",
+   "cite": "StataCorp, Stata Causal Inference and Treatment-Effects Estimation Reference Manual [CAUSAL]",
+   "url": "https://www.stata.com/manuals/causal.pdf",
+   "page": "https://www.stata.com/features/documentation/",
+   "license": "vendor documentation, free to read and download; copyright StataCorp",
+   "tier": "free",
+   "kind": "docs",
+   "fields": [
+    "lang-stata"
+   ],
+   "note": ""
+  },
+  {
+   "id": "SPSSSyntax",
+   "stem": "doc_SPSS_CommandSyntaxReference",
+   "cite": "IBM Corp., IBM SPSS Statistics 31 Command Syntax Reference",
+   "url": "",
+   "page": "https://www.ibm.com/docs/en/SSLVMB_31.0.0/pdf/IBM_SPSS_Statistics_Command_Syntax_Reference.pdf",
+   "license": "vendor documentation, free to read and download; copyright IBM Corp.",
+   "tier": "free",
+   "kind": "docs",
+   "fields": [
+    "lang-spss"
+   ],
+   "note": "IBM does not permit automated download: open the link in a browser and save the PDF as instructed."
+  },
+  {
+   "id": "SPSSCore",
+   "stem": "doc_SPSS_CoreSystemUserGuide",
+   "cite": "IBM Corp., IBM SPSS Statistics 31 Core System User's Guide",
+   "url": "",
+   "page": "https://www.ibm.com/docs/en/SSLVMB_31.0.0/pdf/IBM_SPSS_Statistics_Core_System_User_Guide.pdf",
+   "license": "vendor documentation, free to read and download; copyright IBM Corp.",
+   "tier": "free",
+   "kind": "docs",
+   "fields": [
+    "lang-spss"
+   ],
+   "note": "IBM does not permit automated download: open the link in a browser and save the PDF as instructed."
+  },
+  {
+   "id": "SPSSBase",
+   "stem": "doc_SPSS_Base",
+   "cite": "IBM Corp., IBM SPSS Statistics Base 31",
+   "url": "",
+   "page": "https://www.ibm.com/docs/en/SSLVMB_31.0.0/pdf/IBM_SPSS_Statistics_Base.pdf",
+   "license": "vendor documentation, free to read and download; copyright IBM Corp.",
+   "tier": "free",
+   "kind": "docs",
+   "fields": [
+    "lang-spss"
+   ],
+   "note": "IBM does not permit automated download: open the link in a browser and save the PDF as instructed."
+  },
+  {
+   "id": "SPSSAdv",
+   "stem": "doc_SPSS_AdvancedStatistics",
+   "cite": "IBM Corp., IBM SPSS Advanced Statistics 31",
+   "url": "",
+   "page": "https://www.ibm.com/docs/en/SSLVMB_31.0.0/pdf/IBM_SPSS_Advanced_Statistics.pdf",
+   "license": "vendor documentation, free to read and download; copyright IBM Corp.",
+   "tier": "free",
+   "kind": "docs",
+   "fields": [
+    "lang-spss"
+   ],
+   "note": "IBM does not permit automated download: open the link in a browser and save the PDF as instructed."
+  },
+  {
+   "id": "SPSSReg",
+   "stem": "doc_SPSS_Regression",
+   "cite": "IBM Corp., IBM SPSS Regression 31",
+   "url": "",
+   "page": "https://www.ibm.com/docs/en/SSLVMB_31.0.0/pdf/IBM_SPSS_Regression.pdf",
+   "license": "vendor documentation, free to read and download; copyright IBM Corp.",
+   "tier": "free",
+   "kind": "docs",
+   "fields": [
+    "lang-spss"
+   ],
+   "note": "IBM does not permit automated download: open the link in a browser and save the PDF as instructed."
+  },
+  {
+   "id": "SASLang",
+   "stem": "doc_SAS_LanguageConcepts",
+   "cite": "SAS Institute Inc., SAS 9.4 Language Reference: Concepts",
+   "url": "https://documentation.sas.com/api/docsets/lrcon/9.4/content/lrcon.pdf?locale=en",
+   "page": "https://documentation.sas.com/doc/en/lrcon/9.4/titlepage.htm",
+   "license": "vendor documentation, free to read and download; copyright SAS Institute Inc.",
+   "tier": "free",
+   "kind": "docs",
+   "fields": [
+    "lang-sas"
+   ],
+   "note": ""
+  },
+  {
+   "id": "SASProc",
+   "stem": "doc_SAS_BaseProceduresGuide",
+   "cite": "SAS Institute Inc., Base SAS 9.4 Procedures Guide",
+   "url": "https://documentation.sas.com/api/docsets/proc/9.4/content/proc.pdf?locale=en",
+   "page": "https://documentation.sas.com/doc/en/proc/9.4/titlepage.htm",
+   "license": "vendor documentation, free to read and download; copyright SAS Institute Inc.",
+   "tier": "free",
+   "kind": "docs",
+   "fields": [
+    "lang-sas"
+   ],
+   "note": ""
+  },
+  {
+   "id": "pandas",
+   "stem": null,
+   "cite": "pandas development team, pandas documentation (stable)",
+   "url": null,
+   "pages": [
+    [
+     "Working with missing data",
+     "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+    ],
+    [
+     "Merge, join, concatenate and compare",
+     "https://pandas.pydata.org/docs/user_guide/merging.html"
+    ],
+    [
+     "Frequently asked questions (gotchas)",
+     "https://pandas.pydata.org/docs/user_guide/gotchas.html"
+    ],
+    [
+     "Copy-on-Write",
+     "https://pandas.pydata.org/docs/user_guide/copy_on_write.html"
+    ],
+    [
+     "Group by: split-apply-combine",
+     "https://pandas.pydata.org/docs/user_guide/groupby.html"
+    ],
+    [
+     "pandas.DataFrame.merge",
+     "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html"
+    ],
+    [
+     "pandas.read_csv",
+     "https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html"
+    ],
+    [
+     "Nullable integer data type",
+     "https://pandas.pydata.org/docs/user_guide/integer_na.html"
+    ]
+   ],
+   "page": "https://pandas.pydata.org/docs/",
+   "license": "BSD 3-Clause",
+   "tier": "open",
+   "kind": "docs",
+   "fields": [
+    "lang-python"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "sklearn",
+   "stem": null,
+   "cite": "scikit-learn developers, scikit-learn documentation (stable)",
+   "url": null,
+   "pages": [
+    [
+     "Common pitfalls and recommended practices",
+     "https://scikit-learn.org/stable/common_pitfalls.html"
+    ],
+    [
+     "Cross-validation: evaluating estimator performance",
+     "https://scikit-learn.org/stable/modules/cross_validation.html"
+    ],
+    [
+     "Pipelines and composite estimators",
+     "https://scikit-learn.org/stable/modules/compose.html"
+    ],
+    [
+     "Preprocessing data",
+     "https://scikit-learn.org/stable/modules/preprocessing.html"
+    ]
+   ],
+   "page": "https://scikit-learn.org/stable/",
+   "license": "BSD 3-Clause",
+   "tier": "open",
+   "kind": "docs",
+   "fields": [
+    "lang-python",
+    "ml"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "pydocs",
+   "stem": null,
+   "cite": "Python Software Foundation, Python documentation",
+   "url": null,
+   "pages": [
+    [
+     "Programming FAQ",
+     "https://docs.python.org/3/faq/programming.html"
+    ],
+    [
+     "Floating-point arithmetic: issues and limitations",
+     "https://docs.python.org/3/tutorial/floatingpoint.html"
+    ],
+    [
+     "More control flow tools (default argument values)",
+     "https://docs.python.org/3/tutorial/controlflow.html"
+    ],
+    [
+     "random: generate pseudo-random numbers",
+     "https://docs.python.org/3/library/random.html"
+    ],
+    [
+     "statistics: mathematical statistics functions",
+     "https://docs.python.org/3/library/statistics.html"
+    ],
+    [
+     "Expressions (comparisons, arithmetic)",
+     "https://docs.python.org/3/reference/expressions.html"
+    ]
+   ],
+   "page": "https://docs.python.org/3/",
+   "license": "PSF License / Zero-Clause BSD for examples",
+   "tier": "open",
+   "kind": "docs",
+   "fields": [
+    "lang-python"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "numpy",
+   "stem": null,
+   "cite": "NumPy developers, NumPy documentation (stable)",
+   "url": null,
+   "pages": [
+    [
+     "Miscellaneous: IEEE 754 floating point special values (NaN)",
+     "https://numpy.org/doc/stable/user/misc.html"
+    ],
+    [
+     "Random sampling (numpy.random)",
+     "https://numpy.org/doc/stable/reference/random/index.html"
+    ],
+    [
+     "Copies and views",
+     "https://numpy.org/doc/stable/user/basics.copies.html"
+    ]
+   ],
+   "page": "https://numpy.org/doc/stable/",
+   "license": "BSD 3-Clause",
+   "tier": "open",
+   "kind": "docs",
+   "fields": [
+    "lang-python"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "statsmodels",
+   "stem": null,
+   "cite": "statsmodels developers, statsmodels documentation (stable)",
+   "url": null,
+   "pages": [
+    [
+     "Missing data",
+     "https://www.statsmodels.org/stable/missing.html"
+    ],
+    [
+     "Pitfalls",
+     "https://www.statsmodels.org/stable/pitfalls.html"
+    ],
+    [
+     "Fitting models using R-style formulas",
+     "https://www.statsmodels.org/stable/example_formulas.html"
+    ]
+   ],
+   "page": "https://www.statsmodels.org/stable/",
+   "license": "BSD 3-Clause",
+   "tier": "open",
+   "kind": "docs",
+   "fields": [
+    "lang-python",
+    "stats"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "dplyr",
+   "stem": null,
+   "cite": "Wickham et al., dplyr reference (tidyverse)",
+   "url": null,
+   "pages": [
+    [
+     "Mutating joins",
+     "https://dplyr.tidyverse.org/reference/mutate-joins.html"
+    ],
+    [
+     "Two-table verbs",
+     "https://dplyr.tidyverse.org/articles/two-table.html"
+    ],
+    [
+     "Filtering joins",
+     "https://dplyr.tidyverse.org/reference/filter-joins.html"
+    ],
+    [
+     "Keep rows that match a condition (filter)",
+     "https://dplyr.tidyverse.org/reference/filter.html"
+    ]
+   ],
+   "page": "https://dplyr.tidyverse.org/",
+   "license": "MIT (docs CC BY-SA)",
+   "tier": "open",
+   "kind": "docs",
+   "fields": [
+    "lang-r"
+   ],
+   "note": "",
+   "shipped": true
+  },
+  {
+   "id": "CASI",
+   "stem": "stat_Efron_Hastie_ComputerAgeStatisticalInference_2016",
+   "cite": "Efron & Hastie (2016) Computer Age Statistical Inference, Cambridge UP",
+   "url": null,
+   "page": "https://hastie.su.domains/CASI/",
+   "license": "free PDF from the authors, \"for personal use only\"",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "stats",
+    "ml"
+   ],
+   "note": ""
+  },
+  {
+   "id": "SLS",
+   "stem": "stat_Hastie_Tibshirani_Wainwright_StatLearningSparsity_2015",
+   "cite": "Hastie, Tibshirani & Wainwright (2015) Statistical Learning with Sparsity, CRC",
+   "url": "https://hastie.su.domains/StatLearnSparsity_files/SLS_corrected_1.4.16.pdf",
+   "page": "https://hastie.su.domains/StatLearnSparsity/",
+   "license": "free PDF from the authors, \"for personal use only\"",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "ml",
+    "stats"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ADA",
+   "stem": "stat_Shalizi_AdvancedDataAnalysis_draft",
+   "cite": "Shalizi, Advanced Data Analysis from an Elementary Point of View (draft)",
+   "url": "https://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/ADAfaEPoV.pdf",
+   "page": "https://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/",
+   "license": "draft kept freely accessible by the author",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "stats",
+    "causal"
+   ],
+   "note": ""
+  },
+  {
+   "id": "GRL",
+   "stem": "net_Hamilton_GraphRepresentationLearning_2020",
+   "cite": "Hamilton (2020) Graph Representation Learning, Morgan & Claypool (pre-publication draft)",
+   "url": "https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book.pdf",
+   "page": "https://www.cs.mcgill.ca/~wlh/grl_book/",
+   "license": "pre-publication draft offered by the author; copyright retained",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "networks",
+    "ml"
+   ],
+   "note": ""
+  },
+  {
+   "id": "SLP3",
+   "stem": "text_Jurafsky_Martin_SpeechLanguageProcessing_3e_draft",
+   "cite": "Jurafsky & Martin, Speech and Language Processing, 3rd ed. draft",
+   "url": null,
+   "page": "https://web.stanford.edu/~jurafsky/slp3/",
+   "license": "draft offered by the authors for free use in classes",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "text"
+   ],
+   "note": ""
+  },
+  {
+   "id": "CausalML",
+   "stem": "causal_Chernozhukov_etal_AppliedCausalInferenceMLAI_2024",
+   "cite": "Chernozhukov, Hansen, Kallus, Spindler & Syrgkanis (2024) Applied Causal Inference Powered by ML and AI, arXiv:2403.02467",
+   "url": "https://arxiv.org/pdf/2403.02467",
+   "page": "https://causalml-book.org/",
+   "license": "arXiv non-exclusive licence (free to read)",
+   "tier": "free",
+   "kind": "book",
+   "fields": [
+    "causal",
+    "ml",
+    "econ"
+   ],
+   "note": ""
+  },
+  {
+   "id": "RDFound",
+   "stem": "causal_Cattaneo_Idrobo_Titiunik_RDFoundations_2019",
+   "cite": "Cattaneo, Idrobo & Titiunik (2019) A Practical Introduction to Regression Discontinuity Designs: Foundations, arXiv:1911.09511",
+   "url": "https://arxiv.org/pdf/1911.09511",
+   "page": "https://arxiv.org/abs/1911.09511",
+   "license": "arXiv non-exclusive licence (free to read)",
+   "tier": "free",
+   "kind": "guide",
+   "fields": [
+    "causal",
+    "econ"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ClusterGuide",
+   "stem": "econ_MacKinnon_Nielsen_Webb_ClusterRobustInference_2022",
+   "cite": "MacKinnon, Nielsen & Webb (2022) Cluster-Robust Inference: A Guide to Empirical Practice, arXiv:2205.03285",
+   "url": "https://arxiv.org/pdf/2205.03285",
+   "page": "https://arxiv.org/abs/2205.03285",
+   "license": "arXiv non-exclusive licence (free to read)",
+   "tier": "free",
+   "kind": "guide",
+   "fields": [
+    "econ",
+    "causal"
+   ],
+   "note": "few clusters, wild bootstrap, level of clustering"
+  },
+  {
+   "id": "ClusterWhen",
+   "stem": "econ_Abadie_etal_WhenAdjustClustering_2017",
+   "cite": "Abadie, Athey, Imbens & Wooldridge (2017) When Should You Adjust Standard Errors for Clustering?, arXiv:1710.02926",
+   "url": "https://arxiv.org/pdf/1710.02926",
+   "page": "https://arxiv.org/abs/1710.02926",
+   "license": "arXiv non-exclusive licence (free to read)",
+   "tier": "free",
+   "kind": "guide",
+   "fields": [
+    "econ",
+    "causal"
+   ],
+   "note": ""
+  },
+  {
+   "id": "DiDTrend",
+   "stem": "causal_Roth_etal_WhatsTrendingDiD_2022",
+   "cite": "Roth, Sant'Anna, Bilinski & Poe (2022) What's Trending in Difference-in-Differences?, arXiv:2201.01194",
+   "url": "https://arxiv.org/pdf/2201.01194",
+   "page": "https://arxiv.org/abs/2201.01194",
+   "license": "arXiv non-exclusive licence (free to read)",
+   "tier": "free",
+   "kind": "guide",
+   "fields": [
+    "causal",
+    "econ"
+   ],
+   "note": ""
+  }
+ ],
+ "starters": {
+  "stats": {
+   "label": "General statistics and regression (surveys, social science)",
+   "books": [
+    "ROS",
+    "ISLP",
+    "Lakens"
+   ]
+  },
+  "econ": {
+   "label": "Econometrics and policy evaluation (panel data, IV, DiD, RD)",
+   "books": [
+    "ETM",
+    "Ding",
+    "DiDGuide"
+   ]
+  },
+  "causal": {
+   "label": "Causal inference (observational studies, epidemiology)",
+   "books": [
+    "WhatIf",
+    "Ding",
+    "ROS"
+   ]
+  },
+  "ml": {
+   "label": "Machine learning and prediction",
+   "books": [
+    "ISLP",
+    "ESL",
+    "PPA"
+   ]
+  },
+  "bayes": {
+   "label": "Bayesian and multilevel models",
+   "books": [
+    "BDA3",
+    "ROS",
+    "StanUG"
+   ]
+  },
+  "networks": {
+   "label": "Network analysis",
+   "books": [
+    "NCM",
+    "HR",
+    "Atlas"
+   ]
+  },
+  "text": {
+   "label": "Text analysis and NLP",
+   "books": [
+    "EisNLP",
+    "PML1",
+    "ISLP"
+   ]
+  },
+  "health": {
+   "label": "Biostatistics and clinical research",
+   "books": [
+    "WhatIf",
+    "ROS",
+    "Lakens"
+   ]
+  }
+ },
+ "languages": {
+  "python": [
+   "pandas",
+   "sklearn",
+   "pydocs"
+  ],
+  "r": [
+   "Rintro",
+   "Rlang",
+   "dplyr"
+  ],
+  "stata": [
+   "StataU",
+   "StataD"
+  ],
+  "spss": [
+   "SPSSSyntax",
+   "SPSSCore"
+  ],
+  "sas": [
+   "SASLang",
+   "SASProc"
+  ]
+ }
+}

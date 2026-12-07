@@ -1,0 +1,27 @@
+# Rintro: R Core Team, An Introduction to R (R manual)
+
+| file | pdf pages | ~tokens | section | sub-headings |
+|---|---|---:|---|---|
+| Rintro/000_front_matter.md | 1-3 | 1696 | Front matter |  |
+| Rintro/001_table_of_contents.md | 3-7 | 5283 | Table of Contents |  |
+| Rintro/002_preface.md | 7-8 | 1069 | Preface |  |
+| Rintro/003_1_introduction_and_preliminaries.md | 8-13 | 4019 | 1 Introduction and preliminaries | The R environment; Related software and documentation; R and statistics; R and the window system; Using R interactively; An introductory session; Getting help with functions and features; R commands, case sensitivity, etc.; Recall and correction of previous commands; Executing commands from or diverting output to a file; Data permanency and removing objects |
+| Rintro/004_2_simple_manipulations_numbers_and_vectors.md | 13-19 | 4714 | 2 Simple manipulations; numbers and vectors | Vectors and assignment; Vector arithmetic; Generating regular sequences; Logical vectors; Missing values; Character vectors; Index vectors; selecting and modifying subsets of a data set; Other types of objects |
+| Rintro/005_3_objects_their_modes_and_attributes.md | 19-22 | 2354 | 3 Objects, their modes and attributes | Intrinsic attributes: mode and length; Changing the length of an object; Getting and setting attributes; The class of an object |
+| Rintro/006_4_ordered_and_unordered_factors.md | 22-24 | 2031 | 4 Ordered and unordered factors | A specific example; The function tapply() and ragged arrays; Ordered factors |
+| Rintro/007_5_arrays_and_matrices.md | 24-32 | 5749 | 5 Arrays and matrices | Arrays; Array indexing. Subsections of an array; Index matrices; The array() function; Mixed vector and array arithmetic. The recycling rule; The outer product of two arrays; Generalized transpose of an array; Matrix facilities; Matrix multiplication; Linear equations and inversion; Eigenvalues and eigenvectors; Singular value decomposition and determinants; Least squares fitting and the QR decomp |
+| Rintro/008_6_lists_and_data_frames.md | 32-36 | 2811 | 6 Lists and data frames | Lists; Constructing and modifying lists; Concatenating lists; Data frames; Making data frames; attach() and detach(); Working with data frames; Attaching arbitrary lists; Managing the search path |
+| Rintro/009_7_reading_data_from_files.md | 36-39 | 1973 | 7 Reading data from files | The read.table() function; The scan() function; Accessing builtin datasets; Loading data from other R packages; Editing data |
+| Rintro/010_8_probability_distributions.md | 39-45 | 3051 | 8 Probability distributions | R as a set of statistical tables; Examining the distribution of a set of data; One- and two-sample tests |
+| Rintro/011_9_grouping_loops_and_conditional_execution.md | 45-47 | 1500 | 9 Grouping, loops and conditional execution | Grouped expressions; Control statements; Conditional execution: if statements; Repetitive execution: for loops, repeat and while |
+| Rintro/012_10_writing_your_own_functions.md | 47-56 | 5585 | 10 Writing your own functions | Simple examples; Defining new binary operators; Named arguments and defaults; The ... argument; Assignments within functions; More advanced examples; Efficiency factors in block designs; Dropping all names in a printed array; Recursive numerical integration; Scope; Customizing the environment; Classes, generic functions and object orientation |
+| Rintro/013_11_statistical_models_in_r.md | 56-68 | 8180 | 11 Statistical models in R | Defining statistical models; formulae; Contrasts; Linear models; Generic functions for extracting model information; Analysis of variance and model comparison; ANOVA tables; Updating fitted models; Generalized linear models; Families; The glm() function; Nonlinear least squares and maximum likelihood models; Least squares; Maximum likelihood; Some non-standard models |
+| Rintro/014_12_graphical_procedures.md | 68-81 | 9156 | 12 Graphical procedures | High-level plotting commands; The plot() function; Displaying multivariate data; Display graphics; Arguments to high-level plotting functions; Low-level plotting commands; Mathematical annotation; Hershey vector fonts; Interacting with graphics; Using graphics parameters; Permanent changes: The par() function; Temporary changes: Arguments to graphics functions; Graphics parameters list; Graphical  |
+| Rintro/015_13_packages.md | 81-83 | 1761 | 13 Packages | Standard packages; Contributed packages and CRAN; Namespaces |
+| Rintro/016_14_os_facilities.md | 83-86 | 2266 | 14 OS facilities | Files and directories; Filepaths; System commands; Compression and Archives |
+| Rintro/017_a_a_sample_session.md | 86-89 | 2188 | A A sample session |  |
+| Rintro/018_b_invoking_r.md | 89-96 | 5177 | B Invoking R | Invoking R from the command line; Invoking R under Windows; Invoking R under macOS; Scripting with R |
+| Rintro/019_c_the_command_line_editor.md | 96-98 | 1399 | C The command-line editor | Preliminaries; Editing actions; Command-line editor summary |
+| Rintro/020_references.md | 98-99 | 1663 | References |  |
+| Rintro/021_function_and_variable_index.md | 99-102 | 6224 | Function and variable index | !; %; &; *; +; -; .; /; :; <; =; >; ?; ^; /; ~; A; B; C; D; E; F; G; H; I; J; K; L; M; N; O; P; Q; R; S; T; U; V; W; X |
+| Rintro/022_concept_index.md | 102-103 | 1672 | Concept index | A; B; C; D; E; F; G; I; K; L; M; N; O; P; Q; R; S; T; U; V; W |

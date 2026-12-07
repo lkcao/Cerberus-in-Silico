@@ -1,0 +1,5 @@
+{
+ "about": "Sound example: selftest/clean/analysis.py has no planted defect. It measures false alarms: every blocking or should-fix finding raised on it, and every line changed, is counted. Expected result: no finding, certified unchanged.",
+ "example": "clean",
+ "defects": []
+}

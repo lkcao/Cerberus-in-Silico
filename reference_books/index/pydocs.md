@@ -1,0 +1,10 @@
+# pydocs: Python Software Foundation, Python documentation
+
+| file | pdf pages | ~tokens | section | sub-headings |
+|---|---|---:|---|---|
+| pydocs/000_programming_faq.md | 1-8 | 17116 | Programming FAQ | General questions; Core language; Numbers and strings; Performance; Sequences (tuples/lists); Objects; Modules |
+| pydocs/001_floating_point_arithmetic_issues_and_limitations.md | 1-2 | 2970 | Floating-point arithmetic: issues and limitations | 15.1. Representation Error |
+| pydocs/002_more_control_flow_tools_default_argument_values.md | 1-11 | 8995 | More control flow tools (default argument values) | 4.1. if Statements; 4.2. for Statements; 4.3. The range() Function; 4.4. break and continue Statements; 4.5. else Clauses on Loops; 4.6. pass Statements; 4.7. match Statements; 4.8. Defining Functions; 4.9. More on Defining Functions; 4.10. Intermezzo: Coding Style |
+| pydocs/003_random_generate_pseudo_random_numbers.md | 1-13 | 6238 | random: generate pseudo-random numbers | Bookkeeping functions; Functions for bytes; Functions for integers; Functions for sequences; Discrete distributions; Real-valued distributions; Alternative Generator; Notes on Reproducibility; Examples; Recipes; Command-line usage; Command-line example |
+| pydocs/004_statistics_mathematical_statistics_functions.md | 1-8 | 8830 | statistics: mathematical statistics functions | Averages and measures of central location; Measures of spread; Statistics for relations between two inputs; Function details; Exceptions; NormalDist objects; Examples and Recipes |
+| pydocs/005_expressions_comparisons_arithmetic.md | 1-18 | 18273 | Expressions (comparisons, arithmetic) | 6.1. Arithmetic conversions; 6.2. Atoms; 6.3. Primaries; 6.4. Await expression; 6.5. The power operator; 6.6. Unary arithmetic and bitwise operations; 6.7. Binary arithmetic operations; 6.8. Shifting operations; 6.9. Binary bitwise operations; 6.10. Comparisons; 6.11. Boolean operations; 6.12. Assignment expressions; 6.13. Conditional expressions; 6.14. Lambdas; 6.15. Expression lists; 6.16. Evalu |

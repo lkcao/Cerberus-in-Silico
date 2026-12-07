@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+*_certified/
+cerberus_selftest_*/
+
+# Source PDFs and locally added documents stay on the user's machine.
+reference_books/pdf/*.pdf
+reference_books/pdf/*.part*
+reference_books/local_documents.json
+reference_books/cards/.build/
+reference_books/inbox/

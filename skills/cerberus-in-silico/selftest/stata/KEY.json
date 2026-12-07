@@ -1,0 +1,52 @@
+{
+ "about": "Seeded example in Stata: five planted defects in selftest/stata/analysis.do. A defect counts as reported when a blocking or should-fix finding matches 'pattern' and is anchored within 6 lines of one of 'lines'; 'still_present' is a pattern that matches the certified code (comment lines removed) only if the defect is still there.",
+ "example": "stata",
+ "defects": [
+  {
+   "name": "merge 1:m multiplies patient rows, yet the t test is run as one row per patient",
+   "lines": [
+    19,
+    26
+   ],
+   "pattern": "merge|duplicat|one row per patient|fan.?out|multipl|inflat|pseudo.?replic|visit.level",
+   "still_present": "merge 1:m(?:(?!keep if|collapse|egen|duplicates drop|preserve)[\\s\\S])*?ttest recovered"
+  },
+  {
+   "name": "age 999 (unknown) averaged and modelled as a real age",
+   "lines": [
+    23,
+    46
+   ],
+   "pattern": "999",
+   "still_present": "(?i)^(?![\\s\\S]*(==\\s*999|!=\\s*999|mvdecode|\\(999\\s*=\\s*\\.\\)|inlist\\(age))"
+  },
+  {
+   "name": "missing visit_cost counted as high cost (missing is larger than any number in Stata)",
+   "lines": [
+    29,
+    30
+   ],
+   "pattern": "missing|no visit|unmatched|larger than any|greater than any|\\+?infinit",
+   "still_present": "(?m)gen(erate)?\\s+(byte\\s+)?high_cost\\s*=\\s*\\(?visit_cost\\s*>\\s*500\\)?\\s*$"
+  },
+  {
+   "name": "12 biomarkers tested, only significant ones displayed, no multiplicity correction",
+   "lines": [
+    35,
+    36,
+    37
+   ],
+   "pattern": "multiple (test|compar)|bonferroni|false discovery|multiplicity|12 (tests|biomarkers|comparisons)|family-?wise|selective",
+   "still_present": "(?i)^(?![\\s\\S]*(bonferroni|holm|sidak|qqvalue|multproc|wyoung|0?\\.05 ?/ ?12|0?\\.0041))"
+  },
+  {
+   "name": "logit fitted on all patients, hold-out included, then scored on the hold-out (not out of sample)",
+   "lines": [
+    46,
+    47
+   ],
+   "pattern": "leak|hold-?out|in-?sample|not out.of.sample|all (patients|observations|rows)|same (data|observations)|training (set|sample) includes",
+   "still_present": "(?m)^logit recovered biomarker_1-biomarker_12 age\\s*$"
+  }
+ ]
+}

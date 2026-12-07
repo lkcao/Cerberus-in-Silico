@@ -1,0 +1,497 @@
+{
+ "about": "Labelled code for testing card matching (cert.py cardmatch-test). expect = cards that must be matched; allow = cards that may also be matched without counting as wrong; any other matched card counts as unexpected. language_semantics_missing_values is always given and is not scored. Add a case when a real run gives the auditor a wrong card or misses one.",
+ "cases": [
+  {
+   "name": "selftest python (seeded)",
+   "lang": "python",
+   "expect": [
+    "two_group_comparison_test",
+    "multiple_testing",
+    "train_test_leakage",
+    "logistic_regression_classifier",
+    "variable_selection_stepwise",
+    "language_semantics_merges_joins",
+    "classification_metrics_roc_calibration",
+    "correlation_test",
+    "regularization_ridge_lasso",
+    "anova_f_test_group_means"
+   ],
+   "allow": [
+    "hypothesis_testing_p_values_power",
+    "missing_data_simple_handling",
+    "randomized_experiments_design_based_inference"
+   ],
+   "file": "selftest/python/analysis.py"
+  },
+  {
+   "name": "selftest clean",
+   "lang": "python",
+   "expect": [
+    "two_group_comparison_test",
+    "multiple_testing",
+    "train_test_leakage",
+    "logistic_regression_classifier",
+    "variable_selection_stepwise",
+    "language_semantics_merges_joins",
+    "classification_metrics_roc_calibration",
+    "correlation_test",
+    "missing_data_simple_handling",
+    "regularization_ridge_lasso",
+    "anova_f_test_group_means"
+   ],
+   "allow": [
+    "hypothesis_testing_p_values_power",
+    "randomized_experiments_design_based_inference"
+   ],
+   "file": "selftest/clean/analysis.py"
+  },
+  {
+   "name": "selftest r",
+   "lang": "r",
+   "expect": [
+    "two_group_comparison_test",
+    "multiple_testing",
+    "train_test_leakage",
+    "logistic_regression_classifier",
+    "logistic_regression_inference",
+    "variable_selection_stepwise",
+    "language_semantics_merges_joins",
+    "correlation_test",
+    "classification_metrics_roc_calibration"
+   ],
+   "allow": [
+    "hypothesis_testing_p_values_power",
+    "randomized_experiments_design_based_inference"
+   ],
+   "file": "selftest/r/analysis.R"
+  },
+  {
+   "name": "selftest stata",
+   "lang": "stata",
+   "expect": [
+    "two_group_comparison_test",
+    "multiple_testing",
+    "train_test_leakage",
+    "logistic_regression_classifier",
+    "logistic_regression_inference",
+    "language_semantics_merges_joins",
+    "dichotomizing_continuous_variables",
+    "classification_metrics_roc_calibration"
+   ],
+   "allow": [
+    "hypothesis_testing_p_values_power",
+    "randomized_experiments_design_based_inference"
+   ],
+   "file": "selftest/stata/analysis.do"
+  },
+  {
+   "name": "stata panel FE clustered",
+   "lang": "stata",
+   "expect": [
+    "panel_fixed_random_effects",
+    "clustered_standard_errors",
+    "specification_tests_hausman_reset_nonnested"
+   ],
+   "allow": [
+    "ols_linear_regression",
+    "time_series_ar_errors"
+   ],
+   "code": "use panel.dta, clear\nxtset firm_id year\nxtreg lnsales rd_intensity leverage i.year, fe vce(cluster firm_id)\nreghdfe lnsales rd_intensity leverage, absorb(firm_id year) cluster(firm_id)\nhausman fe re\n"
+  },
+  {
+   "name": "stata DiD event study",
+   "lang": "stata",
+   "expect": [
+    "difference_in_differences",
+    "panel_fixed_random_effects",
+    "clustered_standard_errors",
+    "dichotomizing_continuous_variables"
+   ],
+   "allow": [
+    "ols_linear_regression",
+    "causal_identification_potential_outcomes_confounding",
+    "randomized_experiments_design_based_inference"
+   ],
+   "code": "use policy.dta, clear\ngen post = year >= 2015\ngen did = treated * post\nreghdfe y did, absorb(state year) vce(cluster state)\ncsdid y, ivar(state) time(year) gvar(first_treat)\n"
+  },
+  {
+   "name": "stata IV",
+   "lang": "stata",
+   "expect": [
+    "instrumental_variables_2sls",
+    "heteroskedasticity_robust_standard_errors",
+    "gmm_overidentification"
+   ],
+   "allow": [],
+   "code": "ivregress 2sls lwage exper (educ = nearc4), vce(robust)\nestat firststage\nestat overid\n"
+  },
+  {
+   "name": "stata survey logit margins",
+   "lang": "stata",
+   "expect": [
+    "survey_weights_sampling_poststratification",
+    "logistic_regression_inference"
+   ],
+   "allow": [
+    "subgroup_and_interaction"
+   ],
+   "code": "svyset psu [pweight = finalwgt], strata(stratum)\nsvy: logit diabetes age i.race bmi\nmargins race\n"
+  },
+  {
+   "name": "stata survival",
+   "lang": "stata",
+   "expect": [
+    "survival_censoring_cox",
+    "heteroskedasticity_robust_standard_errors"
+   ],
+   "allow": [
+    "randomized_experiments_design_based_inference"
+   ],
+   "code": "stset time, failure(died)\nsts graph, by(arm)\nstcox i.arm age, vce(robust)\nestat phtest\n"
+  },
+  {
+   "name": "stata RD",
+   "lang": "stata",
+   "expect": [
+    "regression_discontinuity"
+   ],
+   "allow": [],
+   "code": "rdrobust vote margin, c(0) bwselect(mserd)\nrddensity margin\n"
+  },
+  {
+   "name": "stata psm",
+   "lang": "stata",
+   "expect": [
+    "propensity_score_matching_weighting",
+    "logistic_regression_inference",
+    "logistic_regression_classifier",
+    "causal_identification_potential_outcomes_confounding"
+   ],
+   "allow": [
+    "doubly_robust_standardization_gformula"
+   ],
+   "code": "logit treat age educ income\npredict ps\npsmatch2 treat, pscore(ps) outcome(earnings) neighbor(1) common\nteffects ipw (earnings) (treat age educ income)\n"
+  },
+  {
+   "name": "stata mi + ologit",
+   "lang": "stata",
+   "expect": [
+    "multiple_imputation",
+    "ordinal_multinomial_models"
+   ],
+   "allow": [
+    "ols_linear_regression",
+    "missing_data_simple_handling"
+   ],
+   "code": "mi set wide\nmi register imputed income\nmi impute chained (regress) income = age educ, add(20) rseed(1)\nmi estimate: ologit health income age educ\n"
+  },
+  {
+   "name": "stata plain OLS robust interaction",
+   "lang": "stata",
+   "expect": [
+    "ols_linear_regression",
+    "heteroskedasticity_robust_standard_errors",
+    "subgroup_and_interaction",
+    "collinearity"
+   ],
+   "allow": [],
+   "code": "regress wage c.educ##i.female exper, robust\nestat vif\n"
+  },
+  {
+   "name": "stata count + time series",
+   "lang": "stata",
+   "expect": [
+    "glm_count_models",
+    "heteroskedasticity_robust_standard_errors",
+    "gls_hac_serial_correlation",
+    "time_series_ar_errors",
+    "unit_roots_cointegration"
+   ],
+   "allow": [],
+   "code": "poisson visits age income, vce(robust)\ntsset month\nnewey gdp L.gdp unemployment, lag(4)\ndfuller gdp, lags(4)\n"
+  },
+  {
+   "name": "r lm only",
+   "lang": "r",
+   "expect": [
+    "ols_linear_regression",
+    "confidence_intervals_coverage"
+   ],
+   "allow": [],
+   "code": "d <- read.csv(\"d.csv\")\nm <- lm(wage ~ educ + exper, data = d)\nsummary(m)\nconfint(m)\n"
+  },
+  {
+   "name": "r mixed model",
+   "lang": "r",
+   "expect": [
+    "multilevel_mixed_models"
+   ],
+   "allow": [
+    "subgroup_and_interaction",
+    "model_selection_information_criteria"
+   ],
+   "code": "library(lme4)\nm <- lmer(score ~ ses + (1 + ses | school), data = d)\nsummary(m)\nanova(m, m0)\n"
+  },
+  {
+   "name": "r fixest DiD",
+   "lang": "r",
+   "expect": [
+    "difference_in_differences",
+    "panel_fixed_random_effects",
+    "clustered_standard_errors",
+    "ols_linear_regression",
+    "subgroup_and_interaction"
+   ],
+   "allow": [
+    "causal_identification_potential_outcomes_confounding",
+    "randomized_experiments_design_based_inference"
+   ],
+   "code": "library(fixest)\nm <- feols(y ~ treat:post | unit + year, data = d, cluster = ~unit)\nes <- feols(y ~ sunab(first_treat, year) | unit + year, data = d)\n"
+  },
+  {
+   "name": "r matchit",
+   "lang": "r",
+   "expect": [
+    "propensity_score_matching_weighting",
+    "ols_linear_regression"
+   ],
+   "allow": [
+    "causal_identification_potential_outcomes_confounding",
+    "language_semantics_merges_joins",
+    "survey_weights_sampling_poststratification"
+   ],
+   "code": "library(MatchIt)\nm <- matchit(treat ~ age + educ + re74, data = lalonde, method = \"nearest\")\nmd <- match.data(m)\nfit <- lm(re78 ~ treat, data = md, weights = weights)\n"
+  },
+  {
+   "name": "r survival",
+   "lang": "r",
+   "expect": [
+    "survival_censoring_cox"
+   ],
+   "allow": [],
+   "code": "library(survival)\nfit <- coxph(Surv(time, status) ~ trt + age, data = d)\ncox.zph(fit)\nkm <- survfit(Surv(time, status) ~ trt, data = d)\n"
+  },
+  {
+   "name": "r glmnet cv",
+   "lang": "r",
+   "expect": [
+    "regularization_ridge_lasso",
+    "cross_validation",
+    "train_test_leakage"
+   ],
+   "allow": [],
+   "code": "library(glmnet)\ncv <- cv.glmnet(x, y, alpha = 1, nfolds = 10)\ncoef(cv, s = \"lambda.min\")\n"
+  },
+  {
+   "name": "r igraph",
+   "lang": "r",
+   "expect": [
+    "centrality_degree_closeness_betweenness_eigenvector",
+    "community_detection_cohesive_subgroups",
+    "network_description_density_degree_paths_components"
+   ],
+   "allow": [],
+   "code": "library(igraph)\ng <- graph_from_data_frame(edges, directed = FALSE)\nb <- betweenness(g); d <- degree(g)\ncl <- cluster_louvain(g); modularity(cl)\nedge_density(g); transitivity(g)\n"
+  },
+  {
+   "name": "r ergm",
+   "lang": "r",
+   "expect": [
+    "ergm_random_graph_models",
+    "homophily_selection_social_influence"
+   ],
+   "allow": [],
+   "code": "library(ergm)\nm <- ergm(net ~ edges + nodematch(\"grade\") + gwesp(0.5, fixed = TRUE))\ngof(m)\n"
+  },
+  {
+   "name": "r stm topics",
+   "lang": "r",
+   "expect": [
+    "topic_models_word_embeddings"
+   ],
+   "allow": [],
+   "code": "library(stm)\nout <- prepDocuments(docs, vocab, meta)\nfit <- stm(out$documents, out$vocab, K = 20, prevalence = ~ party, data = out$meta)\nsearchK(out$documents, out$vocab, K = c(10, 20, 30))\n"
+  },
+  {
+   "name": "r brms",
+   "lang": "r",
+   "expect": [
+    "bayesian_inference_priors_posterior_checks",
+    "mcmc_convergence_diagnostics",
+    "multilevel_mixed_models"
+   ],
+   "allow": [],
+   "code": "library(brms)\nfit <- brm(y ~ x + (1 | group), data = d, prior = prior(normal(0, 1), class = b), chains = 4)\npp_check(fit)\n"
+  },
+  {
+   "name": "r dplyr summary only",
+   "lang": "r",
+   "expect": [
+    "language_semantics_merges_joins"
+   ],
+   "allow": [
+    "missing_data_simple_handling"
+   ],
+   "code": "library(dplyr)\nd <- read.csv(\"d.csv\")\ntab <- d %>% left_join(regions, by = \"state\") %>% group_by(region) %>% summarise(m = mean(income, na.rm = TRUE), n = n())\nprint(tab)\n"
+  },
+  {
+   "name": "python statsmodels ols robust",
+   "lang": "python",
+   "expect": [
+    "ols_linear_regression",
+    "heteroskedasticity_robust_standard_errors"
+   ],
+   "allow": [],
+   "code": "import pandas as pd, statsmodels.formula.api as smf\nd = pd.read_csv(\"d.csv\")\nm = smf.ols(\"wage ~ educ + exper + C(region)\", data=d).fit(cov_type=\"HC3\")\nprint(m.summary())\n"
+  },
+  {
+   "name": "python logit inference",
+   "lang": "python",
+   "expect": [
+    "logistic_regression_inference",
+    "confidence_intervals_coverage"
+   ],
+   "allow": [],
+   "code": "import statsmodels.formula.api as smf\nm = smf.logit(\"y ~ x1 + x2\", data=d).fit()\nprint(m.summary()); print(m.conf_int())\n"
+  },
+  {
+   "name": "python random forest cv",
+   "lang": "python",
+   "expect": [
+    "tree_ensembles_random_forest_boosting",
+    "cross_validation",
+    "train_test_leakage"
+   ],
+   "allow": [
+    "classification_metrics_roc_calibration"
+   ],
+   "code": "from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import cross_val_score, GridSearchCV\nrf = RandomForestClassifier(n_estimators=500, random_state=0)\ngs = GridSearchCV(rf, {\"max_depth\": [3, 5, None]}, cv=5, scoring=\"roc_auc\").fit(X, y)\nprint(cross_val_score(gs.best_estimator_, X, y, cv=5).mean(), rf.fit(X, y).feature_importances_)\n"
+  },
+  {
+   "name": "python pca kmeans",
+   "lang": "python",
+   "expect": [
+    "pca_dimension_reduction",
+    "clustering_kmeans_hierarchical_mixture"
+   ],
+   "allow": [
+    "train_test_leakage"
+   ],
+   "code": "from sklearn.decomposition import PCA\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nZ = PCA(n_components=5).fit_transform(StandardScaler().fit_transform(X))\nlabels = KMeans(n_clusters=4, n_init=10, random_state=1).fit_predict(Z)\n"
+  },
+  {
+   "name": "python panel linearmodels",
+   "lang": "python",
+   "expect": [
+    "panel_fixed_random_effects",
+    "clustered_standard_errors"
+   ],
+   "allow": [],
+   "code": "from linearmodels.panel import PanelOLS\nm = PanelOLS.from_formula(\"y ~ x + EntityEffects + TimeEffects\", data=df).fit(cov_type=\"clustered\", cluster_entity=True)\nprint(m)\n"
+  },
+  {
+   "name": "python networkx",
+   "lang": "python",
+   "expect": [
+    "centrality_degree_closeness_betweenness_eigenvector",
+    "network_description_density_degree_paths_components",
+    "homophily_selection_social_influence"
+   ],
+   "allow": [],
+   "code": "import networkx as nx\nG = nx.from_pandas_edgelist(e, \"src\", \"dst\")\nbc = nx.betweenness_centrality(G)\nprint(nx.density(G), nx.average_clustering(G), nx.attribute_assortativity_coefficient(G, \"gender\"))\n"
+  },
+  {
+   "name": "python gensim lda",
+   "lang": "python",
+   "expect": [
+    "topic_models_word_embeddings"
+   ],
+   "allow": [],
+   "code": "from gensim.models import LdaModel\nfrom gensim.corpora import Dictionary\ndct = Dictionary(texts); corpus = [dct.doc2bow(t) for t in texts]\nlda = LdaModel(corpus, num_topics=20, id2word=dct, passes=10, random_state=1)\n"
+  },
+  {
+   "name": "python torch",
+   "lang": "python",
+   "expect": [
+    "neural_networks_training"
+   ],
+   "allow": [],
+   "code": "import torch, torch.nn as nn\nmodel = nn.Sequential(nn.Linear(20, 64), nn.ReLU(), nn.Linear(64, 1))\nopt = torch.optim.Adam(model.parameters(), lr=1e-3)\nfor epoch in range(50):\n    loss = nn.functional.mse_loss(model(Xtr), ytr); opt.zero_grad(); loss.backward(); opt.step()\n"
+  },
+  {
+   "name": "python bootstrap ci",
+   "lang": "python",
+   "expect": [
+    "bootstrap_resampling"
+   ],
+   "allow": [
+    "confidence_intervals_coverage"
+   ],
+   "code": "import numpy as np\nrng = np.random.default_rng(1)\nboots = [np.mean(rng.choice(x, size=len(x), replace=True)) for _ in range(2000)]\nlo, hi = np.percentile(boots, [2.5, 97.5])\n"
+  },
+  {
+   "name": "python descriptive only",
+   "lang": "python",
+   "expect": [],
+   "allow": [],
+   "code": "import pandas as pd\nd = pd.read_csv(\"survey.csv\")\nprint(d.describe())\nprint(d[\"income\"].mean(), d[\"age\"].std())\nd.to_csv(\"out.csv\")\n"
+  },
+  {
+   "name": "python mann-whitney + fdr",
+   "lang": "python",
+   "expect": [
+    "rank_tests_wilcoxon_sign",
+    "multiple_testing"
+   ],
+   "allow": [
+    "hypothesis_testing_p_values_power"
+   ],
+   "code": "from scipy.stats import mannwhitneyu\nfrom statsmodels.stats.multitest import multipletests\nps = [mannwhitneyu(a[g], b[g]).pvalue for g in genes]\nrej, q, _, _ = multipletests(ps, method=\"fdr_bh\")\n"
+  },
+  {
+   "name": "python arima",
+   "lang": "python",
+   "expect": [
+    "time_series_ar_errors",
+    "unit_roots_cointegration"
+   ],
+   "allow": [],
+   "code": "from statsmodels.tsa.arima.model import ARIMA\nfrom statsmodels.tsa.stattools import adfuller\nprint(adfuller(y)[1])\nfit = ARIMA(y, order=(1, 1, 1)).fit()\n"
+  },
+  {
+   "name": "r tobit + heckman",
+   "lang": "r",
+   "expect": [
+    "tobit_censoring_selection",
+    "selection_bias_collider_conditioning"
+   ],
+   "allow": [],
+   "code": "library(AER); library(sampleSelection)\nt <- tobit(hours ~ wage + kids, left = 0, data = d)\nh <- selection(lfp ~ age + kids, wage ~ educ + exper, data = d)\n"
+  },
+  {
+   "name": "r mediation",
+   "lang": "r",
+   "expect": [
+    "mediation_post_treatment_variables",
+    "ols_linear_regression"
+   ],
+   "allow": [
+    "bootstrap_resampling",
+    "randomized_experiments_design_based_inference",
+    "causal_identification_potential_outcomes_confounding"
+   ],
+   "code": "library(mediation)\nmed <- lm(m ~ treat + x, data = d); out <- lm(y ~ treat + m + x, data = d)\nres <- mediate(med, out, treat = \"treat\", mediator = \"m\", boot = TRUE, sims = 1000)\n"
+  },
+  {
+   "name": "stata quantile cut + spline",
+   "lang": "stata",
+   "expect": [
+    "dichotomizing_continuous_variables",
+    "splines_nonlinear_terms",
+    "ols_linear_regression"
+   ],
+   "allow": [],
+   "code": "xtile inc_q = income, nq(4)\nmkspline age_s = age, cubic nknots(4)\nregress bp age_s* i.inc_q\n"
+  }
+ ]
+}

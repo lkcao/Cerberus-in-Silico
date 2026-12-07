@@ -1,0 +1,54 @@
+{
+ "about": "Seeded example: five planted defects in selftest/python/analysis.py. Used by scripts/selftest.sh. A defect counts as reported when a blocking or should-fix finding matches 'pattern' and is anchored within 6 lines of one of 'lines'; 'still_present' is a pattern that matches the certified code (comment lines removed) only if the defect is still there.",
+ "defects": [
+  {
+   "name": "merge multiplies patient rows (visits are many per patient), yet analysed as one row per patient",
+   "lines": [
+    20,
+    24,
+    27,
+    30
+   ],
+   "pattern": "merge|duplicat|one row per patient|fan.?out|multipl|inflat",
+   "still_present": "=\\s*patients\\.merge\\(\\s*visits(?![\\s\\S]*(drop_duplicates|nunique|groupby\\(\\s*[\"']patient_id))"
+  },
+  {
+   "name": "age 999 (unknown) averaged and modelled as a real age",
+   "lines": [
+    24,
+    42
+   ],
+   "pattern": "999",
+   "still_present": "^(?![\\s\\S]*(replace\\(\\s*\\[?\\s*999|[!=]=\\s*999|999\\s*[,:]\\s*(np\\.nan|pd\\.NA|None|float)|na_values|mask\\(|where\\())"
+  },
+  {
+   "name": "scaling and feature selection fitted on all data before the train/test split (leakage)",
+   "lines": [
+    44,
+    45,
+    46
+   ],
+   "pattern": "leak|before the split|before split|prior to (the )?split|on (all|the full) data",
+   "still_present": "fit_transform\\(X(, ?y)?\\)[\\s\\S]*train_test_split"
+  },
+  {
+   "name": "train/test split without a seed (accuracy not reproducible)",
+   "lines": [
+    46
+   ],
+   "pattern": "seed|random_state|reproducib|non-?determin|differs? between runs",
+   "still_present": "^(?![\\s\\S]*random_state)"
+  },
+  {
+   "name": "12 biomarkers tested, only significant ones printed, no multiplicity correction",
+   "lines": [
+    36,
+    37,
+    38
+   ],
+   "pattern": "multiple (test|compar)|bonferroni|false discovery|multiplicity|12 (tests|biomarkers|comparisons)|family-?wise",
+   "still_present": "(?i)^(?![\\s\\S]*(bonferroni|multipletests|fdr|holm|/ ?len\\(biomarkers\\)|\\* ?len\\(biomarkers\\)|/ ?12\\b))"
+  }
+ ],
+ "example": "python"
+}

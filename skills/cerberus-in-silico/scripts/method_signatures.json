@@ -1,0 +1,2064 @@
+{
+ "about": "How the script recognises which methods a program uses, so that the right principle cards go to the auditor (cert.py cardmatch). One entry per card. 'calls' are function or class names (matched as a call, with or without a module prefix); 'stata' are Stata or SPSS commands (matched at the start of a command, after prefixes such as quietly: or bysort x:); 'regex' are Python regular expressions tried on the code with comments removed; 'requires', if present, must also match. A card with no entry here falls back to the distinctive code names in its own 'aliases:' line. Add an entry when you add a card. 'bare_only' lists names so common as method names of objects (opt.step(), nx.density()) that they count only when called without an object prefix (pkg::name() is accepted). 'weak' patterns (names, strings, generic options) are not evidence on their own: a card matched only by them is listed under 'possibly relevant', not given.",
+ "cards": {
+  "bayesian_inference_priors_posterior_checks": {
+   "calls": [
+    "pm.Model",
+    "pm.sample",
+    "stan",
+    "stan_model",
+    "sampling",
+    "brm",
+    "stan_glm",
+    "stan_glmer",
+    "MCMCglmm",
+    "jags",
+    "jags.model",
+    "CmdStanModel",
+    "numpyro.sample"
+   ],
+   "stata": [
+    "bayes",
+    "bayesmh"
+   ],
+   "regex": [
+    "import pymc",
+    "cmdstanpy",
+    "library\\((brms|rstanarm|rstan|rjags|cmdstanr)\\)",
+    "\\b(numpyro|pyro|pymc|cmdstanpy|bambi)\\b"
+   ]
+  },
+  "mcmc_convergence_diagnostics": {
+   "calls": [
+    "pm.sample",
+    "sampling",
+    "brm",
+    "stan_glm",
+    "stan_glmer",
+    "MCMCglmm",
+    "jags.model",
+    "az.rhat",
+    "az.ess",
+    "gelman.diag",
+    "traceplot",
+    "az.plot_trace",
+    "MCMC",
+    "NUTS",
+    "print_summary"
+   ],
+   "stata": [
+    "bayes",
+    "bayesmh",
+    "bayesgraph",
+    "bayesstats"
+   ],
+   "regex": [
+    "import pymc",
+    "cmdstanpy",
+    "library\\((brms|rstanarm|rstan|rjags|cmdstanr)\\)"
+   ]
+  },
+  "bootstrap_resampling": {
+   "calls": [
+    "boot",
+    "boot.ci",
+    "bootstrap",
+    "stats.bootstrap",
+    "resample",
+    "bootstraps"
+   ],
+   "stata": [
+    "bootstrap",
+    "bsample"
+   ],
+   "regex": [
+    "vce\\(\\s*boot",
+    "replace\\s*=\\s*T(RUE|rue)\\b"
+   ]
+  },
+  "causal_identification_potential_outcomes_confounding": {
+   "calls": [
+    "CausalModel",
+    "teffects"
+   ],
+   "stata": [
+    "teffects"
+   ],
+   "regex": [
+    "(?i)\\b(ipw|iptw|aipw)\\w*\\s*(=(?!=)|<-)",
+    "\\bestimand\\s*=",
+    "\\bteffects\\b"
+   ],
+   "weak": [
+    "(?i)\\b(ate|att|atet|cate)\\b",
+    "(?i)average.treatment.effect|causal|confound|dowhy|econml"
+   ]
+  },
+  "centrality_degree_closeness_betweenness_eigenvector": {
+   "calls": [
+    "degree_centrality",
+    "betweenness_centrality",
+    "closeness_centrality",
+    "eigenvector_centrality",
+    "pagerank",
+    "betweenness",
+    "closeness",
+    "eigen_centrality",
+    "evcent",
+    "page_rank",
+    "katz_centrality",
+    "centr_degree",
+    "strength"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)centralit"
+   ]
+  },
+  "classification_metrics_roc_calibration": {
+   "calls": [
+    "roc_auc_score",
+    "roc_curve",
+    "confusion_matrix",
+    "classification_report",
+    "accuracy_score",
+    "f1_score",
+    "precision_score",
+    "recall_score",
+    "precision_recall_curve",
+    "calibration_curve",
+    "brier_score_loss",
+    "roc",
+    "auc",
+    "confusionMatrix",
+    "log_loss"
+   ],
+   "stata": [
+    "roctab",
+    "lroc",
+    "lsens",
+    "roccomp"
+   ],
+   "regex": [
+    "estat\\s+classification",
+    "\\.score\\(",
+    "mean\\(\\s*\\w+\\s*==\\s*\\w",
+    "(?m)^\\s*(gen|generate|replace)\\b[^\\n]*\\b\\w*(hat|pred|prob|score)\\w*\\s*[<>]=?\\s*0?\\.\\d+"
+   ],
+   "weak": [
+    "(?i)accuracy|\\bauc\\b"
+   ]
+  },
+  "clustered_standard_errors": {
+   "calls": [
+    "vcovCL",
+    "cluster.vcov",
+    "lm_robust",
+    "get_robustcov_results"
+   ],
+   "regex": [
+    "vce\\(\\s*cl",
+    "(?<![\\w.])cluster\\(",
+    "cov_type\\s*=\\s*['\"]cluster",
+    "vcov\\s*=\\s*~",
+    "\\|\\s*0\\s*\\|\\s*\\w+",
+    ",\\s*cluster(s|_entity|_time)?\\s*=\\s*[~\\\"'\\w]",
+    "CRV[123]",
+    "\\bcluster\\(\\s*\\w+\\s*\\)",
+    "se\\s*=\\s*[\\\"']cluster"
+   ],
+   "weak": [
+    "(?i)cluster.?robust"
+   ]
+  },
+  "clustering_kmeans_hierarchical_mixture": {
+   "calls": [
+    "KMeans",
+    "MiniBatchKMeans",
+    "AgglomerativeClustering",
+    "GaussianMixture",
+    "DBSCAN",
+    "kmeans",
+    "hclust",
+    "Mclust",
+    "pam",
+    "linkage",
+    "fcluster",
+    "SpectralClustering",
+    "silhouette_score"
+   ],
+   "regex": [
+    "(?m)^\\s*cluster\\s+(kmeans|kmedians|\\w*linkage)"
+   ]
+  },
+  "collinearity": {
+   "calls": [
+    "variance_inflation_factor",
+    "vif",
+    "np.linalg.cond",
+    "kappa"
+   ],
+   "stata": [
+    "collin",
+    "coldiag2"
+   ],
+   "regex": [
+    "estat\\s+vif",
+    "(?m)^\\s*vif\\b"
+   ],
+   "weak": [
+    "(?i)collinear"
+   ]
+  },
+  "community_detection_cohesive_subgroups": {
+   "calls": [
+    "louvain_communities",
+    "greedy_modularity_communities",
+    "cluster_louvain",
+    "cluster_walktrap",
+    "cluster_leiden",
+    "cluster_fast_greedy",
+    "cluster_infomap",
+    "modularity",
+    "girvan_newman",
+    "best_partition",
+    "label_propagation_communities",
+    "cliques",
+    "find_cliques",
+    "k_core",
+    "coreness"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)communit(y|ies)\\b.*(detect|louvain|leiden)|leidenalg"
+   ]
+  },
+  "confidence_intervals_coverage": {
+   "calls": [
+    "confint",
+    "conf_int",
+    "proportion_confint",
+    "t.interval",
+    "binom.test",
+    "prop.test",
+    "binconf",
+    "norm.interval",
+    "tconfint_mean"
+   ],
+   "regex": [
+    "(?m)^\\s*ci\\s+(means?|prop\\w*)\\b",
+    "level\\(\\d+\\)",
+    "1\\.96\\b",
+    "qnorm\\(\\s*0?\\.975"
+   ],
+   "weak": [
+    "(?i)conf(idence)?[._ ]?int"
+   ]
+  },
+  "correlation_test": {
+   "calls": [
+    "cor.test",
+    "pearsonr",
+    "spearmanr",
+    "kendalltau",
+    "rcorr",
+    "pointbiserialr",
+    "corr.test"
+   ],
+   "stata": [
+    "pwcorr",
+    "correlate",
+    "corr",
+    "spearman",
+    "ktau"
+   ],
+   "regex": [
+    "\\.corr\\(",
+    "\\bcor\\("
+   ]
+  },
+  "cross_validation": {
+   "calls": [
+    "cross_val_score",
+    "cross_validate",
+    "cross_val_predict",
+    "KFold",
+    "StratifiedKFold",
+    "GroupKFold",
+    "RepeatedKFold",
+    "GridSearchCV",
+    "RandomizedSearchCV",
+    "LeaveOneOut",
+    "cv.glmnet",
+    "trainControl",
+    "vfold_cv",
+    "LassoCV",
+    "RidgeCV",
+    "ElasticNetCV",
+    "LogisticRegressionCV",
+    "tune_grid",
+    "cv.glm",
+    "fit_resamples"
+   ],
+   "stata": [
+    "crossfold",
+    "cvlasso",
+    "cvauroc"
+   ],
+   "regex": [
+    "\\bcv\\s*="
+   ],
+   "weak": [
+    "(?i)cross.?valid|k.?fold"
+   ]
+  },
+  "dichotomizing_continuous_variables": {
+   "calls": [
+    "pd.cut",
+    "pd.qcut",
+    "cut",
+    "ntile",
+    "cut2",
+    "Binarizer",
+    "KBinsDiscretizer",
+    "cut_number"
+   ],
+   "stata": [
+    "xtile"
+   ],
+   "regex": [
+    "[<>]=?\\s*(np\\.)?median\\(",
+    "egen\\s+\\w+\\s*=\\s*cut",
+    "(?m)^\\s*gen(erate)?\\s+(byte\\s+|int\\s+)?\\w+\\s*=\\s*\\(?\\s*\\w+\\s*[<>]=?\\s*[\\d.]+\\s*\\)?\\s*(if\\b.*)?$",
+    "\\(\\s*\\w+(\\[[^\\]]+\\]|\\$\\w+|\\.\\w+)?\\s*[<>]=?\\s*[\\d.]+\\s*\\)\\s*\\.astype\\(",
+    "as\\.(integer|numeric)\\(\\s*\\w+(\\$\\w+)?\\s*[<>]=?\\s*[\\d.]+\\s*\\)",
+    "ifelse\\(\\s*\\w+(\\$\\w+)?\\s*[<>]=?\\s*[\\d.]+\\s*,\\s*[01\"']",
+    "[<>]=?\\s*[\\w.$\\[\\]\\\"']+\\.median\\(\\)"
+   ]
+  },
+  "difference_in_differences": {
+   "calls": [
+    "att_gt",
+    "did",
+    "did2s",
+    "sunab",
+    "event_study",
+    "did_multiplegt",
+    "did_imputation",
+    "staggered",
+    "fect"
+   ],
+   "stata": [
+    "didregress",
+    "xtdidregress",
+    "csdid",
+    "did_multiplegt",
+    "did_imputation",
+    "eventstudyinteract",
+    "hdidregress",
+    "stackedev",
+    "did2s"
+   ],
+   "regex": [
+    "(?i)\\bpost(_?\\w{0,8})?\\s*([*:]|##?)\\s*(i\\.|c\\.)?[A-Za-z]\\w*|[A-Za-z_\\]\\\"')]\\s*([*:]|##?)\\s*(i\\.|c\\.)?(\\w+\\[[\\\"'])?post(_?\\w{0,8})?\\b",
+    "(?i)(?<![\\w.])did\\w*[\\\"']?\\]?\\s*(=(?!=)|<-)"
+   ],
+   "weak": [
+    "(?i)\\bdi[df]f?.?in.?di[df]f",
+    "(?i)\\bdid\\b",
+    "(?i)event.?stud|parallel.?trend"
+   ]
+  },
+  "doubly_robust_standardization_gformula": {
+   "calls": [
+    "AIPW",
+    "tmle",
+    "DRLearner",
+    "LinearDRLearner",
+    "stdReg",
+    "stdGlm",
+    "gformula",
+    "aipw",
+    "drtmle"
+   ],
+   "regex": [
+    "teffects\\s+(aipw|ipwra|ra)\\b",
+    "(?i)\\b(aipw|tmle|dr_?learner)\\w*\\s*(=|<-)",
+    "(?i)doubly.?robust"
+   ],
+   "weak": [
+    "(?i)g-?formula|g-?comput|standardi[sz]ation|doubly.?robust"
+   ]
+  },
+  "ergm_random_graph_models": {
+   "calls": [
+    "ergm",
+    "tergm",
+    "btergm",
+    "stergm",
+    "ergm.count",
+    "gof"
+   ],
+   "regex": [
+    "library\\((ergm|statnet|tergm|btergm)\\)"
+   ],
+   "requires": "ergm|statnet"
+  },
+  "glm_count_models": {
+   "calls": [
+    "Poisson",
+    "NegativeBinomial",
+    "glm.nb",
+    "zeroinfl",
+    "hurdle",
+    "PoissonRegressor",
+    "fepois",
+    "fenegbin",
+    "ZeroInflatedPoisson",
+    "ZeroInflatedNegativeBinomialP",
+    "smf.poisson",
+    "negbin"
+   ],
+   "stata": [
+    "poisson",
+    "nbreg",
+    "zip",
+    "zinb",
+    "ppmlhdfe",
+    "xtpoisson",
+    "xtnbreg",
+    "tnbreg",
+    "tpoisson",
+    "gnbreg"
+   ],
+   "regex": [
+    "family\\s*=\\s*\"?(quasi)?poisson",
+    "families\\.(Poisson|NegativeBinomial)",
+    "family\\(\\s*(poisson|nbinomial)"
+   ]
+  },
+  "gls_hac_serial_correlation": {
+   "calls": [
+    "NeweyWest",
+    "GLSAR",
+    "gls",
+    "vcovHAC",
+    "durbin_watson",
+    "dwtest",
+    "bgtest",
+    "acorr_breusch_godfrey",
+    "kernHAC",
+    "cochrane.orcutt"
+   ],
+   "stata": [
+    "newey",
+    "prais",
+    "xtgls",
+    "xtpcse",
+    "xtscc",
+    "xtserial"
+   ],
+   "regex": [
+    "cov_type\\s*=\\s*['\"]HAC",
+    "estat\\s+(dwatson|bgodfrey|durbinalt)"
+   ],
+   "weak": [
+    "(?i)newey.?west|serial.?corr|autocorr"
+   ]
+  },
+  "gmm_overidentification": {
+   "calls": [
+    "gmm",
+    "pgmm",
+    "IVGMM",
+    "IVGMMCUE",
+    "LinearDynamicPanelModel"
+   ],
+   "stata": [
+    "xtabond",
+    "xtabond2",
+    "xtdpdsys",
+    "xtdpd",
+    "gmm"
+   ],
+   "regex": [
+    "estat\\s+(overid|sargan)",
+    "\\bgmm2s\\b",
+    "e\\(j(p)?\\)"
+   ],
+   "weak": [
+    "(?i)hansen|sargan|\\bgmm\\b"
+   ]
+  },
+  "heteroskedasticity_robust_standard_errors": {
+   "calls": [
+    "vcovHC",
+    "coeftest",
+    "lm_robust",
+    "bptest",
+    "het_breuschpagan",
+    "het_white",
+    "hccm",
+    "ncvTest"
+   ],
+   "stata": [
+    "hettest",
+    "whitetst"
+   ],
+   "regex": [
+    "vce\\(\\s*(r\\b|robust|hc\\d)",
+    "(?m),[^\\n]*\\br(o|ob|obu|obus|obust)?\\s*$",
+    "cov_type\\s*=\\s*['\"]HC",
+    "\\bHC[0-3]\\b",
+    "se_type",
+    "vcov\\s*=\\s*\"hetero",
+    "estat\\s+(imtest|hettest)",
+    "se\\s*=\\s*[\\\"']hetero",
+    "vcov\\s*=\\s*[\\\"'](hetero|HC[0-3])"
+   ],
+   "weak": [
+    "(?i)heterosk"
+   ]
+  },
+  "homophily_selection_social_influence": {
+   "calls": [
+    "assortativity",
+    "attribute_assortativity_coefficient",
+    "numeric_assortativity_coefficient",
+    "assortativity_nominal",
+    "assortativity_degree",
+    "siena07",
+    "sienaAlgorithmCreate",
+    "nodematch",
+    "absdiff"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)homophil|RSiena|peer.?effect|social.?influence|contagion|assortativ"
+   ]
+  },
+  "hypothesis_testing_p_values_power": {
+   "calls": [
+    "power.t.test",
+    "pwr.t.test",
+    "pwr.anova.test",
+    "TTestIndPower",
+    "tt_ind_solve_power",
+    "power.prop.test",
+    "NormalIndPower",
+    "simr"
+   ],
+   "stata": [
+    "power",
+    "sampsi"
+   ],
+   "regex": [
+    "p.?val\\w*\\s*<=?\\s*0?\\.\\d+",
+    "r\\(p\\)\\s*<=?\\s*0?\\.\\d",
+    "\\bp\\s*<=?\\s*0?\\.0\\d",
+    "(?i)signif\\w*\\s*(<-|=)|stars?\\b"
+   ]
+  },
+  "instrumental_variables_2sls": {
+   "calls": [
+    "IV2SLS",
+    "IVLIML",
+    "ivreg",
+    "iv_robust",
+    "ivmodel",
+    "tsls",
+    "ivprobit"
+   ],
+   "stata": [
+    "ivregress",
+    "ivreg2",
+    "ivreghdfe",
+    "xtivreg",
+    "xtivreg2",
+    "ivprobit",
+    "ivpoisson",
+    "ivtobit"
+   ],
+   "regex": [
+    "(feols|felm|feglm|fepois)\\([^\\n]*\\|[^|,)\\n]*~",
+    "estat\\s+(firststage|endogenous)"
+   ],
+   "weak": [
+    "(?i)\\b2sls\\b|instrument(s|al)?\\b|first.?stage"
+   ]
+  },
+  "kernel_density_estimation": {
+   "calls": [
+    "gaussian_kde",
+    "KernelDensity",
+    "density",
+    "kdeplot",
+    "geom_density",
+    "bkde",
+    "kde",
+    "KDEUnivariate"
+   ],
+   "stata": [
+    "kdensity",
+    "twoway kdensity"
+   ],
+   "regex": [
+    "\\bkdensity\\b"
+   ]
+  },
+  "link_prediction_graph_embeddings": {
+   "calls": [
+    "node2vec",
+    "Node2Vec",
+    "jaccard_coefficient",
+    "adamic_adar_index",
+    "preferential_attachment",
+    "resource_allocation_index",
+    "DeepWalk",
+    "GCNConv",
+    "SAGEConv",
+    "similarity"
+   ],
+   "regex": [],
+   "requires": "(?i)link|node2vec|embed|torch_geometric|jaccard_coefficient|adamic|preferential_attachment|resource_allocation",
+   "weak": [
+    "(?i)link.?pred|node2vec|graph.?embed|torch_geometric"
+   ]
+  },
+  "logistic_regression_classifier": {
+   "calls": [
+    "LogisticRegression",
+    "LogisticRegressionCV"
+   ],
+   "regex": [
+    "(?m)^\\s*(?:\\w+\\s*:\\s*)*(logit|logistic)\\b[\\s\\S]*\\bpredict\\b",
+    "binomial[\\s\\S]*\\bpredict\\(",
+    "(sm\\.Logit|smf\\.logit|\\bLogit\\()[\\s\\S]*\\.predict\\("
+   ]
+  },
+  "logistic_regression_inference": {
+   "calls": [
+    "sm.Logit",
+    "smf.logit",
+    "Logit",
+    "logistf",
+    "smf.probit",
+    "Probit",
+    "lrm",
+    "bife",
+    "feglm"
+   ],
+   "stata": [
+    "logit",
+    "logistic",
+    "probit",
+    "xtlogit",
+    "xtprobit",
+    "cloglog",
+    "firthlogit",
+    "melogit"
+   ],
+   "regex": [
+    "family\\s*=\\s*\"?(quasi)?binomial",
+    "families\\.Binomial",
+    "family\\(\\s*binomial"
+   ]
+  },
+  "maximum_likelihood_asymptotics": {
+   "calls": [
+    "mle",
+    "mle2",
+    "optim",
+    "nlm",
+    "maxLik",
+    "GenericLikelihoodModel",
+    "minimize",
+    "fitdistr",
+    "nlminb"
+   ],
+   "stata": [
+    "ml",
+    "mlexp",
+    "lrtest"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)log.?lik|likelihood.ratio|lrtest|\\.llf\\b"
+   ]
+  },
+  "measurement_error_misclassification": {
+   "calls": [
+    "simex",
+    "mcsimex",
+    "eivreg",
+    "cronbach.alpha",
+    "alpha",
+    "omega"
+   ],
+   "stata": [
+    "eivreg",
+    "simex",
+    "alpha",
+    "rcal"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)measurement.?error|reliabilit|misclassif|errors.in.variables|attenuat"
+   ]
+  },
+  "mediation_post_treatment_variables": {
+   "calls": [
+    "mediate",
+    "Mediation",
+    "cmest",
+    "medflex",
+    "sem",
+    "lavaan",
+    "process"
+   ],
+   "stata": [
+    "medeff",
+    "paramed",
+    "khb",
+    "mediate",
+    "sgmediation",
+    "medsem"
+   ],
+   "regex": [
+    "nlcom\\b[^\\n]*_b\\[[^\\]]+\\][^\\n*]*\\*[^\\n]*_b\\["
+   ],
+   "requires": "(?i)mediat|indirect|sobel|post.?treatment|khb|paramed|medeff|nlcom\\b[^\\n]*_b\\[[^\\]]+\\][^\\n*]*\\*",
+   "weak": [
+    "(?i)mediat|indirect.?effect|sobel|post.?treatment"
+   ]
+  },
+  "missing_data_simple_handling": {
+   "calls": [
+    "dropna",
+    "fillna",
+    "na.omit",
+    "complete.cases",
+    "SimpleImputer",
+    "drop_na",
+    "replace_na",
+    "na_if",
+    "interpolate",
+    "ffill",
+    "bfill"
+   ],
+   "stata": [
+    "mvdecode",
+    "mvencode",
+    "misstable",
+    "mdesc"
+   ],
+   "regex": [
+    "\\bif\\b[^\\n]*[!=<>]=?\\s*\\.(\\s|$|[a-z]\\b)",
+    "na\\.action",
+    "na_values",
+    "na\\.strings",
+    "(==|!=|>=|%in%|\\bna_if\\([^)\\n]*,|\\breplace\\([^)\\n]*|\\bisin\\(\\[?|\\binlist\\([^)\\n]*,)\\s*c?\\(?\\s*-?(9{2,4}|88|77|-9|-8|-7)(?![\\w.])",
+    "(?m)^\\s*(replace|recode)\\b[^\\n]*(=\\s*\\.\\s+if\\b|\\(\\s*-?9+[^)]*=\\s*\\.\\s*\\))"
+   ],
+   "weak": [
+    "(?i)listwise|np\\.nan|\\bNA\\b|\\bNaN\\b",
+    "(?i)listwise|np\\.nan|\\bNaN\\b",
+    "na\\.rm\\s*="
+   ]
+  },
+  "model_selection_information_criteria": {
+   "calls": [
+    "AIC",
+    "BIC",
+    "stepAIC",
+    "AICc",
+    "compare_models",
+    "loo",
+    "waic",
+    "glance",
+    "AICtab",
+    "BICtab",
+    "AICctab",
+    "ICtab",
+    "model.sel"
+   ],
+   "regex": [
+    "\\.(aic|bic)\\b",
+    "estat\\s+ic",
+    "estimates\\s+stats"
+   ],
+   "weak": [
+    "(?i)\\b(aic|bic|waic)\\b"
+   ]
+  },
+  "multilevel_mixed_models": {
+   "calls": [
+    "lmer",
+    "glmer",
+    "lme",
+    "MixedLM",
+    "mixedlm",
+    "glmmTMB",
+    "BinomialBayesMixedGLM",
+    "glmer.nb",
+    "nlme",
+    "brm",
+    "stan_glmer",
+    "gee",
+    "GEE"
+   ],
+   "stata": [
+    "mixed",
+    "melogit",
+    "meqrlogit",
+    "xtmixed",
+    "mepoisson",
+    "meglm",
+    "xtmelogit",
+    "menbreg",
+    "meologit",
+    "xtgee",
+    "gllamm"
+   ],
+   "regex": [
+    "\\(\\s*[\\w\\s+]+\\|\\|?\\s*[\\w:/]+\\s*\\)",
+    "\\|\\|\\s*\\w+\\s*:",
+    "pm\\.\\w+\\(\\s*[\\\"']\\w+[\\\"']\\s*,\\s*mu_\\w+\\s*,\\s*(sigma|sd|tau)_\\w+[^\\n]*(dims|shape)\\s*=",
+    "(?m)^\\s*\\w+\\[\\w+\\]\\s*~\\s*(normal|student_t)\\(\\s*mu_\\w+\\s*,",
+    "(numpyro|pyro)\\.plate\\("
+   ],
+   "weak": [
+    "(?i)random.?(intercept|slope|effect)|multilevel|hierarchical"
+   ]
+  },
+  "multiple_imputation": {
+   "calls": [
+    "mice",
+    "IterativeImputer",
+    "amelia",
+    "MICEData",
+    "missForest",
+    "KNNImputer",
+    "pool",
+    "with_mids",
+    "MICE",
+    "aregImpute",
+    "mi",
+    "missRanger"
+   ],
+   "stata": [
+    "ice",
+    "mim"
+   ],
+   "regex": [
+    "(?m)^\\s*mi\\s+(impute|estimate|set|register|xeq)"
+   ],
+   "weak": [
+    "(?i)multiple.?imputation|rubin"
+   ]
+  },
+  "multiple_testing": {
+   "calls": [
+    "multipletests",
+    "p.adjust",
+    "fdrcorrection",
+    "pairwise.t.test",
+    "TukeyHSD",
+    "pairwise_tukeyhsd",
+    "pairwise.wilcox.test",
+    "glht",
+    "emmeans",
+    "MultiComparison",
+    "qvalue"
+   ],
+   "stata": [
+    "qqvalue",
+    "multproc",
+    "wyoung",
+    "rwolf",
+    "pwcompare",
+    "pwmean"
+   ],
+   "regex": [
+    "(?m)^[ \\t]*(for|forvalues|foreach)\\b[^\\n]*\\n(?:[^\\n]*\\n){0,12}?[^\\n]*(\\bttest\\b|t\\.test|cor\\.test|pearsonr|pointbiserialr|spearmanr|ttest_ind|chi2|chisq\\.test|wilcox|mannwhitneyu|ranksums|f_oneway|kruskal|pvalues?\\b|\\bp\\s*<|p\\.value|r\\(p\\)|\\bregress\\b|\\blogit\\b|\\blm\\(|\\bglm\\(|\\.fit\\(\\))",
+    "[sl]apply\\([^\\n]*(t\\.test|cor\\.test|wilcox\\.test|chisq\\.test|\\blm\\(|\\bglm\\()",
+    "\\.apply\\([^\\n]*(ttest|pearsonr|pointbiserialr|spearmanr|mannwhitneyu)"
+   ],
+   "weak": [
+    "(?i)bonferroni|\\bholm\\b|sidak|\\bfdr\\b|benjamini|family.?wise"
+   ]
+  },
+  "network_description_density_degree_paths_components": {
+   "calls": [
+    "density",
+    "transitivity",
+    "average_clustering",
+    "diameter",
+    "average_shortest_path_length",
+    "connected_components",
+    "number_connected_components",
+    "graph.density",
+    "edge_density",
+    "mean_distance",
+    "components",
+    "degree",
+    "degree_distribution",
+    "gden",
+    "reciprocity",
+    "nx.Graph",
+    "nx.DiGraph",
+    "graph_from_data_frame",
+    "graph_from_edgelist",
+    "from_pandas_edgelist"
+   ],
+   "regex": [
+    "import networkx",
+    "library\\((igraph|sna|network|tidygraph)\\)",
+    "(?m)^\\s*nw\\w+\\b"
+   ],
+   "requires": "(?im)networkx|igraph|library\\((sna|network|tidygraph|statnet)\\)|\\bnx\\.|^\\s*nw\\w+\\b|graph_from"
+  },
+  "network_regression_qap_dyadic_dependence": {
+   "calls": [
+    "netlm",
+    "netlogit",
+    "qaptest",
+    "mrqap.dsp",
+    "mrqap.dsy",
+    "qap",
+    "MRQAP",
+    "dyadRobust"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)\\bm?r?qap\\b|dyad"
+   ]
+  },
+  "network_sampling_design_based_estimation": {
+   "calls": [
+    "RDS.I.estimates",
+    "RDS.II.estimates",
+    "RDS.SS.estimates",
+    "as.rds.data.frame"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)snowball|respondent.?driven|\\bRDS\\b|network.?sampl|scale.?up"
+   ]
+  },
+  "neural_networks_training": {
+   "calls": [
+    "MLPClassifier",
+    "MLPRegressor",
+    "Sequential",
+    "keras_model_sequential",
+    "nnet",
+    "neuralnet",
+    "nn.Linear",
+    "Trainer"
+   ],
+   "regex": [
+    "(import|from)\\s+(torch|tensorflow|keras|jax|flax)\\b",
+    "library\\((keras|torch|tensorflow|nnet|neuralnet)\\)",
+    "nn\\.Module|\\.backward\\(|optimizer\\.step|\\.compile\\(\\s*(optimizer|loss)"
+   ]
+  },
+  "ols_linear_regression": {
+   "calls": [
+    "lm",
+    "OLS",
+    "ols",
+    "smf.ols",
+    "LinearRegression",
+    "feols",
+    "felm",
+    "lm_robust",
+    "WLS",
+    "lm.fit",
+    "linregress",
+    "np.polyfit",
+    "lstsq"
+   ],
+   "stata": [
+    "regress",
+    "reg",
+    "areg",
+    "reghdfe",
+    "regr",
+    "regre",
+    "regres"
+   ],
+   "regex": [
+    "family\\s*=\\s*\"?gaussian"
+   ]
+  },
+  "ordinal_multinomial_models": {
+   "calls": [
+    "polr",
+    "multinom",
+    "OrderedModel",
+    "MNLogit",
+    "clm",
+    "clmm",
+    "vglm",
+    "mlogit",
+    "mnlogit",
+    "smf.mnlogit",
+    "orm"
+   ],
+   "stata": [
+    "ologit",
+    "oprobit",
+    "mlogit",
+    "mprobit",
+    "gologit2",
+    "clogit",
+    "asclogit",
+    "cmclogit",
+    "nlogit",
+    "meologit"
+   ],
+   "regex": [
+    "multi_class\\s*="
+   ],
+   "weak": [
+    "(?i)multinomial|ordinal|ordered.?(logit|probit)"
+   ]
+  },
+  "outliers_influence_robust_regression": {
+   "calls": [
+    "rlm",
+    "RLM",
+    "lmrob",
+    "HuberRegressor",
+    "cooks.distance",
+    "influence.measures",
+    "winsorize",
+    "winsor",
+    "Winsorize",
+    "get_influence",
+    "OLSInfluence",
+    "hatvalues",
+    "dfbetas",
+    "RANSACRegressor",
+    "TheilSenRegressor",
+    "rq",
+    "QuantReg",
+    "quantreg",
+    "boxplot.stats",
+    "zscore",
+    "influencePlot"
+   ],
+   "stata": [
+    "rreg",
+    "winsor",
+    "winsor2",
+    "dfbeta",
+    "qreg",
+    "mmregress",
+    "robreg",
+    "lvr2plot"
+   ],
+   "regex": [
+    "predict\\s+\\w+\\s*,\\s*(cooksd|rstudent|rstandard|leverage|hat|dfits)",
+    "quantile\\([^)]*0?\\.(99|01|995|005)",
+    "r\\(p(1|5|95|99)\\)",
+    "(?i)\\bwinsor\\w*"
+   ],
+   "weak": [
+    "(?i)outlier|winsor|trimm?ed|cook'?s",
+    "\\.clip\\("
+   ]
+  },
+  "panel_fixed_random_effects": {
+   "calls": [
+    "plm",
+    "PanelOLS",
+    "RandomEffects",
+    "feols",
+    "felm",
+    "pdata.frame",
+    "feglm",
+    "fepois",
+    "FirstDifferenceOLS",
+    "BetweenOLS",
+    "phtest",
+    "lfe",
+    "absorbing_ls"
+   ],
+   "stata": [
+    "xtreg",
+    "xtset",
+    "reghdfe",
+    "areg",
+    "xtlogit",
+    "xtpoisson",
+    "xtivreg",
+    "ppmlhdfe",
+    "xtdescribe",
+    "xtsum",
+    "xtivreg2"
+   ],
+   "regex": [
+    "absorb\\(",
+    "EntityEffects|TimeEffects",
+    "C\\(\\w*(id|firm|state|year|country|unit|person)\\w*\\)",
+    "\\bi\\.(year|state|id|firm|country|wave|time)\\w*\\b",
+    "factor\\(\\s*(year|state|id|firm|country|wave|time)\\w*\\s*\\)"
+   ],
+   "weak": [
+    "(?i)fixed.?effects?|within.?estimat"
+   ]
+  },
+  "pca_dimension_reduction": {
+   "calls": [
+    "PCA",
+    "prcomp",
+    "princomp",
+    "FactorAnalysis",
+    "factanal",
+    "TruncatedSVD",
+    "TSNE",
+    "UMAP",
+    "fa",
+    "principal",
+    "KernelPCA",
+    "IncrementalPCA",
+    "MCA",
+    "svd"
+   ],
+   "stata": [
+    "pca",
+    "factor",
+    "pcamat",
+    "mca"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)principal.?comp|factor.?analy"
+   ]
+  },
+  "permutation_randomization_test": {
+   "calls": [
+    "permutation_test",
+    "permutation_test_score",
+    "permTest",
+    "independence_test",
+    "oneway_test",
+    "perm.test",
+    "ri2",
+    "conduct_ri"
+   ],
+   "stata": [
+    "permute",
+    "ritest"
+   ],
+   "regex": [
+    "(?m)^[ \\t]*for\\b[^\\n]*\\n(?:[^\\n]*\\n){0,8}?[^\\n]*\\b(permutation|shuffle)\\(",
+    "\\[[^\\]\\n]*\\b(permutation|shuffle)\\([^\\n]*\\bfor\\b[^\\n]*\\brange\\(",
+    "replicate\\([^\\n]*\\bsample\\("
+   ],
+   "weak": [
+    "(?i)permut|randomi[sz]ation.?inference|placebo.?test",
+    "(?<![\\w.])(?:[\\w.]+\\.)?np\\.random\\.permutation\\s*\\(",
+    "(?<![\\w.])(?:[\\w.]+\\.)?rng\\.permutation\\s*\\("
+   ]
+  },
+  "propensity_score_matching_weighting": {
+   "calls": [
+    "matchit",
+    "Match",
+    "weightit",
+    "PropensityScoreMatching",
+    "match.data",
+    "GenMatch",
+    "ebalance",
+    "cobalt",
+    "bal.tab",
+    "twang",
+    "ps",
+    "CBPS",
+    "NearestNeighborMatch",
+    "PsmPy"
+   ],
+   "stata": [
+    "psmatch2",
+    "pscore",
+    "kmatch",
+    "cem",
+    "ebalance",
+    "pstest",
+    "nnmatch",
+    "tebalance"
+   ],
+   "regex": [
+    "teffects\\s+(psmatch|ipw|nnmatch|ipwra|aipw)",
+    "(?i)\\b(ipw|iptw|pscore|propensity)\\w*\\s*(=(?!=)|<-)"
+   ],
+   "weak": [
+    "(?i)propensity|p_?score|\\bip(t)?w\\b|inverse.?prob|MatchIt|WeightIt|entropy.?balanc|overlap|common.?support"
+   ]
+  },
+  "randomized_experiments_design_based_inference": {
+   "calls": [
+    "difference_in_means",
+    "lm_lin",
+    "complete_ra",
+    "block_ra",
+    "cluster_ra",
+    "randomize",
+    "ri2",
+    "conduct_ri",
+    "declare_ra"
+   ],
+   "stata": [
+    "ritest",
+    "randtreat",
+    "randomize"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)random(ly)?.?assign|randomi[sz]ed|\\brct\\b|\\btrial\\b|\\barms?\\b|treatment.?(arm|group)|control.?group|intent(ion)?.?to.?treat|\\bitt\\b|experiment"
+   ]
+  },
+  "rank_tests_wilcoxon_sign": {
+   "calls": [
+    "wilcox.test",
+    "mannwhitneyu",
+    "wilcoxon",
+    "ranksums",
+    "kruskal",
+    "kruskal.test",
+    "friedmanchisquare",
+    "friedman.test",
+    "wilcox_test",
+    "kruskal_test",
+    "median_test",
+    "dunn.test"
+   ],
+   "stata": [
+    "ranksum",
+    "signrank",
+    "signtest",
+    "kwallis",
+    "median",
+    "nptrend"
+   ],
+   "regex": []
+  },
+  "regression_discontinuity": {
+   "calls": [
+    "rdrobust",
+    "RDestimate",
+    "rdplot",
+    "rddensity",
+    "rdbwselect",
+    "rdd_data",
+    "rdd_reg_lm",
+    "DCdensity",
+    "rdmc",
+    "rdms"
+   ],
+   "stata": [
+    "rdrobust",
+    "rd",
+    "rddensity",
+    "rdplot",
+    "rdbwselect",
+    "rdwinselect",
+    "rdrandinf",
+    "rdmc"
+   ],
+   "regex": [
+    "(?i)\\b(bandwidth|bw|cutoff)\\s*(=|<-)[^\\n]*\\n[\\s\\S]{0,600}\\babs\\(|\\|\\s*\\w+\\s*-\\s*\\w*cut\\w*\\s*\\|"
+   ],
+   "weak": [
+    "(?i)discontinuity|\\bcut.?off\\b|running.?var|forcing.?var|bandwidth|\\brdd\\b"
+   ]
+  },
+  "regularization_ridge_lasso": {
+   "calls": [
+    "Lasso",
+    "Ridge",
+    "ElasticNet",
+    "LassoCV",
+    "RidgeCV",
+    "ElasticNetCV",
+    "glmnet",
+    "cv.glmnet",
+    "lars",
+    "LassoLars",
+    "RidgeClassifier",
+    "SGDClassifier",
+    "hdm",
+    "rlasso",
+    "ncvreg"
+   ],
+   "stata": [
+    "lasso",
+    "elasticnet",
+    "cvlasso",
+    "rlasso",
+    "dsregress",
+    "poregress",
+    "xporegress",
+    "lasso2",
+    "pdslasso",
+    "ridgereg"
+   ],
+   "regex": [
+    "penalty\\s*=\\s*['\"](l1|l2|elasticnet)",
+    "LogisticRegression(CV)?\\((?![^)]*penalty\\s*=\\s*(None|['\"]none))",
+    "(?i)\\b(l1|l2)_?(ratio|reg|penalty)\\s*=",
+    "weight_decay\\s*=",
+    "linear_reg\\([^)]*penalty",
+    "logistic_reg\\([^)]*penalty",
+    "set_engine\\(\\s*[\\\"']glmnet"
+   ],
+   "weak": [
+    "(?i)\\blasso\\b|\\bridge\\b|elastic.?net|regulari[sz]"
+   ]
+  },
+  "selection_bias_collider_conditioning": {
+   "calls": [
+    "heckit",
+    "selection",
+    "Heckman",
+    "sampleSelection"
+   ],
+   "stata": [
+    "heckman",
+    "heckprob",
+    "heckprobit",
+    "heckoprobit"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)heckman|heckit|selection.?(model|bias|equation)|collider|sample.?selection|inverse.?mills|\\bimr\\b|survivor|attrition"
+   ]
+  },
+  "sensitivity_analysis_unmeasured_confounding_evalue": {
+   "calls": [
+    "evalues.RR",
+    "evalues.OR",
+    "evalues.HR",
+    "evalue",
+    "sensemakr",
+    "ovb_bounds",
+    "psens",
+    "hlsens",
+    "tipr",
+    "konfound",
+    "senm"
+   ],
+   "stata": [
+    "sensemakr",
+    "evalue",
+    "rbounds",
+    "mhbounds",
+    "psacalc",
+    "konfound"
+   ],
+   "regex": [
+    "\\bevalues?\\.\\w+\\("
+   ],
+   "weak": [
+    "(?i)e-?values?\\b|sensitivity.?analy|rosenbaum|unmeasured|unobserved.?confound|oster|coefficient.?stabil"
+   ]
+  },
+  "specification_tests_hausman_reset_nonnested": {
+   "calls": [
+    "hausman",
+    "phtest",
+    "resettest",
+    "linear_reset",
+    "coxtest",
+    "jtest",
+    "encomptest",
+    "linear_harvey_collier",
+    "vuong"
+   ],
+   "stata": [
+    "hausman",
+    "ovtest",
+    "linktest",
+    "nnest",
+    "xtoverid"
+   ],
+   "regex": [
+    "estat\\s+ovtest",
+    "estat\\s+endog\\w*",
+    "\\bendog\\(\\w"
+   ],
+   "weak": [
+    "(?i)hausman|\\breset\\b|ramsey|non.?nested|vuong"
+   ]
+  },
+  "splines_nonlinear_terms": {
+   "calls": [
+    "ns",
+    "bs",
+    "rcs",
+    "SplineTransformer",
+    "gam",
+    "lowess",
+    "loess",
+    "PolynomialFeatures",
+    "poly",
+    "pspline",
+    "cr",
+    "smooth.spline",
+    "LinearGAM",
+    "pygam",
+    "BSpline",
+    "UnivariateSpline",
+    "lsp",
+    "naturalSpline",
+    "bSpline",
+    "rcspline.eval"
+   ],
+   "stata": [
+    "mkspline",
+    "lowess",
+    "lpoly",
+    "fp",
+    "mfp",
+    "npregress",
+    "makespline"
+   ],
+   "regex": [
+    "~[^\\n]*\\bs\\(\\s*\\w+"
+   ],
+   "weak": [
+    "(?i)spline|polynomial|quadratic",
+    "I\\(\\s*\\w+\\s*\\^\\s*[23]\\s*\\)",
+    "c\\.(\\w+)##c\\.\\1\\b",
+    "\\b(\\w+)_?(sq|squared|2)\\s*(<-|=)\\s*\\w+\\s*(\\^|\\*\\*)\\s*2",
+    "(?m)^\\s*gen(erate)?\\s+\\w+\\s*=\\s*(\\w+)\\s*(\\^\\s*2|\\*\\s*\\2)\\b"
+   ]
+  },
+  "structural_equivalence_blockmodels": {
+   "calls": [
+    "blockmodel",
+    "equiv.clust",
+    "sedist",
+    "concor",
+    "sbm",
+    "BlockModel",
+    "stochastic_block_model",
+    "estimateSimpleSBM",
+    "blockmodeling",
+    "optRandomParC"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)blockmodel|structural.?equiv|concor|stochastic.?block|regular.?equiv"
+   ]
+  },
+  "subgroup_and_interaction": {
+   "calls": [
+    "interaction",
+    "interact_plot",
+    "sim_slopes",
+    "emtrends",
+    "interplot",
+    "marginaleffects",
+    "slopes"
+   ],
+   "stata": [
+    "contrast",
+    "lincom",
+    "interflex"
+   ],
+   "regex": [
+    "~[^,\\n]*[\\w)]\\s*[*:]\\s*[\\w(C]",
+    "\\w##\\w|\\b[ic]\\.\\w+#[ic]?\\.?\\w+",
+    "(?m)^\\s*(by|bysort)\\s+\\w+[^:\\n]*:\\s*(reg|regress|logit|ttest|probit|poisson|xtreg|reghdfe|stcox)\\b",
+    "\\.groupby\\([^)]*\\)\\s*\\.apply\\([^\\n]*(ols|fit|ttest|regress)"
+   ],
+   "weak": [
+    "(?i)subgroup|heterogen|interaction|moderat|effect.?modif"
+   ]
+  },
+  "sur_systems": {
+   "calls": [
+    "systemfit",
+    "SUR",
+    "IV3SLS"
+   ],
+   "stata": [
+    "sureg",
+    "reg3",
+    "mvreg",
+    "suest",
+    "nlsur"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)seemingly.?unrelated"
+   ]
+  },
+  "survey_weights_sampling_poststratification": {
+   "calls": [
+    "svydesign",
+    "svyglm",
+    "svymean",
+    "svyby",
+    "svytotal",
+    "svytable",
+    "svychisq",
+    "as_survey_design",
+    "as_survey",
+    "WLS",
+    "DescrStatsW",
+    "postStratify",
+    "rake",
+    "calibrate",
+    "survey_mean",
+    "svrepdesign",
+    "weighted.mean",
+    "wtd.mean",
+    "anesrake"
+   ],
+   "stata": [
+    "svyset",
+    "svy",
+    "svydescribe",
+    "ipfraking",
+    "calibrate",
+    "survwgt"
+   ],
+   "regex": [
+    "(?m)^\\s*svy\\b",
+    "sample_weight|freq_weights|var_weights",
+    "\\[\\s*(pw|pweight|iw|iweight)\\s*="
+   ],
+   "weak": [
+    "(?i)post.?strat|raking|survey.?weight|sampling.?weight|design.?effect|\\bpsu\\b|\\bstrata\\b",
+    "\\bweights?\\s*=\\s*[\\w~$.\"'\\[]",
+    "\\[\\s*(aw|aweight|fw|fweight)\\s*="
+   ]
+  },
+  "survival_censoring_cox": {
+   "calls": [
+    "coxph",
+    "Surv",
+    "survfit",
+    "CoxPHFitter",
+    "KaplanMeierFitter",
+    "survreg",
+    "CoxPHSurvivalAnalysis",
+    "cox.zph",
+    "logrank_test",
+    "survdiff",
+    "PHReg",
+    "flexsurvreg",
+    "WeibullAFTFitter",
+    "cuminc",
+    "crr",
+    "coxme",
+    "NelsonAalenFitter",
+    "kaplan_meier_estimator",
+    "concordance_index_censored"
+   ],
+   "stata": [
+    "stset",
+    "stcox",
+    "sts",
+    "streg",
+    "stcrreg",
+    "stcurve",
+    "stsplit",
+    "stphplot",
+    "stpm2",
+    "ltable"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)kaplan.?meier|hazard|survival|time.?to.?event"
+   ]
+  },
+  "time_series_ar_errors": {
+   "calls": [
+    "arima",
+    "auto.arima",
+    "ARIMA",
+    "SARIMAX",
+    "AutoReg",
+    "acf",
+    "pacf",
+    "VAR",
+    "Arima",
+    "plot_acf",
+    "plot_pacf",
+    "acorr_ljungbox",
+    "Box.test",
+    "ets",
+    "forecast",
+    "seasonal_decompose",
+    "stl",
+    "ts",
+    "tsibble",
+    "ar",
+    "dynlm",
+    "ARDL"
+   ],
+   "stata": [
+    "arima",
+    "tsset",
+    "var",
+    "corrgram",
+    "ac",
+    "pac",
+    "wntestq",
+    "arch",
+    "varsoc",
+    "tsline",
+    "irf",
+    "ardl"
+   ],
+   "regex": [
+    "\\.shift\\(|\\.diff\\(|\\.rolling\\(|\\.pct_change\\(",
+    "\\b[LDF]\\d*\\.\\w+",
+    "\\blag\\(\\s*\\w+|\\blead\\(\\s*\\w+",
+    "\\w+\\[_n\\s*-\\s*\\d+\\]"
+   ],
+   "weak": [
+    "(?i)time.?series|autoregress|seasonal"
+   ]
+  },
+  "tobit_censoring_selection": {
+   "calls": [
+    "tobit",
+    "censReg",
+    "Tobit",
+    "heckit",
+    "selection",
+    "vglm",
+    "truncreg",
+    "crch"
+   ],
+   "stata": [
+    "tobit",
+    "intreg",
+    "cnreg",
+    "heckman",
+    "truncreg",
+    "churdle",
+    "xttobit",
+    "metobit"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)\\btobit\\b|censor(ed|ing)\\b|truncat|top.?cod|floor.?effect|ceiling.?effect"
+   ]
+  },
+  "topic_models_word_embeddings": {
+   "calls": [
+    "LatentDirichletAllocation",
+    "LDA",
+    "LdaModel",
+    "LdaMulticore",
+    "stm",
+    "Word2Vec",
+    "textmodel_lda",
+    "searchK",
+    "NMF",
+    "BERTopic",
+    "CountVectorizer",
+    "TfidfVectorizer",
+    "dfm",
+    "FastText",
+    "SentenceTransformer",
+    "keyATM",
+    "CoherenceModel",
+    "estimateEffect",
+    "tokens",
+    "textmodel_wordfish",
+    "textmodel_wordscores",
+    "Doc2Vec",
+    "KeyedVectors",
+    "LDAModel",
+    "CTModel",
+    "HDPModel"
+   ],
+   "stata": [
+    "ldagibbs",
+    "txttool"
+   ],
+   "regex": [
+    "(import|from)\\s+(gensim|spacy|nltk|transformers|sentence_transformers|bertopic)\\b",
+    "library\\((stm|quanteda|topicmodels|text2vec|tidytext|tm|word2vec)\\)"
+   ],
+   "weak": [
+    "(?i)word2vec|embedding|topic.?model|\\blda\\b|tf.?idf|bag.?of.?words"
+   ]
+  },
+  "train_test_leakage": {
+   "calls": [
+    "train_test_split",
+    "createDataPartition",
+    "initial_split",
+    "sample.split",
+    "GroupKFold",
+    "TimeSeriesSplit",
+    "fit_transform",
+    "GroupShuffleSplit",
+    "StratifiedShuffleSplit",
+    "training",
+    "testing",
+    "splitsample",
+    "cross_val_score",
+    "cross_validate",
+    "cross_val_predict",
+    "GridSearchCV",
+    "KFold",
+    "StratifiedKFold",
+    "cv.glmnet",
+    "trainControl",
+    "vfold_cv",
+    "initial_time_split"
+   ],
+   "stata": [
+    "splitsample",
+    "crossfold"
+   ],
+   "regex": [
+    "(?i)\\btest\\w*\\s*(<-|=)\\s*sample\\(",
+    "(?i)hold.?out|out.?of.?sample|test_size|x_test|\\btest_idx|train_idx|\\[\\s*-\\s*test\\b|\\btrain\\w*\\s*(<-|=)[^=]",
+    "runiform\\(\\)\\s*[<>]",
+    "(?i)predict\\w*\\s+\\w+\\s+if\\s+\\w*(test|hold|valid|train)\\w*\\s*[=!]=",
+    "(?m)^\\s*(g|gen|generate)\\s+(byte\\s+)?\\w+\\s*=\\s*\\w+\\s*<\\s*0?\\.\\d+\\s*(//.*)?$[\\s\\S]*\\bif\\s+!?\\w+",
+    "\\.iloc\\[\\s*:\\s*\\w+\\s*\\][^\\n]*\\.iloc\\[\\s*\\w+\\s*:\\s*\\]"
+   ]
+  },
+  "tree_ensembles_random_forest_boosting": {
+   "calls": [
+    "RandomForestClassifier",
+    "RandomForestRegressor",
+    "GradientBoostingClassifier",
+    "GradientBoostingRegressor",
+    "XGBClassifier",
+    "XGBRegressor",
+    "LGBMClassifier",
+    "LGBMRegressor",
+    "randomForest",
+    "ranger",
+    "xgboost",
+    "xgb.train",
+    "gbm",
+    "DecisionTreeClassifier",
+    "DecisionTreeRegressor",
+    "rpart",
+    "lightgbm",
+    "lgb.train",
+    "CatBoostClassifier",
+    "CatBoostRegressor",
+    "HistGradientBoostingClassifier",
+    "HistGradientBoostingRegressor",
+    "ExtraTreesClassifier",
+    "ExtraTreesRegressor",
+    "causal_forest",
+    "regression_forest",
+    "AdaBoostClassifier",
+    "BaggingClassifier",
+    "ctree",
+    "cforest",
+    "bart",
+    "rand_forest",
+    "boost_tree"
+   ],
+   "stata": [
+    "rforest",
+    "boost",
+    "crtrees",
+    "pystacked"
+   ],
+   "regex": [
+    "(import|from)\\s+(xgboost|lightgbm|catboost)\\b",
+    "feature_importances_|permutation_importance|varImp\\("
+   ]
+  },
+  "two_group_comparison_test": {
+   "calls": [
+    "t.test",
+    "ttest_ind",
+    "ttest_rel",
+    "ttest_1samp",
+    "chi2_contingency",
+    "chisq.test",
+    "fisher.test",
+    "fisher_exact",
+    "prop.test",
+    "proportions_ztest",
+    "f_oneway",
+    "aov",
+    "anova_lm",
+    "oneway.test",
+    "CompareMeans",
+    "ttest_ind_from_stats",
+    "pairwise.t.test",
+    "t_test",
+    "chisq_test",
+    "mcnemar",
+    "mcnemar.test",
+    "var.test",
+    "levene",
+    "leveneTest",
+    "bartlett.test",
+    "ks_2samp",
+    "ks.test"
+   ],
+   "stata": [
+    "ttest",
+    "prtest",
+    "anova",
+    "oneway",
+    "sdtest",
+    "robvar",
+    "esize",
+    "tabi",
+    "ttesti",
+    "prtesti",
+    "ksmirnov",
+    "mcc"
+   ],
+   "regex": [
+    "(?m)^\\s*(?:\\w+\\s*:\\s*)*tab(ulate|ulat|ula|ul|u)?\\d?\\s+\\w+\\s+\\w+[^\\n]*,[^\\n]*\\b(chi2?|exact|lrchi2)\\b"
+   ]
+  },
+  "two_mode_bipartite_ego_networks": {
+   "calls": [
+    "projected_graph",
+    "weighted_projected_graph",
+    "bipartite_projection",
+    "is_bipartite",
+    "ego_graph",
+    "make_ego_graph",
+    "ego",
+    "as_incidence_matrix",
+    "graph_from_incidence_matrix",
+    "graph_from_biadjacency_matrix",
+    "biadjacency_matrix",
+    "ego_network",
+    "egor"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)bipartite|two.?mode|ego.?net|affiliation.?(net|matrix)|incidence.?matrix"
+   ]
+  },
+  "unit_roots_cointegration": {
+   "calls": [
+    "adfuller",
+    "kpss",
+    "adf.test",
+    "ur.df",
+    "coint",
+    "ca.jo",
+    "pp.test",
+    "kpss.test",
+    "select_coint_rank",
+    "VECM",
+    "po.test",
+    "coint_johansen",
+    "ur.kpss",
+    "ur.pp",
+    "ndiffs",
+    "zivot_andrews",
+    "purtest"
+   ],
+   "stata": [
+    "dfuller",
+    "pperron",
+    "dfgls",
+    "vecrank",
+    "vec",
+    "xtunitroot",
+    "kpss",
+    "zandrews",
+    "xtcointtest",
+    "egranger"
+   ],
+   "regex": [],
+   "weak": [
+    "(?i)cointegrat|unit.?root|stationar|dickey"
+   ]
+  },
+  "variable_selection_stepwise": {
+   "calls": [
+    "step",
+    "stepAIC",
+    "regsubsets",
+    "SelectKBest",
+    "RFE",
+    "RFECV",
+    "SequentialFeatureSelector",
+    "SelectFromModel",
+    "VarianceThreshold",
+    "f_classif",
+    "f_regression",
+    "mutual_info_classif",
+    "chi2",
+    "leaps",
+    "SelectPercentile",
+    "bestglm",
+    "Boruta",
+    "ols_step_both_p",
+    "ols_step_forward_p",
+    "ols_step_backward_p",
+    "dredge"
+   ],
+   "stata": [
+    "stepwise",
+    "sw",
+    "vselect",
+    "gvselect",
+    "allpossible"
+   ],
+   "regex": [
+    "abs\\([^\\n]*\\bcor\\(",
+    "\\.corr\\w*\\([^\\n]*\\)[^\\n]*\\.(abs|sort_values|nlargest)\\("
+   ],
+   "weak": [
+    "(?i)stepwise|feature.?select|best.?subset|univariate.?(screen|filter)|\\btop_?k\\b"
+   ]
+  },
+  "language_semantics_merges_joins": {
+   "calls": [
+    "merge",
+    "join",
+    "left_join",
+    "inner_join",
+    "right_join",
+    "full_join",
+    "anti_join",
+    "semi_join",
+    "concat",
+    "rbind",
+    "bind_rows",
+    "bind_cols",
+    "pd.merge",
+    "merge_asof",
+    "groupby",
+    "group_by",
+    "aggregate",
+    "pivot",
+    "pivot_table",
+    "pivot_longer",
+    "pivot_wider",
+    "melt",
+    "reshape",
+    "summarise",
+    "summarize",
+    "agg",
+    "duplicated",
+    "drop_duplicates",
+    "distinct",
+    "explode",
+    "crossing",
+    "expand.grid"
+   ],
+   "stata": [
+    "merge",
+    "joinby",
+    "append",
+    "cross",
+    "reshape",
+    "collapse",
+    "duplicates",
+    "contract",
+    "fillin",
+    "expand",
+    "statsby",
+    "egen",
+    "frlink",
+    "bysort",
+    "by"
+   ],
+   "regex": [
+    "%in%",
+    "\\.map\\(",
+    "\\.isin\\("
+   ]
+  },
+  "language_semantics_missing_values": {
+   "always": true,
+   "regex": []
+  }
+ },
+ "bare_only": [
+  "step",
+  "density",
+  "sampling",
+  "match",
+  "process",
+  "selection",
+  "strength",
+  "similarity",
+  "components",
+  "degree",
+  "training",
+  "testing",
+  "tokens",
+  "fa",
+  "ar",
+  "ts",
+  "poly",
+  "cut",
+  "ns",
+  "bs",
+  "cr",
+  "sem",
+  "alpha",
+  "omega",
+  "kappa",
+  "auc",
+  "roc",
+  "gof",
+  "pool",
+  "mi",
+  "ps",
+  "kde",
+  "gam",
+  "anova",
+  "glance",
+  "loo",
+  "boot",
+  "optim",
+  "mle",
+  "did",
+  "rq",
+  "ets",
+  "forecast",
+  "stl",
+  "lm",
+  "gls",
+  "gmm",
+  "nlm",
+  "ml",
+  "hausman",
+  "interaction",
+  "margins",
+  "slopes",
+  "calibrate",
+  "rake",
+  "ego",
+  "sbm",
+  "qap",
+  "hurdle",
+  "tobit",
+  "mediate",
+  "lavaan",
+  "pam",
+  "principal",
+  "stan",
+  "jags",
+  "scale",
+  "sample",
+  "aov",
+  "rd",
+  "ac",
+  "var"
+ ]
+}

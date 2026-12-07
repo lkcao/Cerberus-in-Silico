@@ -1,0 +1,1 @@
+Goal: (1) compare recovery between treated and untreated patients, one observation per patient; (2) report which of the 12 biomarkers are associated with recovery; (3) report the out-of-sample accuracy of a logistic model predicting recovery from the biomarkers and age. Inputs: patients.csv, visits.csv. Outputs: printed to the console.

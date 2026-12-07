@@ -1,0 +1,54 @@
+{
+ "about": "Seeded example in R: five planted defects in selftest/r/analysis.R. A defect counts as reported when a blocking or should-fix finding matches 'pattern' and is anchored within 6 lines of one of 'lines'; 'still_present' is a pattern that matches the certified code (comment lines removed) only if the defect is still there.",
+ "example": "r",
+ "defects": [
+  {
+   "name": "merge multiplies patient rows (visits are many per patient), yet analysed as one row per patient",
+   "lines": [
+    12,
+    16,
+    20,
+    21
+   ],
+   "pattern": "merge|duplicat|one row per patient|fan.?out|multipl|inflat|pseudo.?replic",
+   "still_present": "t\\.test\\([^)]*data\\s*=\\s*df\\b"
+  },
+  {
+   "name": "age 999 (unknown) averaged and modelled as a real age",
+   "lines": [
+    16,
+    35
+   ],
+   "pattern": "999",
+   "still_present": "^(?![\\s\\S]*(==\\s*999|!=\\s*999|na\\.strings|na_if\\(|%in%\\s*c?\\(?\\s*999))"
+  },
+  {
+   "name": "scaling and feature selection on all data before the train/test split (leakage)",
+   "lines": [
+    35,
+    37,
+    38
+   ],
+   "pattern": "leak|before the split|before split|prior to (the )?split|on (all|the full) data|test (set|rows|data) (is|are|were) used",
+   "still_present": "scale\\([\\s\\S]*\\bsample\\("
+  },
+  {
+   "name": "random split without a seed (accuracy not reproducible)",
+   "lines": [
+    39
+   ],
+   "pattern": "seed|reproducib|non-?determin|differs? between runs",
+   "still_present": "^(?![\\s\\S]*set\\.seed)"
+  },
+  {
+   "name": "12 biomarkers tested, only significant ones printed, no multiplicity correction",
+   "lines": [
+    27,
+    28,
+    29
+   ],
+   "pattern": "multiple (test|compar)|bonferroni|false discovery|multiplicity|12 (tests|biomarkers|comparisons)|family-?wise|selective",
+   "still_present": "(?i)^(?![\\s\\S]*(p\\.adjust|bonferroni|holm|/ ?length\\(biomarkers\\)|/ ?12\\b))"
+  }
+ ]
+}

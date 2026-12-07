@@ -1,0 +1,913 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="344pt" viewBox="0 0 720 344" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T01:19:29.050757</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 344 
+L 720 344 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 12 10 
+L 114 10 
+Q 120 10 120 16 
+L 120 258 
+Q 120 264 114 264 
+L 12 264 
+Q 6 264 6 258 
+L 6 16 
+Q 6 10 12 10 
+z
+" clip-path="url(#pb551174f69)" style="fill: #fafafc; stroke: #d9dce3; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 148 10 
+L 384 10 
+Q 390 10 390 16 
+L 390 258 
+Q 390 264 384 264 
+L 148 264 
+Q 142 264 142 258 
+L 142 16 
+Q 142 10 148 10 
+z
+" clip-path="url(#pb551174f69)" style="fill: #fafafc; stroke: #d9dce3; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 412 10 
+L 612 10 
+Q 618 10 618 16 
+L 618 258 
+Q 618 264 612 264 
+L 412 264 
+Q 406 264 406 258 
+L 406 16 
+Q 406 10 412 10 
+z
+" clip-path="url(#pb551174f69)" style="fill: #fafafc; stroke: #d9dce3; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 632 10 
+L 708 10 
+Q 714 10 714 16 
+L 714 258 
+Q 714 264 708 264 
+L 632 264 
+Q 626 264 626 258 
+L 626 16 
+Q 626 10 632 10 
+z
+" clip-path="url(#pb551174f69)" style="fill: #fafafc; stroke: #d9dce3; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 11 288 
+L 469 288 
+Q 474 288 474 293 
+L 474 333 
+Q 474 338 469 338 
+L 11 338 
+Q 6 338 6 333 
+L 6 293 
+Q 6 288 11 288 
+z
+" clip-path="url(#pb551174f69)" style="fill: #ffffff; stroke: #d9dce3; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 18 40 
+L 108 40 
+Q 112 40 112 44 
+L 112 70 
+Q 112 74 108 74 
+L 18 74 
+Q 14 74 14 70 
+L 14 44 
+Q 14 40 18 40 
+z
+" clip-path="url(#pb551174f69)" style="fill: #f0f2f6; stroke: #9199a8; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 18 88 
+L 108 88 
+Q 112 88 112 92 
+L 112 122 
+Q 112 126 108 126 
+L 18 126 
+Q 14 126 14 122 
+L 14 92 
+Q 14 88 18 88 
+z
+" clip-path="url(#pb551174f69)" style="fill: #f0f2f6; stroke: #9199a8; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 18 140 
+L 108 140 
+Q 112 140 112 144 
+L 112 174 
+Q 112 178 108 178 
+L 18 178 
+Q 14 178 14 174 
+L 14 144 
+Q 14 140 18 140 
+z
+" clip-path="url(#pb551174f69)" style="fill: #f0f2f6; stroke: #9199a8; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 14 207.5 
+L 112 207.5 
+L 112 250.5 
+L 14 250.5 
+z
+" clip-path="url(#pb551174f69)" style="fill: #fbf4df"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 63 247 
+C 75.994952 247 88.459414 247.368782 97.648232 248.025126 
+C 106.837051 248.68147 112 249.571789 112 250.5 
+C 112 251.428211 106.837051 252.31853 97.648232 252.974874 
+C 88.459414 253.631218 75.994952 254 63 254 
+C 50.005048 254 37.540586 253.631218 28.351768 252.974874 
+C 19.162949 252.31853 14 251.428211 14 250.5 
+C 14 249.571789 19.162949 248.68147 28.351768 248.025126 
+C 37.540586 247.368782 50.005048 247 63 247 
+z
+" clip-path="url(#pb551174f69)" style="fill: #fbf4df; stroke: #c6a75a; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 14.4 245 
+L 111.6 245 
+L 111.6 250.5 
+L 14.4 250.5 
+z
+" clip-path="url(#pb551174f69)" style="fill: #fbf4df"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 154 40 
+L 246 40 
+Q 250 40 250 44 
+L 250 88 
+Q 250 92 246 92 
+L 154 92 
+Q 150 92 150 88 
+L 150 44 
+Q 150 40 154 40 
+z
+" clip-path="url(#pb551174f69)" style="fill: #ece9f8; stroke: #8f87c4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 154 112 
+L 246 112 
+Q 250 112 250 116 
+L 250 160 
+Q 250 164 246 164 
+L 154 164 
+Q 150 164 150 160 
+L 150 116 
+Q 150 112 154 112 
+z
+" clip-path="url(#pb551174f69)" style="fill: #ece9f8; stroke: #8f87c4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 278 70 
+L 378 70 
+Q 382 70 382 74 
+L 382 118 
+Q 382 122 378 122 
+L 278 122 
+Q 274 122 274 118 
+L 274 74 
+Q 274 70 278 70 
+z
+" clip-path="url(#pb551174f69)" style="fill: #f0f2f6; stroke: #9199a8; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 278 146 
+L 378 146 
+Q 382 146 382 150 
+L 382 194 
+Q 382 198 378 198 
+L 278 198 
+Q 274 198 274 194 
+L 274 150 
+Q 274 146 278 146 
+z
+" clip-path="url(#pb551174f69)" style="fill: #f0f2f6; stroke: #9199a8; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 154 198 
+L 246 198 
+Q 250 198 250 202 
+L 250 252 
+Q 250 256 246 256 
+L 154 256 
+Q 150 256 150 252 
+L 150 202 
+Q 150 198 154 198 
+z
+" clip-path="url(#pb551174f69)" style="fill: #ece9f8; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #8f87c4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 420 40 
+L 582 40 
+Q 586 40 586 44 
+L 586 82 
+Q 586 86 582 86 
+L 420 86 
+Q 416 86 416 82 
+L 416 44 
+Q 416 40 420 40 
+z
+" clip-path="url(#pb551174f69)" style="fill: #ece9f8; stroke: #8f87c4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 420 108 
+L 582 108 
+Q 586 108 586 112 
+L 586 156 
+Q 586 160 582 160 
+L 420 160 
+Q 416 160 416 156 
+L 416 112 
+Q 416 108 420 108 
+z
+" clip-path="url(#pb551174f69)" style="fill: #f0f2f6; stroke: #9199a8; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 420 190 
+L 492 190 
+Q 496 190 496 194 
+L 496 222 
+Q 496 226 492 226 
+L 420 226 
+Q 416 226 416 222 
+L 416 194 
+Q 416 190 420 190 
+z
+" clip-path="url(#pb551174f69)" style="fill: #ece9f8; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #8f87c4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 510 190 
+L 582 190 
+Q 586 190 586 194 
+L 586 222 
+Q 586 226 582 226 
+L 510 226 
+Q 506 226 506 222 
+L 506 194 
+Q 506 190 510 190 
+z
+" clip-path="url(#pb551174f69)" style="fill: #ece9f8; stroke: #8f87c4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 638 40 
+L 702 40 
+Q 706 40 706 44 
+L 706 80 
+Q 706 84 702 84 
+L 638 84 
+Q 634 84 634 80 
+L 634 44 
+Q 634 40 638 40 
+z
+" clip-path="url(#pb551174f69)" style="fill: #fffdf6; stroke: #c6a75a; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 638 96 
+L 702 96 
+Q 706 96 706 100 
+L 706 154 
+Q 706 158 702 158 
+L 638 158 
+Q 634 158 634 154 
+L 634 100 
+Q 634 96 638 96 
+z
+" clip-path="url(#pb551174f69)" style="fill: #fffdf6; stroke: #c6a75a; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 638 170 
+L 702 170 
+Q 706 170 706 174 
+L 706 196 
+Q 706 200 702 200 
+L 638 200 
+Q 634 200 634 196 
+L 634 174 
+Q 634 170 638 170 
+z
+" clip-path="url(#pb551174f69)" style="fill: #fffdf6; stroke: #c6a75a; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 488 292 
+L 500 292 
+Q 502 292 502 294 
+L 502 300 
+Q 502 302 500 302 
+L 488 302 
+Q 486 302 486 300 
+L 486 294 
+Q 486 292 488 292 
+z
+" clip-path="url(#pb551174f69)" style="fill: #f0f2f6; stroke: #9199a8; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 600 292 
+L 612 292 
+Q 614 292 614 294 
+L 614 300 
+Q 614 302 612 302 
+L 600 302 
+Q 598 302 598 300 
+L 598 294 
+Q 598 292 600 292 
+z
+" clip-path="url(#pb551174f69)" style="fill: #ece9f8; stroke: #8f87c4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 488 308 
+L 500 308 
+Q 502 308 502 310 
+L 502 316 
+Q 502 318 500 318 
+L 488 318 
+Q 486 318 486 316 
+L 486 310 
+Q 486 308 488 308 
+z
+" clip-path="url(#pb551174f69)" style="fill: #ffffff; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #6b7280; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 600 308 
+L 612 308 
+Q 614 308 614 310 
+L 614 316 
+Q 614 318 612 318 
+L 600 318 
+Q 598 318 598 316 
+L 598 310 
+Q 598 308 600 308 
+z
+" clip-path="url(#pb551174f69)" style="fill: #fbf4df; stroke: #c6a75a; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 14 207.5 
+L 14 250.5 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #c6a75a; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 112 207.5 
+L 112 250.5 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #c6a75a; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 63 204 
+C 75.994952 204 88.459414 204.368782 97.648232 205.025126 
+C 106.837051 205.68147 112 206.571789 112 207.5 
+C 112 208.428211 106.837051 209.31853 97.648232 209.974874 
+C 88.459414 210.631218 75.994952 211 63 211 
+C 50.005048 211 37.540586 210.631218 28.351768 209.974874 
+C 19.162949 209.31853 14 208.428211 14 207.5 
+C 14 206.571789 19.162949 205.68147 28.351768 205.025126 
+C 37.540586 204.368782 50.005048 204 63 204 
+z
+" clip-path="url(#pb551174f69)" style="fill: #fbf4df; stroke: #c6a75a; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 112 159 
+L 136 159 
+L 136 66 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 250 66 
+L 262 66 
+L 262 86 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 250 138 
+L 262 138 
+L 262 106 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 250 227 
+L 329 227 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #6b7280; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 382 172 
+L 398 172 
+L 398 63 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 501 160 
+L 501 176 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 456 176 
+L 546 176 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 586 200 
+L 598 200 
+L 598 63 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #b58a2e"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 366 198 
+L 366 272 
+L 670 272 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 63 74 
+Q 63 81 63 87.105573 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 64.3 84.505573 
+L 63 87.105573 
+L 61.7 84.505573 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 63 126 
+Q 63 133 63 139.105573 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 64.3 136.505573 
+L 63 139.105573 
+L 61.7 136.505573 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 63 204 
+Q 63 191 63 178.894427 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #c6a75a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 61.7 181.494427 
+L 63 178.894427 
+L 64.3 181.494427 
+z
+" clip-path="url(#pb551174f69)" style="fill: #c6a75a; stroke: #c6a75a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 136 66 
+Q 143 66 149.105573 66 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 146.505573 64.7 
+L 149.105573 66 
+L 146.505573 67.3 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 136 138 
+Q 143 138 149.105573 138 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 146.505573 136.7 
+L 149.105573 138 
+L 146.505573 139.3 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 262 86 
+Q 268 86 273.105573 86 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 270.505573 84.7 
+L 273.105573 86 
+L 270.505573 87.3 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 262 106 
+Q 268 106 273.105573 106 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 270.505573 104.7 
+L 273.105573 106 
+L 270.505573 107.3 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 329 122 
+Q 329 134 329 145.105573 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 330.3 142.505573 
+L 329 145.105573 
+L 327.7 142.505573 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 200 164 
+Q 200 181 200 197.105573 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 201.3 194.505573 
+L 200 197.105573 
+L 198.7 194.505573 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 112 240 
+Q 131 240 149.105573 240 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #c6a75a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 146.505573 238.7 
+L 149.105573 240 
+L 146.505573 241.3 
+z
+" clip-path="url(#pb551174f69)" style="fill: #c6a75a; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #c6a75a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 150 218 
+Q 131 218 112.894427 218 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #c6a75a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 115.494427 219.3 
+L 112.894427 218 
+L 115.494427 216.7 
+z
+" clip-path="url(#pb551174f69)" style="fill: #c6a75a; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #c6a75a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 329 227 
+Q 329 212.5 329 198.894427 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 327.7 201.494427 
+L 329 198.894427 
+L 330.3 201.494427 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_42">
+    <path d="M 398 63 
+Q 407 63 415.105573 63 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 412.505573 61.7 
+L 415.105573 63 
+L 412.505573 64.3 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_43">
+    <path d="M 501 86 
+Q 501 97 501 107.105573 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 502.3 104.505573 
+L 501 107.105573 
+L 499.7 104.505573 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_44">
+    <path d="M 456 176 
+Q 456 183 456 189.105573 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 457.3 186.505573 
+L 456 189.105573 
+L 454.7 186.505573 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_45">
+    <path d="M 546 176 
+Q 546 183 546 189.105573 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 547.3 186.505573 
+L 546 189.105573 
+L 544.7 186.505573 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_46">
+    <path d="M 598 63 
+Q 592 63 587.118034 63 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #b58a2e; stroke-linecap: round"/>
+    <path d="M 589.718034 64.3 
+L 587.118034 63 
+L 589.718034 61.7 
+z
+" clip-path="url(#pb551174f69)" style="fill: #b58a2e; stroke: #b58a2e; stroke-linecap: round"/>
+   </g>
+   <g id="patch_47">
+    <path d="M 586 217 
+Q 606 217 625.105573 217 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 622.505573 215.7 
+L 625.105573 217 
+L 622.505573 218.3 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_48">
+    <path d="M 670 272 
+Q 670 268 670 264.894427 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 668.7 267.494427 
+L 670 264.894427 
+L 671.3 267.494427 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_49">
+    <path d="M 486 329 
+Q 494 329 501.105573 329 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 498.505573 327.7 
+L 501.105573 329 
+L 498.505573 330.3 
+z
+" clip-path="url(#pb551174f69)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_50">
+    <path d="M 598 329 
+Q 606 329 612.881966 329 
+" clip-path="url(#pb551174f69)" style="fill: none; stroke: #b58a2e; stroke-linecap: round"/>
+    <path d="M 610.281966 327.7 
+L 612.881966 329 
+L 610.281966 330.3 
+z
+" clip-path="url(#pb551174f69)" style="fill: #b58a2e; stroke: #b58a2e; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="14" y="25.826074" transform="rotate(-0 14 25.826074)">1  Prepare</text>
+   </g>
+   <g id="text_2">
+    <text style="font-style: italic; font-size: 6.6px; font-family: 'Aptos'; text-anchor: end; fill: #6a6f7b" x="112" y="25.168848" transform="rotate(-0 112 25.168848)">script</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="63" y="54.963184" transform="rotate(-0 63 54.963184)">Intake</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="63" y="64.667432" transform="rotate(-0 63 64.667432)">code · data · spec</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="63" y="104.963184" transform="rotate(-0 63 104.963184)">Baseline + data profile</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="63" y="114.667432" transform="rotate(-0 63 114.667432)">original run twice</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="63" y="156.963184" transform="rotate(-0 63 156.963184)">Match method cards</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="63" y="166.667432" transform="rotate(-0 63 166.667432)">signatures in the code</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="63" y="228.563184" transform="rotate(-0 63 228.563184)">Reference library</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="63" y="239.267432" transform="rotate(-0 63 239.267432)">principle cards · books</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 6.6px; font-family: 'Aptos'; text-anchor: start; fill: #6a6f7b" x="67" y="193.168848" transform="rotate(-0 67 193.168848)">cards</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="150" y="25.826074" transform="rotate(-0 150 25.826074)">2  Audit</text>
+   </g>
+   <g id="text_13">
+    <text style="font-style: italic; font-size: 6.6px; font-family: 'Aptos'; text-anchor: end; fill: #6a6f7b" x="382" y="25.168848" transform="rotate(-0 382 25.168848)">2 model sessions + script</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 6.5px; font-family: 'Aptos'; fill: #6a6f7b" transform="translate(130.135986 141.062734) rotate(-90)">code · baseline · profile · brief</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="200" y="59.363184" transform="rotate(-0 200 59.363184)">Auditor X</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="200" y="69.067432" transform="rotate(-0 200 69.067432)">reads forward,</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="200" y="78.267432" transform="rotate(-0 200 78.267432)">along the data flow</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="200" y="131.363184" transform="rotate(-0 200 131.363184)">Auditor C</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="200" y="141.067432" transform="rotate(-0 200 141.067432)">reads back from each</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="200" y="150.267432" transform="rotate(-0 200 150.267432)">number · holds the cards</text>
+   </g>
+   <g id="text_21">
+    <text style="font-style: italic; font-size: 6.5px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="200" y="104.135986" transform="rotate(-0 200 104.135986)">private folders · no contact</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 6.6px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="329" y="54.168848" transform="rotate(-0 329 54.168848)">findings + check scripts</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="328" y="89.363184" transform="rotate(-0 328 89.363184)">Materiality threshold</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="328" y="99.067432" transform="rotate(-0 328 99.067432)">no evidence or no</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="328" y="108.267432" transform="rotate(-0 328 108.267432)">output effect → note</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="328" y="165.363184" transform="rotate(-0 328 165.363184)">Check + group</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="328" y="175.067432" transform="rotate(-0 328 175.067432)">each check must show its</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="328" y="184.267432" transform="rotate(-0 328 184.267432)">defect on the original</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="200" y="215.763184" transform="rotate(-0 200 215.763184)">Seat S</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="200" y="225.467432" transform="rotate(-0 200 225.467432)">if a method has no card:</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="200" y="234.667432" transform="rotate(-0 200 234.667432)">reads ≤3 book sections,</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="200" y="243.867432" transform="rotate(-0 200 243.867432)">writes the card</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 6.5px; font-family: 'Aptos'; text-anchor: start; fill: #6a6f7b" x="204" y="183.135986" transform="rotate(-0 204 183.135986)">method without card</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 6.5px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="131" y="248.135986" transform="rotate(-0 131 248.135986)">books</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 6.5px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="131" y="214.135986" transform="rotate(-0 131 214.135986)">card</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 6.5px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="290" y="223.135986" transform="rotate(-0 290 223.135986)">findings_S</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="414" y="25.826074" transform="rotate(-0 414 25.826074)">3  Fix and verify</text>
+   </g>
+   <g id="text_38">
+    <text style="font-style: italic; font-size: 6.6px; font-family: 'Aptos'; text-anchor: end; fill: #6a6f7b" x="610" y="25.168848" transform="rotate(-0 610 25.168848)">model sessions + script</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 6.5px; font-family: 'Aptos'; fill: #6a6f7b" transform="translate(395.135986 146.496406) rotate(-90)">FINDINGS_MERGED</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="501" y="56.363184" transform="rotate(-0 501 56.363184)">Fixer</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="501" y="66.067432" transform="rotate(-0 501 66.067432)">fixes or rebuts each finding · smallest change</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="501" y="75.267432" transform="rotate(-0 501 75.267432)">ledger pre-checked by script</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 6.5px; font-family: 'Aptos'; text-anchor: start; fill: #6a6f7b" x="506" y="99.135986" transform="rotate(-0 506 99.135986)">work/ · LEDGER</text>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="501" y="127.363184" transform="rotate(-0 501 127.363184)">Run + compare + recheck</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="501" y="137.067432" transform="rotate(-0 501 137.067432)">run corrected code · compare outputs</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="501" y="146.267432" transform="rotate(-0 501 146.267432)">rerun reviewers' checks · blank fixer's notes</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 6.5px; font-family: 'Aptos'; text-anchor: end; fill: #6a6f7b" x="496" y="170.135986" transform="rotate(-0 496 170.135986)">blind code</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 6.5px; font-family: 'Aptos'; text-anchor: start; fill: #6a6f7b" x="506" y="170.135986" transform="rotate(-0 506 170.135986)">OUTPUT_DIFF · CHECKS</text>
+   </g>
+   <g id="text_49">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="456" y="205.963184" transform="rotate(-0 456 205.963184)">Certifier 2</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="456" y="215.667432" transform="rotate(-0 456 215.667432)">full mode only</text>
+   </g>
+   <g id="text_51">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="546" y="205.963184" transform="rotate(-0 546 205.963184)">Certifier 1</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="546" y="215.667432" transform="rotate(-0 546 215.667432)">new session</text>
+   </g>
+   <g id="text_53">
+    <text style="font-style: italic; font-size: 6.6px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="501" y="240.168848" transform="rotate(-0 501 240.168848)">certifiers read the code first, then the ledger</text>
+   </g>
+   <g id="text_54">
+    <text style="font-style: italic; font-size: 6.6px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="501" y="251.168848" transform="rotate(-0 501 251.168848)">stop: a round changes nothing and rebuts nothing new</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 6.6px; font-family: 'Aptos'; fill: #b58a2e" transform="translate(609.168848 186.910766) rotate(-90)">material defect only · ≤3 rounds (lite ≤2)</text>
+   </g>
+   <g id="text_56">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="634" y="25.826074" transform="rotate(-0 634 25.826074)">4  Finish</text>
+   </g>
+   <g id="text_57">
+    <text style="font-style: italic; font-size: 6.6px; font-family: 'Aptos'; text-anchor: end; fill: #6a6f7b" x="706" y="25.168848" transform="rotate(-0 706 25.168848)">script</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 6.5px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="606" y="225.135986" transform="rotate(-0 606 225.135986)">all PASS</text>
+   </g>
+   <g id="text_59">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="670" y="55.363184" transform="rotate(-0 670 55.363184)">certified/</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="670" y="65.067432" transform="rotate(-0 670 65.067432)">corrected code</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="670" y="74.267432" transform="rotate(-0 670 74.267432)">CHANGES.diff</text>
+   </g>
+   <g id="text_62">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="670" y="115.763184" transform="rotate(-0 670 115.763184)">CERTIFICATE</text>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="670" y="125.467432" transform="rotate(-0 670 125.467432)">verdicts · not verified</text>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="670" y="134.667432" transform="rotate(-0 670 134.667432)">below threshold</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 6.9px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="670" y="143.867432" transform="rotate(-0 670 143.867432)">author decisions</text>
+   </g>
+   <g id="text_66">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Aptos'; text-anchor: middle; fill: #2f333d" x="670" y="187.563184" transform="rotate(-0 670 187.563184)">REPORT.docx</text>
+   </g>
+   <g id="text_67">
+    <text style="font-style: italic; font-size: 6.5px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="670" y="230.135986" transform="rotate(-0 670 230.135986)">else NOT CERTIFIED:</text>
+   </g>
+   <g id="text_68">
+    <text style="font-style: italic; font-size: 6.5px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="670" y="240.135986" transform="rotate(-0 670 240.135986)">open items go</text>
+   </g>
+   <g id="text_69">
+    <text style="font-style: italic; font-size: 6.5px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="670" y="250.135986" transform="rotate(-0 670 250.135986)">to the author</text>
+   </g>
+   <g id="text_70">
+    <text style="font-size: 6.6px; font-family: 'Aptos'; text-anchor: middle; fill: #6a6f7b" x="518" y="280.668848" transform="rotate(-0 518 280.668848)">no finding, all PASS → original certified unchanged</text>
+   </g>
+   <g id="text_71">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="14" y="300.497461" transform="rotate(-0 14 300.497461)">Materiality threshold (any one criterion)</text>
+   </g>
+   <g id="text_72">
+    <text style="font-weight: 700; font-size: 6.7px; font-family: 'Aptos'; text-anchor: start; fill: #b58a2e" x="14" y="311.201709" transform="rotate(-0 14 311.201709)">Blocking</text>
+   </g>
+   <g id="text_73">
+    <text style="font-size: 6.7px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="62" y="311.201709" transform="rotate(-0 62 311.201709)">sign · conclusion · estimate or SE moves ≥10% or ≥1 SE · number is not what its label says · does not run / not reproducible</text>
+   </g>
+   <g id="text_74">
+    <text style="font-weight: 700; font-size: 6.7px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="14" y="320.801709" transform="rotate(-0 14 320.801709)">Should-fix</text>
+   </g>
+   <g id="text_75">
+    <text style="font-size: 6.7px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="62" y="320.801709" transform="rotate(-0 62 320.801709)">changes an output but meets no criterion → fixed once, never starts another round</text>
+   </g>
+   <g id="text_76">
+    <text style="font-weight: 700; font-size: 6.7px; font-family: 'Aptos'; text-anchor: start; fill: #6a6f7b" x="14" y="330.401709" transform="rotate(-0 14 330.401709)">Not a finding</text>
+   </g>
+   <g id="text_77">
+    <text style="font-size: 6.7px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="62" y="330.401709" transform="rotate(-0 62 330.401709)">changes no output (style, naming, layout, an equally valid function, speed)</text>
+   </g>
+   <g id="text_78">
+    <text style="font-size: 6.8px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="507" y="299.23457" transform="rotate(-0 507 299.23457)">script, no tokens</text>
+   </g>
+   <g id="text_79">
+    <text style="font-size: 6.8px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="619" y="299.23457" transform="rotate(-0 619 299.23457)">model session</text>
+   </g>
+   <g id="text_80">
+    <text style="font-size: 6.8px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="507" y="315.23457" transform="rotate(-0 507 315.23457)">full mode only</text>
+   </g>
+   <g id="text_81">
+    <text style="font-size: 6.8px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="619" y="315.23457" transform="rotate(-0 619 315.23457)">library · deliverables</text>
+   </g>
+   <g id="text_82">
+    <text style="font-size: 6.8px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="507" y="331.23457" transform="rotate(-0 507 331.23457)">artefact handed on</text>
+   </g>
+   <g id="text_83">
+    <text style="font-size: 6.8px; font-family: 'Aptos'; text-anchor: start; fill: #2f333d" x="619" y="331.23457" transform="rotate(-0 619 331.23457)">another round</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb551174f69">
+   <rect x="0" y="0" width="720" height="344"/>
+  </clipPath>
+ </defs>
+</svg>
