@@ -171,7 +171,7 @@ install.sh
 
 ## Licence
 
-The original material in this repository (the skill, its scripts and prompts, the documentation, the principle cards, the self-test examples and the notes under `design_literature/`) is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/); the full text is in [`LICENSE`](LICENSE). You may install it, run it on your own work, and share unmodified copies with attribution, for non-commercial purposes. You may adapt it for your own use; adapted versions may not be distributed. The licence does not cover third-party material, which is described in the next section.
+Copyright © 2026 Likun Cao. The original material in this repository (the skill, its scripts and prompts, the documentation, the principle cards, the self-test examples and the notes under `design_literature/`) is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/); the full text is in [`LICENSE`](LICENSE). You may install it, run it on your own work, and share unmodified copies with attribution, for non-commercial purposes. You may adapt it for your own use; adapted versions may not be distributed. The licence does not cover third-party material, which is described in the next section.
 
 ## Third-party material and removal
 
