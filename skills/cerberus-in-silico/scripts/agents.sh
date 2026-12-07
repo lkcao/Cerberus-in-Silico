@@ -25,9 +25,11 @@
 AGF=${CERBERUS_AGENTS:-$HOME/.claude/cerberus_agents.env}; SBF=$AGF.sandbox
 # Settings made in setup (setup.sh): the mode (full | lite) and the Python that runs the pipeline's own scripts.
 SETF=${CERBERUS_SETTINGS:-$HOME/.claude/cerberus_setup.env}; VENV=${CERBERUS_VENV:-$HOME/.claude/cerberus_venv}
-if [ -n "${CERBERUS_PY:-}" ]; then PYBIN=$CERBERUS_PY; elif [ -x "$VENV/bin/python" ]; then PYBIN=$VENV/bin/python; else PYBIN=python3; fi
+. "$(dirname "${BASH_SOURCE[0]}")/platform.sh"            # WIN, winpath, base_python, venv_python, no_pathconv
+if [ -n "${CERBERUS_PY:-}" ]; then PYBIN=$CERBERUS_PY; elif venv_python "$VENV" > /dev/null; then PYBIN=$(venv_python "$VENV"); else PYBIN=$(base_python || echo python3); fi
+PYBIN=$(winpath "$PYBIN")
 saved_mode() { local m; m=$(sed -n 's/^CERBERUS_MODE=//p' "$SETF" 2>/dev/null | tail -1); case "$m" in lite|full) echo "$m";; *) echo "";; esac; }
-abspath() { if command -v realpath > /dev/null 2>&1; then realpath "$1"; else "$PYBIN" -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$1"; fi; }
+abspath() { if command -v realpath > /dev/null 2>&1; then winpath "$(realpath "$1")"; else "$PYBIN" -c 'import os,sys; print(os.path.realpath(sys.argv[1]).replace(os.sep, "/"))' "$1"; fi; }
 CX=${CODEX_BIN:-codex}; CL=${CLAUDE_BIN:-claude}; GM=${GEMINI_BIN:-gemini}
 # the Codex desktop app (macOS) carries the command-line program without putting it on the PATH
 if [ -z "${CODEX_BIN:-}" ] && ! command -v codex > /dev/null 2>&1; then
@@ -39,12 +41,12 @@ _bin() { if [ "$1" = codex ]; then echo "$CX"; elif [ "$1" = gemini ]; then echo
 # agent session, and an agent counts as usable only when it is logged in with a subscription account. CERBERUS_ALLOW_API=1
 # lifts both rules for a user who has only API access and accepts per-token billing.
 API=${CERBERUS_ALLOW_API:-0}
-_sub() { if [ "$API" = 1 ]; then "$@"; else env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u OPENAI_API_KEY -u CODEX_API_KEY -u GEMINI_API_KEY -u GOOGLE_API_KEY "$@"; fi; }
-_claude_ok() { _have $CL || return 1; local s; s=$(_sub $CL auth status 2>/dev/null)
+_sub() { if [ "$API" = 1 ]; then no_pathconv "$@"; else no_pathconv env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u OPENAI_API_KEY -u CODEX_API_KEY -u GEMINI_API_KEY -u GOOGLE_API_KEY "$@"; fi; }
+_claude_ok() { _have "$CL" || return 1; local s; s=$(_sub "$CL" auth status 2>/dev/null)
   if [ "$API" = 1 ]; then echo "$s" | grep -q '"loggedIn": *true' || [ -n "${ANTHROPIC_API_KEY:-}" ]; else echo "$s" | grep -q '"loggedIn": *true' && echo "$s" | grep -q '"authMethod": *"claude.ai"'; fi; }
-_codex_ok()  { _have $CX || return 1; local s; s=$(_sub $CX login status 2>&1)
+_codex_ok()  { _have "$CX" || return 1; local s; s=$(_sub "$CX" login status 2>&1)
   if [ "$API" = 1 ]; then echo "$s" | grep -qi 'logged in' || [ -n "${OPENAI_API_KEY:-}" ]; else echo "$s" | grep -qi 'logged in using chatgpt'; fi; }
-_gemini_ok() { _have $GM || return 1
+_gemini_ok() { _have "$GM" || return 1
   if [ "$API" = 1 ]; then [ -n "${GEMINI_API_KEY:-}${GOOGLE_API_KEY:-}" ] || ls "$HOME"/.gemini/*cred* "$HOME"/.gemini/*oauth* > /dev/null 2>&1; else ls "$HOME"/.gemini/*cred* "$HOME"/.gemini/*oauth* > /dev/null 2>&1; fi; }
 _ok() { case $1 in claude) _claude_ok;; codex) _codex_ok;; gemini) _gemini_ok;; *) return 1;; esac; }
 _available() { local v o=""; for v in claude codex gemini; do _ok $v && o="$o $v"; done; echo $o; }
@@ -57,7 +59,7 @@ codex_sandbox() { echo "${CODEX_SANDBOX:-$(cat "$SBF" 2>/dev/null || echo worksp
 _tmp_private() { [ -n "${SLURM_JOB_ID:-}" ] && command -v findmnt > /dev/null 2>&1 && findmnt -no SOURCE --target /tmp 2>/dev/null | grep -q "\["; }
 # codex_blocked <log>: true if the Codex sandbox could not start in that session
 codex_blocked() { grep -qs "bwrap: Can't mkdir parents\|bwrap: .*Permission denied" "$1"; }
-_lean_ok() { [ -n "${_LEAN_OK:-}" ] || { if $CL --help 2>/dev/null | grep -q -- "--strict-mcp-config" && $CL --help 2>/dev/null | grep -q -- "--disable-slash-commands"; then _LEAN_OK=1; else _LEAN_OK=0; fi; export _LEAN_OK; }; echo $_LEAN_OK; }
+_lean_ok() { [ -n "${_LEAN_OK:-}" ] || { if "$CL" --help 2>/dev/null | grep -q -- "--strict-mcp-config" && "$CL" --help 2>/dev/null | grep -q -- "--disable-slash-commands"; then _LEAN_OK=1; else _LEAN_OK=0; fi; export _LEAN_OK; }; echo $_LEAN_OK; }
 seat_label() { local v m e n; IFS=: read -r v m e <<< "$1"; case $v in codex) n=Codex;; gemini) n=Gemini;; *) n=Claude;; esac; echo "$n${m:+ $m}${e:+ ($e effort)}"; }
 
 # seat_run <name> <seat> <prompt> <workdir> <logdir> [extra writable dir]
@@ -65,17 +67,17 @@ seat_run() { local name=$1 v m e a=(); IFS=: read -r v m e <<< "$2"
   case $v in
   codex)
     [ -n "$m" ] && a+=(-m "$m"); [ -n "$e" ] && a+=(-c "model_reasoning_effort=\"$e\""); [ -n "${6:-}" ] && a+=(--add-dir "$6")
-    _sub $CX exec --skip-git-repo-check -s "$(codex_sandbox)" ${a[@]+"${a[@]}"} -C "$4" -o "$5/${name}_last.md" "$3" < /dev/null > "$5/$name.log" 2>&1;;
+    _sub "$CX" exec --skip-git-repo-check -s "$(codex_sandbox)" ${a[@]+"${a[@]}"} -C "$4" -o "$5/${name}_last.md" "$3" < /dev/null > "$5/$name.log" 2>&1;;
   gemini)   # Gemini CLI, non-interactive, tool calls approved automatically. Not tested by the authors of this pipeline.
     [ -n "$m" ] && a+=(-m "$m"); [ -n "${6:-}" ] && a+=(--include-directories "$6")
-    ( cd "$4" && _sub $GM ${a[@]+"${a[@]}"} --yolo -p "$3" < /dev/null > "$5/$name.log" 2>&1 );;
+    ( cd "$4" && _sub "$GM" ${a[@]+"${a[@]}"} --yolo -p "$3" < /dev/null > "$5/$name.log" 2>&1 );;
   *)
     [ -n "$m" ] && a+=(--model "$m")
     # lean session: none of the user's MCP servers, plugins or skills, and only the six tools a reviewer needs. Same model,
     # same instructions; the base context each turn re-reads falls from about 35k tokens to about 9k. CERBERUS_LEAN=0 turns it off.
     if [ "${CERBERUS_LEAN:-1}" = 1 ] && [ "$(_lean_ok)" = 1 ]; then echo '{"mcpServers":{}}' > "$5/empty_mcp.json"
       a+=(--strict-mcp-config --mcp-config "$5/empty_mcp.json" --disable-slash-commands --tools "Bash,Read,Write,Edit,Grep,Glob"); fi
-    ( cd "$4" && _sub $CL -p "$3" --permission-mode bypassPermissions --output-format json ${a[@]+"${a[@]}"} < /dev/null > "$5/$name.json" 2> "$5/$name.err" );;   # prompt first: --tools takes every word after it
+    ( cd "$4" && _sub "$CL" -p "$3" --permission-mode bypassPermissions --output-format json ${a[@]+"${a[@]}"} < /dev/null > "$5/$name.json" 2> "$5/$name.err" );;   # prompt first: --tools takes every word after it
   esac; }
 
 # load_seats: the saved choice; without one, Codex + Claude if both are usable (the design default); on a machine with
@@ -97,9 +99,9 @@ load_seats() {
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
   case "${1:-detect}" in
     detect)
-      echo "Claude Code : $(_have $CL && echo installed || echo 'not installed'), $(_claude_ok && echo 'logged in' || echo 'not logged in')  $($CL --version 2>/dev/null | head -1)"
-      echo "Codex       : $(_have $CX && echo installed || echo 'not installed'), $(_codex_ok && echo 'logged in' || echo 'not logged in')  $($CX --version 2>/dev/null | head -1)  $(grep -E '^(model|model_reasoning_effort) *=' ~/.codex/config.toml 2>/dev/null | tr '\n' ' ')"
-      echo "Gemini CLI  : $(_have $GM && echo installed || echo 'not installed'), $(_gemini_ok && echo 'credentials found' || echo 'no credentials found')  $($GM --version 2>/dev/null | head -1)"
+      echo "Claude Code : $(_have "$CL" && echo installed || echo 'not installed'), $(_claude_ok && echo 'logged in' || echo 'not logged in')  $("$CL" --version 2>/dev/null | head -1)"
+      echo "Codex       : $(_have "$CX" && echo installed || echo 'not installed'), $(_codex_ok && echo 'logged in' || echo 'not logged in')  $("$CX" --version 2>/dev/null | head -1)  $(grep -E '^(model|model_reasoning_effort) *=' ~/.codex/config.toml 2>/dev/null | tr '\n' ' ')"
+      echo "Gemini CLI  : $(_have "$GM" && echo installed || echo 'not installed'), $(_gemini_ok && echo 'credentials found' || echo 'no credentials found')  $("$GM" --version 2>/dev/null | head -1)"
       echo "Codex sandbox: $(codex_sandbox)$(_codex_ok && _tmp_private && [ "$(codex_sandbox)" = workspace-write ] && echo '   WARNING: /tmp on this node is a private per-job mount; the Codex sandbox usually cannot start here. ASK THE USER: run on a login node, or allow Codex without its sandbox (agents.sh sandbox danger-full-access).')"
       av=$(_available); n=$(echo $av | wc -w); echo "Usable      : ${av:-none}"
       [ "$API" = 1 ] && echo "Billing     : API keys are allowed (CERBERUS_ALLOW_API=1): sessions may be billed per token." || echo "Billing     : subscription logins only. API keys in the environment are not used (set CERBERUS_ALLOW_API=1 to allow them)."
@@ -110,7 +112,7 @@ if [ "${BASH_SOURCE[0]}" = "$0" ]; then
       elif [ "$av" = claude ]; then echo "  Only Claude Code is usable. DEFAULT (used if nothing is saved): two different Claude models, $CLAUDE_ONLY_1 (seat S, fixer, reviewer C) + $CLAUDE_ONLY_2 (reviewer X). Tell the user in one line that two models of one family are less independent than two families (the certificate says so) and that installing Codex or Gemini CLI later improves this; ask only whether they want different models. To save: agents.sh set single claude <MODEL_1> <MODEL_2>"
       elif [ $n = 1 ]; then echo "  Only one family is usable ($av). ASK which two DIFFERENT models of it should fill the two reviewer seats, and say that two models of one family are less independent than two families (the certificate will say so). Suggestions: claude -> opus + sonnet; codex or gemini -> the user names two models they have access to. Then: agents.sh set single $av <MODEL_1> <MODEL_2>   (MODEL_1 also reads and fixes; put the stronger one first)"
       else echo "  No agent is usable."
-        if _have $CL; then echo "  Claude Code is installed, but its command-line program is not logged in (the login of the desktop app does not carry over to it)."
+        if _have "$CL"; then echo "  Claude Code is installed, but its command-line program is not logged in (the login of the desktop app does not carry over to it)."
           echo "  TELL THE USER, in these words: open the Terminal app, type  claude auth login  and press Return, approve in the browser that opens, then say \"set up cerberus\" again."
         else echo "  TELL THE USER: install Claude Code (https://claude.com/claude-code), log in, and say \"set up cerberus\" again."; fi; fi
       for v in codex gemini; do case $v in codex) b=$CX;; *) b=$GM;; esac

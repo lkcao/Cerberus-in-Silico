@@ -20,7 +20,7 @@
 # the user's field; the user's own documents). Step 3: how to use it (setup.sh guide). Openly licensed works ship with
 # the repository; every other book is downloaded by the user's machine from the publisher's or author's own page.
 SK=$(cd "$(dirname "$0")/.." && pwd); . "$SK/scripts/agents.sh"
-export CERBERUS_BOOKS=${CERBERUS_BOOKS:-$HOME/.claude/reference_books}; L=$CERBERUS_BOOKS
+SK=$(winpath "$SK"); export CERBERUS_BOOKS=$(winpath "${CERBERUS_BOOKS:-$HOME/.claude/reference_books}"); L=$CERBERUS_BOOKS
 BL() { "$PYBIN" "$SK/scripts/booklib.py" "$@"; }
 save() { mkdir -p "$(dirname "$SETF")"; touch "$SETF"; grep -v "^$1=" "$SETF" > "$SETF.tmp" || true; echo "$1=$2" >> "$SETF.tmp"; mv "$SETF.tmp" "$SETF"; }
 get() { sed -n "s/^$1=//p" "$SETF" 2>/dev/null | tail -1; }
@@ -98,21 +98,21 @@ TXT
     echo "  Python for the pipeline's own scripts: $PYBIN ($("$PYBIN" --version 2>&1))"
     miss=""; ok docx || miss="$miss python-docx"; "$PYBIN" -m pyflakes --version > /dev/null 2>&1 || miss="$miss pyflakes"; { ok pymupdf || ok fitz; } || miss="$miss PyMuPDF"; ok pandas || miss="$miss pandas"
     [ -z "$miss" ] && echo "  python-docx, pyflakes, PyMuPDF, pandas: ok" || echo "  MISSING:$miss  ->  bash $SK/scripts/setup.sh deps"
-    echo "  Python that runs the code under review: ${CERT_PYTHON:-$(command -v python3)} (set CERT_PYTHON to use another one, e.g. a project environment)"
-    command -v Rscript > /dev/null && echo "  R: $(Rscript --version 2>&1 | head -1)" || echo "  R: not found (needed only to run R code under review)"
-    st=$(command -v stata-mp || command -v stata-se || command -v stata || ls /Applications/Stata*/Stata*.app/Contents/MacOS/stata* 2>/dev/null | head -1); echo "  Stata: ${st:-not found (needed only to run Stata code under review)}"
+    echo "  Python that runs the code under review: ${CERT_PYTHON:-$(base_python)} (set CERT_PYTHON to use another one, e.g. a project environment)"
+    rs=$(command -v Rscript || ls "/c/Program Files"/R/R-*/bin/Rscript.exe 2>/dev/null | tail -1); [ -n "$rs" ] && echo "  R: $("$rs" --version 2>&1 | head -1)" || echo "  R: not found (needed only to run R code under review)"
+    st=$(command -v stata-mp || command -v stata-se || command -v stata || ls /Applications/Stata*/Stata*.app/Contents/MacOS/stata* "/c/Program Files"/Stata*/Stata*-64.exe 2>/dev/null | head -1); echo "  Stata: ${st:-not found (needed only to run Stata code under review)}"
     m=$(saved_mode); echo "  Mode: ${m:-full (default)}. full = two certifiers, up to 3 rounds, books read for a method without a card; lite = one certifier,"
     echo "        up to 2 rounds, no book reading. No question is needed: change it with  setup.sh mode lite , or for one run  certify.sh -m lite"
     echo; echo "== Setup $( [ "$(get SETUP_DONE)" = 1 ] && echo 'finished' || echo 'NOT finished: after the three steps run  setup.sh done') (settings: $SETF)";;
   deps)
-    base=$(command -v python3) || { echo "python3 not found: install Python 3.9 or newer"; exit 1; }
+    base=$(base_python) || { echo "Python 3.9 or newer was not found: install it from python.org (on Windows, tick \"Add python.exe to PATH\" in the installer)"; exit 1; }
     "$base" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || { echo "Python 3.9+ is needed ($base is $("$base" --version 2>&1))"; exit 1; }
-    [ -x "$VENV/bin/python" ] || "$base" -m venv "$VENV" || { echo "could not create $VENV"; exit 1; }
-    "$VENV/bin/python" -m pip -q install --upgrade pip > /dev/null 2>&1
-    "$VENV/bin/python" -m pip -q install python-docx pyflakes pymupdf pandas || { echo "pip failed for the pipeline's packages (python-docx, pyflakes, PyMuPDF, pandas)"; exit 1; }
-    "$VENV/bin/python" -m pip -q install openpyxl pyarrow pyreadstat || echo "note: openpyxl / pyarrow / pyreadstat not installed; the data profile then skips Excel, Parquet and SPSS files"
-    "$VENV/bin/python" -m pip -q install scipy scikit-learn || echo "note: scipy / scikit-learn not installed; only the Python self-test examples need them"
-    echo "environment ready: $VENV ($("$VENV/bin/python" --version 2>&1)). The pipeline's scripts use it from now on; your own Python is unchanged.";;
+    venv_python "$VENV" > /dev/null || "$base" -m venv "$VENV" || { echo "could not create $VENV"; exit 1; }; VPY=$(venv_python "$VENV") || { echo "could not create $VENV"; exit 1; }
+    "$VPY" -m pip -q install --upgrade pip > /dev/null 2>&1
+    "$VPY" -m pip -q install python-docx pyflakes pymupdf pandas || { echo "pip failed for the pipeline's packages (python-docx, pyflakes, PyMuPDF, pandas)"; exit 1; }
+    "$VPY" -m pip -q install openpyxl pyarrow pyreadstat || echo "note: openpyxl / pyarrow / pyreadstat not installed; the data profile then skips Excel, Parquet and SPSS files"
+    "$VPY" -m pip -q install scipy scikit-learn || echo "note: scipy / scikit-learn not installed; only the Python self-test examples need them"
+    echo "environment ready: $VENV ($("$VPY" --version 2>&1)). The pipeline's scripts use it from now on; your own Python is unchanged.";;
   mode)
     case "${2:-}" in full|lite) save CERBERUS_MODE "$2"; echo "default mode: $2 (saved in $SETF; one run can override it with certify.sh -m full|lite; a resumed run keeps the mode it started in)";;
       *) echo "usage: setup.sh mode full|lite     saved: $(saved_mode)"; exit 2;; esac;;
@@ -121,7 +121,7 @@ TXT
     shift; [ $# -gt 0 ] || { echo "usage: setup.sh languages python|r|stata|spss|sas ..."; exit 2; }
     ids=$("$PYBIN" - "$SK/scripts/catalog.json" "$@" <<'PY'
 import json, sys
-c = json.load(open(sys.argv[1]))['languages']; out = []
+c = json.load(open(sys.argv[1], 'rb'))['languages']; out = []
 for l in sys.argv[2:]:
     if l.lower() not in c: sys.exit(f'unknown language {l}: choose from {" ".join(c)}')
     out += c[l.lower()]

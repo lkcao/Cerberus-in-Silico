@@ -28,6 +28,8 @@ You need [Claude Code](https://claude.com/claude-code). The first step is the on
 git clone https://github.com/lkcao/Cerberus-in-Silico.git && bash Cerberus-in-Silico/install.sh
 ```
 
+On Windows, type the same line in **Git Bash** (it is installed with [Git for Windows](https://git-scm.com/download/win), which Claude Code uses on Windows), not in PowerShell. Windows support is new and has not yet been run on a Windows computer by the authors; see [Requirements](#requirements).
+
 **2. Set up** (once). Open Claude Code and say:
 
 > set up cerberus
@@ -122,7 +124,7 @@ The design follows 20 conclusions drawn from 144 papers on LLM code review, LLMs
 - Claude Code, logged in with a subscription account (`claude auth login`). A second agent family (Codex or Gemini CLI) is recommended, because reviewers from two families share fewer blind spots than two models of one family. It is not required: with Claude Code alone, two different Claude models fill the reviewer seats, and the certificate records this.
 - Python 3.9 or later. Setup builds a private environment for the skill's own scripts and does not alter your Python installation.
 - R or Stata only if the code under review is written in them. Without the language installed, the code is still reviewed, by reading.
-- macOS or Linux.
+- macOS or Linux. Windows is supported experimentally, through Git Bash (installed with Git for Windows; WSL is not needed): the scripts were adapted for Windows but have so far been run only on macOS. On Windows, run the one-minute check below before the first real run, and please report what it prints if it fails.
 
 ## Command-line reference
 
@@ -137,6 +139,7 @@ bash $SK/scripts/setup.sh mode lite            # set the default mode (full | li
 bash $SK/scripts/certify.sh FOLDER             # run; options: -m full|lite  -d DATA_DIR  -s PAPER  -o OUT_DIR  -r MAX_ROUNDS
 bash $SK/scripts/selftest.sh python            # seeded example with planted defects (also: r, stata)
 bash $SK/scripts/selftest.sh clean             # sound code: counts false alarms
+bash $SK/scripts/selftest.sh check             # one minute, no AI used: does the pipeline run on this computer?
 ```
 
 An interrupted run resumes when the same command is run again. Details: [`SKILL.md`](skills/cerberus-in-silico/SKILL.md) and [`docs/TECHNICAL_NOTES.md`](skills/cerberus-in-silico/docs/TECHNICAL_NOTES.md).
@@ -149,7 +152,7 @@ skills/cerberus-in-silico/   the skill
   scripts/                   setup, the driver (certify.sh), the checking scripts, the library tool
   prompts/                   instructions for the auditor, fixer and certifier sessions
   docs/                      design, evidence, library, technical notes, the overview figure
-  selftest/                  one study in Python, R and Stata with planted defects, and a sound version
+  selftest/                  one study in Python, R and Stata with planted defects, and a sound version; a stand-in agent for the check
 reference_books/             the reference library, copied to ~/.claude/reference_books by install.sh
   cards/                     72 principle cards
   md/                        section files of the 20 shipped works; NOTICE.md lists sources and licences
@@ -163,6 +166,7 @@ install.sh
 ## Limitations
 
 - A certificate records what was checked and by whom. It is not a proof that no error remains.
+- Every run reported here was made on macOS. Linux is supported by design and Windows through Git Bash; neither has been run by the authors with real models.
 - Reviewers are language models. Nothing forces a reviewer to have read every line, and two reviewers can share a blind spot even when they come from different vendors. The scripted checks (output comparison, rerun of check scripts, quotation verification) cover only what a script can observe.
 - The materiality criteria are conventions and have not been validated on this pipeline. A defect below them is listed for the author, not declared harmless.
 - With real models the pipeline has been run end to end four times (7 December 2026, full mode): three times on the Python self-test with five planted defects, and once on the sound version of the same study. With the default seats (Codex leads, Claude second) both auditors reported all five defects, all five were corrected, and both certifiers passed the result in one round. A repeat of that run corrected four: both auditors examined the fifth (uncorrected multiple testing), found that the correction changed no printed result, and reported no finding, so it remained in the certified code. With the seats reversed all five were reported, four were corrected, and the fifth (uncorrected multiple testing) was recorded on the certificate as a note and left in the code. On the sound version of the same study (no planted defect) both auditors passed the code with no finding, and it was certified unchanged. Three runs on one study are not a measurement of detection or false-alarm rates: run the self-test on your machine, with your models, before you rely on a certificate.

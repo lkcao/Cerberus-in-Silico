@@ -17,9 +17,58 @@
 """
 import os, re, sys, glob, json, shutil, hashlib, subprocess, datetime
 
+WIN = os.name == 'nt'
+if WIN and not sys.flags.utf8_mode:
+    # Windows reads and writes text files in a regional encoding unless told otherwise; the pipeline's files are UTF-8.
+    # The switch is given to this process only, so the code under review still runs as it does for its author.
+    sys.exit(subprocess.call([sys.executable, '-X', 'utf8'] + sys.argv))
+if WIN:
+    # One path form throughout (C:/Users/...): Windows accepts it, and so do bash and diff, which this script calls.
+    def _fwd(f): return lambda *a, **k: f(*a, **k).replace('\\', '/')
+    for _n in ('join', 'relpath', 'abspath', 'realpath', 'normpath'): setattr(os.path, _n, _fwd(getattr(os.path, _n)))
+
+def _dec(b):
+    """Output of a program as text: UTF-8 where it is UTF-8, else the regional encoding of the machine; never an error."""
+    if b is None or isinstance(b, str): return b
+    try: s = b.decode('utf-8')
+    except UnicodeDecodeError: s = b.decode('mbcs' if WIN else 'latin-1', 'replace')
+    return s.replace('\r\n', '\n')
+_srun = subprocess.run
+def _run(*a, **k):
+    txt = k.pop('text', False); r = _srun(*a, **k)
+    if txt: r.stdout, r.stderr = _dec(r.stdout), _dec(r.stderr)
+    return r
+subprocess.run = _run
+BASHX = shutil.which('bash') or 'bash'       # by full path: on Windows the bare name can start the WSL launcher instead of Git Bash
+DIFFX = [shutil.which('diff') or 'diff'] + (['--strip-trailing-cr'] if WIN else [])
+
+def _starts(py):
+    try: return bool(py) and _srun([py, '-c', 'import sys'], capture_output=True, timeout=30).returncode == 0
+    except Exception: return False
+def _userpy():
+    """The user's Python: CERT_PYTHON, else the first Python on the PATH, else this interpreter. On Windows a name on the
+    PATH is tried before it is trusted: "python3" can be a shortcut to the Microsoft Store."""
+    c = os.environ.get('CERT_PYTHON')
+    if c: return c
+    for n in ('python3', 'python'):
+        w = shutil.which(n)
+        if w and (not WIN or _starts(w)): return w.replace('\\', '/')
+    return sys.executable.replace('\\', '/')
 # The pipeline's own scripts may run in their own environment (setup.sh makes one); the code under review runs with
-# the user's Python: CERT_PYTHON, else the first python3 on PATH, else this interpreter.
-USERPY = os.environ.get('CERT_PYTHON') or shutil.which('python3') or sys.executable
+# the user's Python.
+USERPY = _userpy()
+
+def set_writable(d, on):
+    """chmod -R u+w / a-w without the chmod program (links are left alone, as chmod -R leaves them)."""
+    for a, ds, fs in os.walk(d):
+        for x in [a] + [os.path.join(a, y) for y in fs]:
+            if os.path.islink(x): continue
+            try: m = os.stat(x).st_mode; os.chmod(x, (m | 0o200) if on else (m & ~0o222))
+            except OSError: pass
+
+def stata_do(stata, f):
+    """Batch run of a do-file: -b on macOS and Linux; /e on Windows (/b there ends with a dialog that waits for a click)."""
+    return f'{stata} {"/e" if WIN else "-b"} do {f}'
 
 def is_lite(out):
     """The mode of a run is fixed when the run folder is created (review/MODE.txt, written by the driver)."""
@@ -32,19 +81,19 @@ DATA = re.compile(r'''["'`]([^"'`\n]{2,200}\.(?:csv|tsv|dta|sav|por|zsav|parquet
 STATA_USE = re.compile(r'^\s*(?:use|import\s+\w+|insheet|merge\s+[1m]:[1m]\s+.*?using|append\s+using|joinby\s+.*?using)\s+(?:using\s+)?"?([^\s",]+)', re.I | re.M)
 
 def sh(cmd, t=60):
-    try: return subprocess.run(['bash', '-lc', cmd], capture_output=True, text=True, timeout=t)
+    try: return subprocess.run([BASHX, '-lc', cmd], capture_output=True, text=True, timeout=t)
     except Exception as e: return subprocess.CompletedProcess(cmd, 1, '', str(e))
 
 def sha(f): return hashlib.sha256(open(f, 'rb').read()).hexdigest()
 
 def fresh_copy(src, dst):
     """Copy a tree to dst, replacing dst, and leave the copy writable (work/ is read-only while it is certified)."""
-    if os.path.isdir(dst): subprocess.run(['chmod', '-R', 'u+w', dst]); shutil.rmtree(dst)
-    shutil.copytree(src, dst, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '.DS_Store')); subprocess.run(['chmod', '-R', 'u+w', dst])
+    if os.path.isdir(dst): set_writable(dst, True); shutil.rmtree(dst)
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '.DS_Store')); set_writable(dst, True)
 
 JUNK = ('__pycache__', '.DS_Store', '.Rhistory', '.ipynb_checkpoints')   # left by interpreters and the system: never part of the code under review
 def files_under(d): return sorted(os.path.relpath(os.path.join(a, x), d) for a, _, fs in os.walk(d) for x in fs
-                                 if not x.endswith('.pyc') and x not in JUNK and not any(s in JUNK for s in os.path.relpath(a, d).split(os.sep)))
+                                 if not x.endswith('.pyc') and x not in JUNK and not any(s in JUNK for s in os.path.relpath(a, d).replace(os.sep, '/').split('/')))
 
 PAPER_NAME = re.compile(r'^(spec|paper|manuscript|draft|article|methods?|prereg|pre-?analysis|pap|readme)', re.I)
 def doc_text(p):
@@ -87,7 +136,7 @@ def intake(out, spec, data, srcs):
     os.makedirs(os.path.join(out, 'review'), exist_ok=True)
     if os.path.isdir(orig):
         print('intake: original/ exists, keeping it')
-        if not os.path.isdir(work): shutil.copytree(orig, work); subprocess.run(['chmod', '-R', 'u+w', work])
+        if not os.path.isdir(work): shutil.copytree(orig, work); set_writable(work, True)
     else:
         os.makedirs(orig)
         for s in srcs:
@@ -97,7 +146,7 @@ def intake(out, spec, data, srcs):
                     if os.path.splitext(rel)[1].lower() in LANG and '/.' not in '/' + rel:
                         os.makedirs(os.path.dirname(os.path.join(orig, rel)), exist_ok=True); shutil.copy2(os.path.join(s, rel), os.path.join(orig, rel))
             else: shutil.copy2(s, os.path.join(orig, os.path.basename(s)))
-        shutil.copytree(orig, work); subprocess.run(['chmod', '-R', 'a-w', orig])
+        shutil.copytree(orig, work); set_writable(orig, False)
     src0 = os.path.abspath(srcs[0]); srcdir = src0 if os.path.isdir(src0) else os.path.dirname(src0)
     goal = 'none given, and no paper or description was found next to the code: the goal is read from the code'
     if os.path.exists(os.path.join(out, 'SPEC.md')): goal = 'see the description below (kept from the first start of this run)'
@@ -112,14 +161,21 @@ def intake(out, spec, data, srcs):
     r = sh('(command -v Rscript || (module load r >/dev/null 2>&1 && command -v Rscript))')
     rs = r.stdout.strip().splitlines()[-1] if r.returncode == 0 and r.stdout.strip() else ''
     rcmd = ('Rscript' if sh('command -v Rscript').returncode == 0 else 'module load r && Rscript') if rs else ''
-    for k in ('R', 'R Markdown', 'Quarto'): run[k] = f'bash -lc "{rcmd} <file>"   (available)' if rs else 'NOT AVAILABLE on this machine: reason from the code, say "not executed"'
+    if WIN and not rs:                                  # Windows: R is usually installed without being put on the PATH
+        w = sorted(glob.glob('C:/Program Files/R/R-*/bin/Rscript.exe'))
+        if w: rs = w[-1]; rcmd = f'"{rs}"'
+    for k in ('R', 'R Markdown', 'Quarto'): run[k] = f"bash -lc '{rcmd} <file>'   (available)" if rs else 'NOT AVAILABLE on this machine: reason from the code, say "not executed"'
     r = sh('for b in stata-mp stata-se stata; do command -v $b && exit 0; done; module load stata >/dev/null 2>&1 && for b in stata-mp stata-se stata; do command -v $b && exit 0; done; exit 1')
     st = os.path.basename(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 and r.stdout.strip() else ''
     if not st:                                          # macOS: the console binary sits inside the application bundle
         mac = sorted(glob.glob('/Applications/Stata*/Stata*.app/Contents/MacOS/stata-*') + glob.glob('/Applications/Stata*.app/Contents/MacOS/stata-*'))
         if mac: st = f'"{mac[0]}"'
     pre = '' if st and sh(f'command -v {st}').returncode == 0 else 'module load stata && '
-    run['Stata'] = f'bash -lc "{pre}{st} -b do <file>"   (available; batch mode writes <file>.log in the current directory)' if st else 'NOT AVAILABLE on this machine: reason from the code, say "not executed"'
+    if WIN and not st:                                  # Windows: the program sits in Program Files; MP, then SE, then BE
+        w = [x for k in ('MP', 'SE', 'BE', '') for x in sorted(glob.glob(f'C:/Program Files*/Stata*/Stata{k}-64.exe'))]
+        if w: st = f'MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" "{w[0]}"'; pre = ''
+    scmd = stata_do(pre + st, '<file>')
+    run['Stata'] = f"bash -lc '{scmd}'   (available; batch mode writes <file>.log in the current directory)" if st else 'NOT AVAILABLE on this machine: reason from the code, say "not executed"'
     r = sh('command -v pspp'); run['SPSS'] = 'pspp <file>   (PSPP, an SPSS-compatible subset: differences from SPSS are possible, say so)' if r.returncode == 0 else 'NOT AVAILABLE on this machine (no SPSS or PSPP): reason from the code, say "not executed"'
     L = [f'# Intake ({datetime.date.today()})\n', f'Submitted from: `{srcdir}`' + (f' · data folder given: `{data}`' if data else ''), f'Languages: {", ".join(langs)}', f'Stated goal: {goal}\n', '## Files\n| file | language | lines | sha256 (first 12) |\n|---|---|---:|---|']
     refs = {}; static = []
@@ -160,7 +216,7 @@ def run(out, which, tag):
     note = os.path.join(out, 'review', 'runs', tag + '.status')
     def stop(msg):
         os.makedirs(os.path.dirname(note), exist_ok=True); open(note, 'w').write('not executed: ' + msg + '\n'); print('not executed: ' + msg)
-        if os.path.isdir(rd): subprocess.run(['chmod', '-R', 'u+w', rd]); shutil.rmtree(rd)          # never leave an older run to be compared by mistake
+        if os.path.isdir(rd): set_writable(rd, True); shutil.rmtree(rd)          # never leave an older run to be compared by mistake
         return 1
     if os.environ.get('CERT_NO_RUN') == '1': return stop('CERT_NO_RUN=1')
     code = [f for f in info['files']]; entry = os.environ.get('CERT_ENTRY')
@@ -173,7 +229,7 @@ def run(out, which, tag):
     ext = os.path.splitext(entry)[1].lower()
     if ext == '.py': cmd = f'"{USERPY}" "{entry}"'
     elif ext == '.r' and info['rcmd']: cmd = f'{info["rcmd"]} "{entry}"'
-    elif ext == '.do' and info['stata']: cmd = f'{info["stata"]} -b do "{entry}"'
+    elif ext == '.do' and info['stata']: cmd = stata_do(info['stata'], f'"{entry}"')
     else: return stop(f'no way to run {LANG.get(ext, ext)} on this machine')
     lim = float(os.environ.get('CERT_COPY_LIMIT_GB', '2')) * 1e9; srcs = [d for d in dict.fromkeys([info['srcdir'], info['data']]) if d]; total = 0; todo = []
     for d in srcs:
@@ -190,10 +246,12 @@ def run(out, which, tag):
         if not os.path.exists(t): os.makedirs(os.path.dirname(t), exist_ok=True); shutil.copy2(f, t)
     before = {f: os.path.getmtime(os.path.join(rd, f)) for f in files_under(rd)}; t0 = datetime.datetime.now()
     import signal
-    pr = subprocess.Popen(['bash', '-lc', f'cd "{os.path.join(rd, os.path.dirname(entry))}" && {cmd.replace(entry, os.path.basename(entry))}'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
-    try: so, _ = pr.communicate(timeout=int(os.environ.get('CERT_RUN_TIMEOUT', '900'))); rc = pr.returncode
+    pr = subprocess.Popen([BASHX, '-lc', f'cd "{os.path.join(rd, os.path.dirname(entry))}" && {cmd.replace(entry, os.path.basename(entry))}'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+    try: so, _ = pr.communicate(timeout=int(os.environ.get('CERT_RUN_TIMEOUT', '900'))); rc = pr.returncode; so = _dec(so)
     except subprocess.TimeoutExpired:
-        try: os.killpg(pr.pid, signal.SIGKILL)       # the whole process group, not only the shell
+        try:                                         # the whole process group, not only the shell
+            if WIN: _srun(['taskkill', '/F', '/T', '/PID', str(pr.pid)], capture_output=True)
+            else: os.killpg(pr.pid, signal.SIGKILL)
         except OSError: pass
         return stop(f'run exceeded {os.environ.get("CERT_RUN_TIMEOUT", "900")} s (CERT_RUN_TIMEOUT)')
     open(os.path.join(rd, '_stdout.txt'), 'w').write(so)
@@ -242,7 +300,7 @@ def blind(out, k):
             if (re.match(r'^\s*(#|\*|//|--|%)\s*FIX\b', l) and not re.search(r'\*/\s*$', l)) or re.match(r'^\s*/\*\s*FIX\b.*\*/\s*$', l): n += 1; keep.append(''); continue   # whole-line FIX comments only, replaced by an empty line so that line numbers stay those of work/; code lines are never altered
             keep.append(l)
         open(os.path.join(bd, f), 'w').write('\n'.join(keep))
-    r = subprocess.run(['diff', '-ruN', '-x', '__pycache__', '-x', '.DS_Store', 'original', f'review/blind_r{k}'], cwd=out, capture_output=True, text=True); open(os.path.join(out, 'review', f'blind_r{k}.diff'), 'w').write(r.stdout)
+    r = subprocess.run(DIFFX + ['-ruN', '-x', '__pycache__', '-x', '.DS_Store', 'original', f'review/blind_r{k}'], cwd=out, capture_output=True, text=True); open(os.path.join(out, 'review', f'blind_r{k}.diff'), 'w').write(r.stdout)
     # the ledger's decisions without its explanations: what was decided, not why
     rows = ['| ID(s) | class | decision | file:lines changed |', '|---|---|---|---|']
     try:
@@ -336,7 +394,7 @@ def precheck(out, k):
         except OSError: continue
         for h in re.findall(r'^### (\S+) \[(?:blocking|should-fix)\]', t, re.M):
             if not re.search(r'(?<![\w.])' + re.escape(h) + r'(?![\w.])', led): bad.append(f'finding {h} ({f}) has no row in LEDGER.md: every finding must be accounted for (fixed / rebutted / author decision)')
-    r = subprocess.run(['diff', '-rU0', '-x', '__pycache__', '-x', '.DS_Store', 'original', 'work'], cwd=out, capture_output=True, text=True); cur = None; hunk = []; nohunk = []
+    r = subprocess.run(DIFFX + ['-rU0', '-x', '__pycache__', '-x', '.DS_Store', 'original', 'work'], cwd=out, capture_output=True, text=True); cur = None; hunk = []; nohunk = []
     def close():
         if cur and hunk and not any(re.search(r'\bFIX\b', l) for l in hunk) and any(l.strip() for l in hunk): nohunk.append(cur)
     for l in r.stdout.splitlines():
@@ -469,7 +527,7 @@ def profile(out):
     """Stage 0b, no tokens: facts about the input data files (repeated identifiers, missing-value codes, merge keys) -> review/DATA_PROFILE.md."""
     info = json.load(open(os.path.join(out, 'review', 'intake.json'))); dirs = [d for d in dict.fromkeys([info.get('data'), info.get('srcdir')]) if d]
     sc = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dataprofile.py')
-    try: r = subprocess.run([sys.executable, '-I', sc] + dirs, capture_output=True, text=True, timeout=300); t = r.stdout.strip() or ('Data profile not done: ' + r.stderr.strip()[-200:])
+    try: r = subprocess.run([sys.executable, '-I', '-X', 'utf8', sc] + dirs, capture_output=True, text=True, timeout=300); t = r.stdout.strip() or ('Data profile not done: ' + r.stderr.strip()[-200:])
     except Exception as e: t = f'Data profile not done: {e}'
     open(os.path.join(out, 'review', 'DATA_PROFILE.md'), 'w').write(t + '\n'); print(t.splitlines()[0][:100] + f' ({len(t.splitlines())} lines)')
 
@@ -521,10 +579,10 @@ def runchecks(out, tag, k='0'):
             lg = os.path.join(wd, '_check_' + i + '.log'); os.path.exists(lg) and os.remove(lg)          # never read a log left by an earlier run
             if hashes.get(i) not in (None, sha(f)): res[i] = 'not counted (the check script was changed after the audit)'; continue
             hashes[i] = sha(f)
-            cmd = f'"{USERPY}" "{dst}"' if ext == '.py' else f'{info["rcmd"]} "{dst}"' if ext == '.r' and info.get('rcmd') else f'{info["stata"]} -b do "{dst}"' if ext == '.do' and info.get('stata') else None
+            cmd = f'"{USERPY}" "{dst}"' if ext == '.py' else f'{info["rcmd"]} "{dst}"' if ext == '.r' and info.get('rcmd') else stata_do(info['stata'], f'"{dst}"') if ext == '.do' and info.get('stata') else None
             if not cmd: res[i] = 'not run (no interpreter)'; continue
             try:
-                r = subprocess.run(['bash', '-lc', f'cd "{wd}" && {cmd}'], capture_output=True, text=True, timeout=int(os.environ.get('CERT_CHECK_TIMEOUT', '300'))); t = r.stdout + r.stderr
+                r = subprocess.run([BASHX, '-lc', f'cd "{wd}" && {cmd}'], capture_output=True, text=True, timeout=int(os.environ.get('CERT_CHECK_TIMEOUT', '300'))); t = r.stdout + r.stderr
                 if ext == '.do' and os.path.exists(lg): t += open(lg, errors='ignore').read()
             except subprocess.TimeoutExpired: res[i] = 'not run (timeout)'; continue
             m = re.findall(r'^\W*DEFECT (PRESENT|ABSENT)\b(.*)$', t, re.M)
@@ -652,10 +710,10 @@ def selftest(out, key):
 def diff(out, k):
     rv = os.path.join(out, 'review'); snap = os.path.join(rv, f'work_r{k}')
     fresh_copy(os.path.join(out, 'work'), snap); open(os.path.join(rv, f'work_r{k}.sha'), 'w').write(tree_sha(os.path.join(out, 'work')))
-    r = subprocess.run(['diff', '-ruN', '-x', '__pycache__', '-x', '.DS_Store', 'original', 'work'], cwd=out, capture_output=True, text=True); open(os.path.join(rv, f'diff_r{k}.diff'), 'w').write(r.stdout)
+    r = subprocess.run(DIFFX + ['-ruN', '-x', '__pycache__', '-x', '.DS_Store', 'original', 'work'], cwd=out, capture_output=True, text=True); open(os.path.join(rv, f'diff_r{k}.diff'), 'w').write(r.stdout)
     n = sum(1 for x in r.stdout.splitlines() if x[:1] in '+-' and x[:3] not in ('+++', '---'))
     if int(k) > 1 and os.path.isdir(os.path.join(rv, f'work_r{int(k) - 1}')):
-        r2 = subprocess.run(['diff', '-ruN', '-x', '__pycache__', '-x', '.DS_Store', f'review/work_r{int(k) - 1}', 'work'], cwd=out, capture_output=True, text=True); open(os.path.join(rv, f'diff_r{k}_since_prev.diff'), 'w').write(r2.stdout)
+        r2 = subprocess.run(DIFFX + ['-ruN', '-x', '__pycache__', '-x', '.DS_Store', f'review/work_r{int(k) - 1}', 'work'], cwd=out, capture_output=True, text=True); open(os.path.join(rv, f'diff_r{k}_since_prev.diff'), 'w').write(r2.stdout)
     print(n)
 
 def open_count(files):
@@ -779,7 +837,7 @@ def report_docx(out, status, changed, ex, lab, two):
 def finish(out, status):
     rv = os.path.join(out, 'review'); cert = os.path.join(out, 'certified')
     fresh_copy(os.path.join(out, 'work'), cert)
-    r = subprocess.run(['diff', '-ruN', '-x', '__pycache__', '-x', '.DS_Store', 'original', 'certified'], cwd=out, capture_output=True, text=True); open(os.path.join(out, 'CHANGES.diff'), 'w').write(r.stdout)
+    r = subprocess.run(DIFFX + ['-ruN', '-x', '__pycache__', '-x', '.DS_Store', 'original', 'certified'], cwd=out, capture_output=True, text=True); open(os.path.join(out, 'CHANGES.diff'), 'w').write(r.stdout)
     changed = sum(1 for x in r.stdout.splitlines() if x[:1] in '+-' and x[:3] not in ('+++', '---'))
     rounds = sorted({int(m.group(1)) for f in glob.glob(os.path.join(rv, 'cert_r*_*.md')) for m in [re.search(r'cert_r(\d+)_', f)] if m})
     led = open(os.path.join(rv, 'LEDGER.md'), errors='ignore').read() if os.path.exists(os.path.join(rv, 'LEDGER.md')) else ''

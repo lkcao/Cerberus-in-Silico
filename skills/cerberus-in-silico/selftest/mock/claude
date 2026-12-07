@@ -1,0 +1,4 @@
+#!/bin/bash
+# Started in place of the Claude Code program by "selftest.sh check". See mock_agent.py.
+D=$(cd "$(dirname "$0")" && pwd); . "$D/../../scripts/platform.sh"
+exec "$(base_python)" -X utf8 "$D/mock_agent.py" "$@"

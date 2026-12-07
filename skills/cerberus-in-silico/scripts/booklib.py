@@ -29,6 +29,9 @@ The library lives in $CERBERUS_BOOKS (default ~/.claude/reference_books):
 """
 import os, re, sys, glob, json, collections, unicodedata
 
+if os.name == 'nt' and not sys.flags.utf8_mode:   # Windows: read and write the library as UTF-8 (see cert.py)
+    import subprocess; sys.exit(subprocess.call([sys.executable, '-X', 'utf8'] + sys.argv))
+
 LIB = os.environ.get('CERBERUS_BOOKS') or os.path.expanduser('~/.claude/reference_books')
 
 BOOKS = {}  # file stem -> (short id, citation), filled from catalog.json below
