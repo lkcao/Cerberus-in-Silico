@@ -31,6 +31,7 @@ import os, re, sys, glob, json, collections, unicodedata
 
 if os.name == 'nt' and not sys.flags.utf8_mode:   # Windows: read and write the library as UTF-8 (see cert.py)
     import subprocess; sys.exit(subprocess.call([sys.executable, '-X', 'utf8'] + sys.argv))
+if os.name == 'nt': sys.stdout.reconfigure(newline='\n')   # bash reads these lines; it would keep a carriage return
 
 LIB = os.environ.get('CERBERUS_BOOKS') or os.path.expanduser('~/.claude/reference_books')
 
@@ -435,6 +436,7 @@ def add(args):
     if not args or not os.path.isfile(args[0]): sys.exit('usage: booklib.py add <file.pdf|.md|.txt> [ID] ["citation"]')
     src = os.path.abspath(args[0]); base, ext = os.path.splitext(os.path.basename(src)); ext = ext.lower()
     bid = re.sub(r'[^A-Za-z0-9]', '', args[1] if len(args) > 1 else base)[:16] or 'Doc'
+    if re.fullmatch(r'(?i)con|prn|aux|nul|com\d|lpt\d', bid): bid += 'Doc'       # names Windows reserves for devices
     cite = args[2] if len(args) > 2 else f'{base} (document added by the user)'
     if bid in ENTRY: sys.exit(f'{bid} is the id of a catalog entry: choose another id')
     stem = 'user_' + slug(base, 60); reg = local_docs()

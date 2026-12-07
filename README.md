@@ -28,7 +28,7 @@ You need [Claude Code](https://claude.com/claude-code). The first step is the on
 git clone https://github.com/lkcao/Cerberus-in-Silico.git && bash Cerberus-in-Silico/install.sh
 ```
 
-On Windows, type the same line in **Git Bash** (it is installed with [Git for Windows](https://git-scm.com/download/win), which Claude Code uses on Windows), not in PowerShell. Windows support is new and has not yet been run on a Windows computer by the authors; see [Requirements](#requirements).
+On Windows, type the same line in **Git Bash** (it is installed with [Git for Windows](https://git-scm.com/download/win), which Claude Code uses on Windows), not in PowerShell. Setup recognises the system of the computer (macOS, Linux, Linux inside Windows, or Windows) and follows the steps for it. Windows support is new and has not yet been run on a Windows computer by the authors; see [Requirements](#requirements).
 
 **2. Set up** (once). Open Claude Code and say:
 
@@ -124,7 +124,7 @@ The design follows 20 conclusions drawn from 144 papers on LLM code review, LLMs
 - Claude Code, logged in with a subscription account (`claude auth login`). A second agent family (Codex or Gemini CLI) is recommended, because reviewers from two families share fewer blind spots than two models of one family. It is not required: with Claude Code alone, two different Claude models fill the reviewer seats, and the certificate records this.
 - Python 3.9 or later. Setup builds a private environment for the skill's own scripts and does not alter your Python installation.
 - R or Stata only if the code under review is written in them. Without the language installed, the code is still reviewed, by reading.
-- macOS or Linux. Windows is supported experimentally, through Git Bash (installed with Git for Windows; WSL is not needed): the scripts were adapted for Windows but have so far been run only on macOS. On Windows, run the one-minute check below before the first real run, and please report what it prints if it fails.
+- macOS or Linux. Windows is supported experimentally, through Git Bash (installed with Git for Windows; WSL is not needed): the scripts were adapted for Windows but have so far been run only on macOS. On Windows, setup runs a one-minute check of the installation that uses no AI; if it fails, please report what it prints.
 
 ## Command-line reference
 

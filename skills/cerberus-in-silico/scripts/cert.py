@@ -24,8 +24,24 @@ if WIN and not sys.flags.utf8_mode:
     sys.exit(subprocess.call([sys.executable, '-X', 'utf8'] + sys.argv))
 if WIN:
     # One path form throughout (C:/Users/...): Windows accepts it, and so do bash and diff, which this script calls.
-    def _fwd(f): return lambda *a, **k: f(*a, **k).replace('\\', '/')
-    for _n in ('join', 'relpath', 'abspath', 'realpath', 'normpath'): setattr(os.path, _n, _fwd(getattr(os.path, _n)))
+    # The functions of os.path that return a path are wrapped for this script alone; the library's own module is not
+    # altered (its functions call one another and rely on the backslash).
+    import ntpath
+    class _Path:
+        def __getattr__(self, n):
+            f = getattr(ntpath, n)
+            return (lambda *a, **k: f(*a, **k).replace('\\', '/')) if n in ('join', 'relpath', 'abspath', 'normpath', 'dirname', 'expanduser') else f
+    class _OS:
+        path = _Path()
+        def __getattr__(self, n): return getattr(_os, n)
+    _os = os; os = _OS()
+    # Lines end with a line feed alone, in what is printed and in every file written, as on macOS and Linux: the driver
+    # reads these values back in bash, where a carriage return would become part of the value ("PASS\r" is not "PASS").
+    sys.stdout.reconfigure(newline='\n'); sys.stderr.reconfigure(newline='\n')
+    import builtins
+    def open(f, mode='r', *a, **k):
+        if 'b' not in mode and any(c in mode for c in 'wax+') and len(a) < 4: k.setdefault('newline', '\n')
+        return builtins.open(f, mode, *a, **k)
 
 def _dec(b):
     """Output of a program as text: UTF-8 where it is UTF-8, else the regional encoding of the machine; never an error."""
@@ -48,19 +64,23 @@ def _starts(py):
 def _userpy():
     """The user's Python: CERT_PYTHON, else the first Python on the PATH, else this interpreter. On Windows a name on the
     PATH is tried before it is trusted: "python3" can be a shortcut to the Microsoft Store."""
-    c = os.environ.get('CERT_PYTHON')
+    c = os.environ.get('CERT_PYTHON', '').replace('\\', '/')
+    if WIN and re.match(r'/[A-Za-z]/', c): c = c[1] + ':' + c[2:]     # the Git Bash form /c/Users/... of a Windows path
     if c: return c
     for n in ('python3', 'python'):
         w = shutil.which(n)
         if w and (not WIN or _starts(w)): return w.replace('\\', '/')
     return sys.executable.replace('\\', '/')
 # The pipeline's own scripts may run in their own environment (setup.sh makes one); the code under review runs with
-# the user's Python.
-USERPY = _userpy()
+# the user's Python. It is looked for when first needed.
+_UPY = []
+def userpy():
+    if not _UPY: _UPY.append(_userpy())
+    return _UPY[0]
 
 def set_writable(d, on):
     """chmod -R u+w / a-w without the chmod program (links are left alone, as chmod -R leaves them)."""
-    for a, ds, fs in os.walk(d):
+    for a, _, fs in os.walk(d):
         for x in [a] + [os.path.join(a, y) for y in fs]:
             if os.path.islink(x): continue
             try: m = os.stat(x).st_mode; os.chmod(x, (m | 0o200) if on else (m & ~0o222))
@@ -80,8 +100,23 @@ LANG = {'.py': 'Python', '.ipynb': 'Python notebook', '.r': 'R', '.rmd': 'R Mark
 DATA = re.compile(r'''["'`]([^"'`\n]{2,200}\.(?:csv|tsv|dta|sav|por|zsav|parquet|rds|rdata|rda|xlsx|xls|json|jsonl|feather|pkl|pickle|txt|sas7bdat|dat|npy|npz|h5|hdf5|db|sqlite|duckdb|gz|zip))["'`]''', re.I)
 STATA_USE = re.compile(r'^\s*(?:use|import\s+\w+|insheet|merge\s+[1m]:[1m]\s+.*?using|append\s+using|joinby\s+.*?using)\s+(?:using\s+)?"?([^\s",]+)', re.I | re.M)
 
+def bash(cmd, t, merge=False):
+    """Run a command line in bash (a login shell, so that `module load` works on clusters). When the time limit passes,
+    the whole process tree is ended, not only the shell, and subprocess.TimeoutExpired is raised."""
+    pr = subprocess.Popen([BASHX, '-lc', cmd], stdout=subprocess.PIPE, stderr=subprocess.STDOUT if merge else subprocess.PIPE, start_new_session=True)
+    try: so, se = pr.communicate(timeout=t)
+    except subprocess.TimeoutExpired:
+        try:
+            if WIN: _srun(['taskkill', '/F', '/T', '/PID', str(pr.pid)], capture_output=True)
+            else: import signal; os.killpg(pr.pid, signal.SIGKILL)
+        except OSError: pass
+        try: pr.communicate(timeout=15)                 # ended processes release their files and folders a moment later
+        except Exception: pass
+        raise
+    return subprocess.CompletedProcess(cmd, pr.returncode, _dec(so), _dec(se) or '')
+
 def sh(cmd, t=60):
-    try: return subprocess.run([BASHX, '-lc', cmd], capture_output=True, text=True, timeout=t)
+    try: return bash(cmd, t)
     except Exception as e: return subprocess.CompletedProcess(cmd, 1, '', str(e))
 
 def sha(f): return hashlib.sha256(open(f, 'rb').read()).hexdigest()
@@ -157,7 +192,7 @@ def intake(out, spec, data, srcs):
         hit = find_paper(srcdir)
         if hit: goal = write_spec(out, hit[0], hit[1], 'found next to the code; -s chooses another file')
     fl = files_under(orig); langs = sorted({LANG.get(os.path.splitext(f)[1].lower(), '?') for f in fl})
-    run = {'Python': f'{USERPY} <file>   (available)', 'Python notebook': f'{USERPY} -m jupyter nbconvert --to notebook --execute <file>   (if jupyter is installed)'}
+    run = {'Python': f'"{userpy()}" <file>   (available)', 'Python notebook': f'"{userpy()}" -m jupyter nbconvert --to notebook --execute <file>   (if jupyter is installed)'}
     r = sh('(command -v Rscript || (module load r >/dev/null 2>&1 && command -v Rscript))')
     rs = r.stdout.strip().splitlines()[-1] if r.returncode == 0 and r.stdout.strip() else ''
     rcmd = ('Rscript' if sh('command -v Rscript').returncode == 0 else 'module load r && Rscript') if rs else ''
@@ -208,7 +243,7 @@ def intake(out, spec, data, srcs):
 
 TEXT_OUT = ('.log', '.txt', '.csv', '.tsv', '.tex', '.md', '.json', '.out', '.lst', '.html')
 # run-to-run noise is masked inside the line (the line is kept, so a changed number next to a date is still seen)
-NOISE = re.compile(r'\b\d{1,2}:\d{2}(:\d{2})?(\.\d+)?\b|\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}\b|\b[\d.]+ ?(seconds|secs?|ms)\b|\bt=[\d.]+|(/[\w.\-]+){3,}|0x[0-9a-f]{6,}|\bSt\d{3,}\.\d{6}\b', re.I)   # last: Stata temporary file names
+NOISE = re.compile(r'\b\d{1,2}:\d{2}(:\d{2})?(\.\d+)?\b|\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}\b|\b[\d.]+ ?(seconds|secs?|ms)\b|\bt=[\d.]+|(/[\w.\-]+){3,}|[A-Za-z]:[\\/][^\s"\x27]+|0x[0-9a-f]{6,}|\bSt\d{3,}\.\d{6}\b|\bST_[0-9a-f]+\.tmp\b', re.I)   # last two: Stata temporary file names
 
 def run(out, which, tag):
     """Execute original/ or work/ in a private copy with the data, capture what it prints and writes. No tokens."""
@@ -216,10 +251,10 @@ def run(out, which, tag):
     note = os.path.join(out, 'review', 'runs', tag + '.status')
     def stop(msg):
         os.makedirs(os.path.dirname(note), exist_ok=True); open(note, 'w').write('not executed: ' + msg + '\n'); print('not executed: ' + msg)
-        if os.path.isdir(rd): set_writable(rd, True); shutil.rmtree(rd)          # never leave an older run to be compared by mistake
+        if os.path.isdir(rd): set_writable(rd, True); shutil.rmtree(rd, ignore_errors=True)          # never leave an older run to be compared by mistake
         return 1
     if os.environ.get('CERT_NO_RUN') == '1': return stop('CERT_NO_RUN=1')
-    code = [f for f in info['files']]; entry = os.environ.get('CERT_ENTRY')
+    code = info['files']; entry = os.environ.get('CERT_ENTRY')
     if not entry:
         if len(code) == 1: entry = code[0]
         else:
@@ -227,14 +262,14 @@ def run(out, which, tag):
             if len(m) == 1: entry = m[0]
             else: return stop(f'{len(code)} code files and no single entry point found (set CERT_ENTRY=<file relative to the code folder>)')
     ext = os.path.splitext(entry)[1].lower()
-    if ext == '.py': cmd = f'"{USERPY}" "{entry}"'
+    if ext == '.py': cmd = f'"{userpy()}" "{entry}"'
     elif ext == '.r' and info['rcmd']: cmd = f'{info["rcmd"]} "{entry}"'
     elif ext == '.do' and info['stata']: cmd = stata_do(info['stata'], f'"{entry}"')
     else: return stop(f'no way to run {LANG.get(ext, ext)} on this machine')
     lim = float(os.environ.get('CERT_COPY_LIMIT_GB', '2')) * 1e9; srcs = [d for d in dict.fromkeys([info['srcdir'], info['data']]) if d]; total = 0; todo = []
     for d in srcs:
         for a, dn, fs in os.walk(d):
-            dn[:] = [x for x in dn if os.path.abspath(os.path.join(a, x)) != os.path.abspath(out) and not x.startswith('.') and not x.endswith('_certified')]
+            dn[:] = [x for x in dn if os.path.normcase(os.path.abspath(os.path.join(a, x))) != os.path.normcase(os.path.abspath(out)) and not x.startswith('.') and not x.endswith('_certified')]
             for x in fs:
                 f = os.path.join(a, x)
                 if os.path.splitext(x)[1].lower() in LANG or os.path.islink(f): continue
@@ -245,14 +280,8 @@ def run(out, which, tag):
         t = os.path.join(rd, rel)
         if not os.path.exists(t): os.makedirs(os.path.dirname(t), exist_ok=True); shutil.copy2(f, t)
     before = {f: os.path.getmtime(os.path.join(rd, f)) for f in files_under(rd)}; t0 = datetime.datetime.now()
-    import signal
-    pr = subprocess.Popen([BASHX, '-lc', f'cd "{os.path.join(rd, os.path.dirname(entry))}" && {cmd.replace(entry, os.path.basename(entry))}'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
-    try: so, _ = pr.communicate(timeout=int(os.environ.get('CERT_RUN_TIMEOUT', '900'))); rc = pr.returncode; so = _dec(so)
+    try: r = bash(f'cd "{os.path.join(rd, os.path.dirname(entry))}" && {cmd.replace(entry, os.path.basename(entry))}', int(os.environ.get('CERT_RUN_TIMEOUT', '900')), merge=True); so, rc = r.stdout, r.returncode
     except subprocess.TimeoutExpired:
-        try:                                         # the whole process group, not only the shell
-            if WIN: _srun(['taskkill', '/F', '/T', '/PID', str(pr.pid)], capture_output=True)
-            else: os.killpg(pr.pid, signal.SIGKILL)
-        except OSError: pass
         return stop(f'run exceeded {os.environ.get("CERT_RUN_TIMEOUT", "900")} s (CERT_RUN_TIMEOUT)')
     open(os.path.join(rd, '_stdout.txt'), 'w').write(so)
     outs = ['_stdout.txt'] + [f for f in files_under(rd) if f != '_stdout.txt' and os.path.splitext(f)[1].lower() in TEXT_OUT and (f not in before or os.path.getmtime(os.path.join(rd, f)) > before[f] + 1e-6) and os.path.getsize(os.path.join(rd, f)) < 5e6]
@@ -295,11 +324,11 @@ def blind(out, k):
     fresh_copy(os.path.join(out, 'work'), bd); n = 0
     for f in files_under(bd):
         if os.path.splitext(f)[1].lower() not in LANG: continue
-        src = open(os.path.join(bd, f), errors='ignore').read().split('\n'); keep = []
+        src = open(os.path.join(bd, f), encoding='latin-1', newline='').read().split('\n'); keep = []   # latin-1: every byte kept, whatever the file's encoding
         for l in src:
             if (re.match(r'^\s*(#|\*|//|--|%)\s*FIX\b', l) and not re.search(r'\*/\s*$', l)) or re.match(r'^\s*/\*\s*FIX\b.*\*/\s*$', l): n += 1; keep.append(''); continue   # whole-line FIX comments only, replaced by an empty line so that line numbers stay those of work/; code lines are never altered
             keep.append(l)
-        open(os.path.join(bd, f), 'w').write('\n'.join(keep))
+        open(os.path.join(bd, f), 'w', encoding='latin-1', newline='').write('\n'.join(keep))
     r = subprocess.run(DIFFX + ['-ruN', '-x', '__pycache__', '-x', '.DS_Store', 'original', f'review/blind_r{k}'], cwd=out, capture_output=True, text=True); open(os.path.join(out, 'review', f'blind_r{k}.diff'), 'w').write(r.stdout)
     # the ledger's decisions without its explanations: what was decided, not why
     rows = ['| ID(s) | class | decision | file:lines changed |', '|---|---|---|---|']
@@ -482,11 +511,11 @@ def trim_language_card(text, langs):
         keep.append(line)
     return '\n'.join(keep)
 
-def cardmatch(out, maxcards=None):
+def cardmatch(out):
     """Stage 1, no tokens: recognise the methods the code uses (match_methods) and put their principle cards into
     review/METHOD_BRIEF.md, strongest evidence first, at most maxcards (CERT_MAX_CARDS, default 10) plus the language cards."""
     lib = os.environ.get('CERBERUS_BOOKS') or os.path.expanduser('~/.claude/reference_books'); rv = os.path.join(out, 'review')
-    maxcards = int(maxcards or os.environ.get('CERT_MAX_CARDS', 10)); code = code_by_language(os.path.join(out, 'original'))
+    maxcards = int(os.environ.get('CERT_MAX_CARDS', 10)); code = code_by_language(os.path.join(out, 'original'))
     if os.environ.get('CERT_SKIP_METHOD') == '1':
         os.makedirs(rv, exist_ok=True); open(os.path.join(rv, 'METHOD_BRIEF.md'), 'w').write('# Method brief\n\n**method review skipped** (CERT_SKIP_METHOD=1): no principle cards were given to the auditors.\n'); print('method review skipped'); return
     hits = match_methods(code, lib); lang = [h for h in hits if h[0].startswith('language_semantics_')]
@@ -517,7 +546,7 @@ def cardmatch_test(casefile=None):
     for c in cases:
         code = c.get('code') or open(os.path.join(sk, c['file']), errors='ignore').read()
         got = {n[:-3] for n, _, _ in match_methods({c['lang']: code}, lib)} - {'language_semantics_missing_values'}
-        exp = set(c['expect']); bad = got & set(c.get('forbid', [])); miss = exp - got; extra = got - exp - set(c.get('allow', []))
+        exp = set(c['expect']); miss = exp - got; extra = got - exp - set(c.get('allow', []))
         tp += len(exp & got); fn += len(miss); fp += len(extra); n_got += len(got)
         if miss or extra: print(f'{c["name"]:34} ' + (f'MISSED {sorted(miss)} ' if miss else '') + (f'UNEXPECTED {sorted(extra)}' if extra else ''))
     print(f'{len(cases)} cases: recall {tp}/{tp + fn} = {tp / max(tp + fn, 1):.2f}; unexpected cards {fp} of {n_got} matched (precision {1 - fp / max(n_got, 1):.2f})')
@@ -579,10 +608,10 @@ def runchecks(out, tag, k='0'):
             lg = os.path.join(wd, '_check_' + i + '.log'); os.path.exists(lg) and os.remove(lg)          # never read a log left by an earlier run
             if hashes.get(i) not in (None, sha(f)): res[i] = 'not counted (the check script was changed after the audit)'; continue
             hashes[i] = sha(f)
-            cmd = f'"{USERPY}" "{dst}"' if ext == '.py' else f'{info["rcmd"]} "{dst}"' if ext == '.r' and info.get('rcmd') else stata_do(info['stata'], f'"{dst}"') if ext == '.do' and info.get('stata') else None
+            cmd = f'"{userpy()}" "{dst}"' if ext == '.py' else f'{info["rcmd"]} "{dst}"' if ext == '.r' and info.get('rcmd') else stata_do(info['stata'], f'"{dst}"') if ext == '.do' and info.get('stata') else None
             if not cmd: res[i] = 'not run (no interpreter)'; continue
             try:
-                r = subprocess.run([BASHX, '-lc', f'cd "{wd}" && {cmd}'], capture_output=True, text=True, timeout=int(os.environ.get('CERT_CHECK_TIMEOUT', '300'))); t = r.stdout + r.stderr
+                r = bash(f'cd "{wd}" && {cmd}', int(os.environ.get('CERT_CHECK_TIMEOUT', '300'))); t = r.stdout + r.stderr
                 if ext == '.do' and os.path.exists(lg): t += open(lg, errors='ignore').read()
             except subprocess.TimeoutExpired: res[i] = 'not run (timeout)'; continue
             m = re.findall(r'^\W*DEFECT (PRESENT|ABSENT)\b(.*)$', t, re.M)
@@ -629,9 +658,9 @@ def nocard(out, quiet=False):
 def packet(out, role, k='1'):
     """One file with a role's instructions and all the material it needs, so the session reads once instead of opening
     eight files in eight turns (each turn re-reads the whole context). Nothing is added or left out; it is concatenation."""
-    sk = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); rv = os.path.join(out, 'review'); lib = os.environ.get('CERBERUS_BOOKS') or os.path.expanduser('~/.claude/reference_books')
+    sk = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); rv = os.path.join(out, 'review')
     def f(path, title=None, code=False):
-        try: t = open(path, errors='ignore').read()
+        try: t = _dec(open(path, 'rb').read())
         except OSError: return ''
         if not t.strip(): return ''
         if code: t = '\n'.join(f'{i:>5}  {l}' for i, l in enumerate(t.split('\n'), 1))
@@ -736,7 +765,6 @@ def seats(out):
         p = (s.split(':') + ['', ''])[:3]; return {'codex': 'Codex', 'gemini': 'Gemini'}.get(p[0], 'Claude') + (f' {p[1]}' if p[1] else '') + (f' ({p[2]} effort)' if p[2] else '')
     return {k: lab(v) for k, v in d.items()}, d['X'].split(':')[0] != d['C'].split(':')[0]
 
-def verdict(f): return last_verdict(f)
 
 def usage(out):
     rows = []
@@ -868,14 +896,14 @@ def finish(out, status):
         L.append(f'| {f} | {a} | {b} | {"yes" if a != b else "no"} |')
     L.append(f'\n{changed} changed lines in total: `CHANGES.diff`. Each changed block carries a `FIX <ID>` comment.\n\n## Verdicts\n| stage | reviewer | verdict |\n|---|---|---|')
     L.append('| method check | inside audit C, against ' + (f'{ncards} ' if ncards is not None else '') + 'principle cards matched by script | part of C\'s verdict |')
-    if hasS: L.append(f'| methods without a card | S ({lab["S"]}), from the books | {verdict(os.path.join(rv, "findings_S.md"))} on the original |')
-    for w, n in (('X', lab['X']), ('C', lab['C'])): L.append(f'| audit | {w} ({n}) | {verdict(os.path.join(rv, f"findings_{w}.md"))} on the original |')
+    if hasS: L.append(f'| methods without a card | S ({lab["S"]}), from the books | {last_verdict(os.path.join(rv, "findings_S.md"))} on the original |')
+    for w, n in (('X', lab['X']), ('C', lab['C'])): L.append(f'| audit | {w} ({n}) | {last_verdict(os.path.join(rv, f"findings_{w}.md"))} on the original |')
     L.append(f'| correction | fixer ({lab["F"]}) | — |')
     for k in rounds:
         for w, n in (('X', lab['X']), ('C', lab['C'])):
-            if not LITE or os.path.exists(os.path.join(rv, f'cert_r{k}_{w}.md')): L.append(f'| certification round {k} | {w} ({n}), new session | {verdict(os.path.join(rv, f"cert_r{k}_{w}.md"))} |')
+            if not LITE or os.path.exists(os.path.join(rv, f'cert_r{k}_{w}.md')): L.append(f'| certification round {k} | {w} ({n}), new session | {last_verdict(os.path.join(rv, f"cert_r{k}_{w}.md"))} |')
     nf = {w: open_count([os.path.join(rv, f'findings_{w}.md')]) for w in 'SXC'}
-    L.append(f'\nFindings with evidence on the original code: ' + (f'S {nf["S"]}, ' if hasS else '') + f'X {nf["X"]}, C {nf["C"]} (before merging duplicates). Rounds of correction: {len(rounds)}.\n\n## Executed\n' + ('\n'.join(f'- {k}: {v}' for k, v in sorted(ex.items())) or '- not stated'))
+    L.append('\nFindings with evidence on the original code: ' + (f'S {nf["S"]}, ' if hasS else '') + f'X {nf["X"]}, C {nf["C"]} (before merging duplicates). Rounds of correction: {len(rounds)}.\n\n## Executed\n' + ('\n'.join(f'- {k}: {v}' for k, v in sorted(ex.items())) or '- not stated'))
     def rd(f):
         try: return open(os.path.join(rv, f), errors='ignore').read()
         except OSError: return ''
@@ -884,7 +912,7 @@ def finish(out, status):
     L.append('\n## Mechanical checks (no AI involved)\n- Original code run twice, outputs compared (is it deterministic?): ' + (head(base) or 'not done') + '\n- Corrected code run, outputs compared with the original run: ' + (head(last) or 'not done') + '\n  Every changed number must be explained by a ledger row; certifiers checked this list (`review/OUTPUT_DIFF_r*.md`).'
              + '\n- Reviewers\' check scripts rerun on the corrected code (`review/CHECKS_r*.md`): ' + (lambda t: (f'{t.count("| symptom gone |")} show the reported symptom gone, {t.count("| STILL PRESENT |")} still present, {t.count("not usable")} not usable' if t else 'none were written'))(rd(f'CHECKS_r{rounds[-1]}.md') if rounds else '')
              + '\n- Input data profiled before the review (`review/DATA_PROFILE.md`): ' + ('yes' if rd('DATA_PROFILE.md').startswith('# Input') else 'no'))
-    rows = [r for r in re.findall(r'^\|\s*([^|]*[SXC]\d[^|]*)\|', led, re.M)]; multi = sum(1 for r in rows if len({x[0] for x in re.findall(r'\b([SXC])\d', r)}) >= 2)
+    rows = re.findall(r'^\|\s*([^|]*[SXC]\d[^|]*)\|', led, re.M); multi = sum(1 for r in rows if len({x[0] for x in re.findall(r'\b([SXC])\d', r)}) >= 2)
     if rows: L.append(f'\n## Agreement between reviewers\n{multi} of {len(rows)} ledger rows were reported independently by two or more reviewers. Defects found by one reviewer only are the reason more than one is used; a low overlap also means other defects may have been missed by all of them.')
     unv = sorted({u.strip() for f in glob.glob(os.path.join(rv, 'findings_[SXC].md')) + glob.glob(os.path.join(rv, f'cert_r{rounds[-1] if rounds else 0}_*.md')) for u in re.findall(r'^Unverified:\s*(.+)', rd(os.path.basename(f)), re.M) if u.strip().lower() not in ('none', 'none.', '-')})
     unv = [f'method {m}: no principle card in the library; not checked against a textbook' for m in unc] + unv

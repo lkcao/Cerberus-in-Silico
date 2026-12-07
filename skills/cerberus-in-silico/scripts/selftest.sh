@@ -27,7 +27,7 @@ one() {
   local ex=$1 src run="$OUT/$1"; mkdir -p "$run/in"
   case $ex in python|clean) src=analysis.py;; r) src=analysis.R;; stata) src=analysis.do;; esac
   case $ex in
-    python|clean) local p; p=$(py_for_examples); [ -n "$p" ] || { echo "SKIPPED $ex: no Python with pandas, scipy and scikit-learn (bash $SK/scripts/setup.sh deps installs them)"; return 3; }; export CERT_PYTHON=$p;;
+    python|clean) local p; p=$(py_for_examples); [ -n "$p" ] || { echo "SKIPPED $ex: no Python with pandas, scipy and scikit-learn (bash $SK/scripts/setup.sh deps installs them)"; return 3; }; export CERT_PYTHON=$(winpath "$p");;
     r) has Rscript || { echo "SKIPPED r: Rscript not found"; return 3; };;
     stata) stata_bin || { echo "SKIPPED stata: Stata not found"; return 3; };;
   esac

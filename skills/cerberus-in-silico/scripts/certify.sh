@@ -42,7 +42,7 @@ usage() { sed -n 2,11p "$0"; exit 2; }
 SPEC=""; DATA=""; OUT=""; MAXR=""; MODE=""
 while getopts "m:s:d:o:r:" o; do case $o in m) MODE=$OPTARG;; s) SPEC=$(abspath "$OPTARG");; d) DATA=$(abspath "$OPTARG");; o) OUT=$OPTARG;; r) MAXR=$OPTARG;; *) usage;; esac; done
 shift $((OPTIND-1)); [ $# -ge 1 ] || usage
-PY() { "$PYBIN" "$SK/scripts/cert.py" "$@"; }
+PY() { "$PYBIN" -X utf8 "$SK/scripts/cert.py" "$@"; }
 SK=$(winpath "$SK"); export CERBERUS_BOOKS=$(winpath "${CERBERUS_BOOKS:-$HOME/.claude/reference_books}")
 export PYTHONDONTWRITEBYTECODE=1   # no __pycache__ in the run folder: compiled files are not part of the code under review
 SRC=(); for f in "$@"; do [ -e "$f" ] || { echo "not found: $f"; exit 1; }; SRC+=("$(abspath "$f")"); done
@@ -108,10 +108,10 @@ login_stop() { # stop with the one action for the user instead of a useless retr
     n=1; mv "$f" "$f.not_started"; done
   [ -n "$n" ] || return 0
   if [ -n "$net" ]; then say "TELL THE USER: the internet connection or the agent's service was not reachable. Nothing is wrong with the code. Check the connection and run the same command again; finished stages are kept."; exit 9; fi
-  say "TELL THE USER: open a terminal, start the agent's command-line program (claude, codex or gemini), log in, and then run the same command again. Finished stages are kept."
+  say "TELL THE USER: open $TERMINAL, start the agent's command-line program (claude, codex or gemini), log in, and then run the same command again. Finished stages are kept."
   exit 8; }
 for f in $LG/*.json $LG/*.err $LG/*.log; do [ -s "$f" ] && [ "$(basename "$f")" != driver.log ] && [ -n "$(auth_msg "$f")" ] && mv "$f" "$f.not_started"; done   # logs of an earlier attempt that could not start
-HEAD="Run folder (your working directory): $OUT . Skill folder: $SK . Reference library CERBERUS_BOOKS = $CERBERUS_BOOKS . Python for the pipeline's scripts (booklib.py): $PYBIN ."
+HEAD="Run folder (your working directory): $OUT . Skill folder: $SK . Reference library CERBERUS_BOOKS = $CERBERUS_BOOKS . Python for the pipeline's scripts (booklib.py): $PYBIN .$([ $WIN = 1 ] && echo " This computer runs Windows and your shell is Git Bash: whenever you pass a path to a program, write it in the form C:/Users/... (as the paths above), never in the form /c/Users/... .")"
 pk() { PY packet "$OUT" "$@" >> $LG/driver.log 2>&1 || { say "could not build the packet for $*"; exit 1; }; }   # one file per role: instructions + material
 review() { # name, output file, kind, run function, prompt : run; if the output is missing or incomplete, one more session told exactly what is missing
   local i miss=""
@@ -169,7 +169,7 @@ if [ $LITE = 0 ] && [ "${CERT_SKIP_METHOD:-0}" != 1 ] && [ ! -e $RV/methods_done
     pk methods
     review S $RV/findings_S.md methods run_S "$HEAD Read $RV/packet_methods.md in full (it holds your instructions and all the material) and do what it says." || true
     if decided $RV/findings_S.md methods; then   # every quoted principle must be on the page it cites; one more session to repair
-      for i in 0 1; do "$PYBIN" "$SK/scripts/booklib.py" verify $RV/findings_S.md > $RV/citations_S.txt 2>&1 && break
+      for i in 0 1; do "$PYBIN" -X utf8 "$SK/scripts/booklib.py" verify $RV/findings_S.md > $RV/citations_S.txt 2>&1 && break
         [ $i = 0 ] && grep -q '^FAIL' $RV/citations_S.txt && run_S S_cite "$HEAD You are reviewer S of this run. The citation check failed (see $RV/citations_S.txt): for each failed citation copy the quote exactly from the section file and cite the page of the <!-- p.N --> marker above it (correct the card too), or mark the finding 'void' in $RV/findings_S.md. Keep the last line of findings_S.md as the verdict. Do nothing else."
       done; say "  $(tail -1 $RV/citations_S.txt)"
     else say "  stage 2b did not deliver a valid report: these methods are listed as not verified"; [ -e $RV/findings_S.md ] && mv $RV/findings_S.md $RV/findings_S.invalid.md; fi

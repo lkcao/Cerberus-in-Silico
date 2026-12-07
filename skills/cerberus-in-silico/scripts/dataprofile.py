@@ -61,7 +61,7 @@ def main(dirs):
     for d in dict.fromkeys(dirs):
         for a, dn, fs in os.walk(d):
             dn[:] = [x for x in dn if not x.startswith('.') and x not in ('review', 'work', 'original', 'certified')]
-            files += [(os.path.join(a, x), os.path.relpath(os.path.join(a, x), d)) for x in sorted(fs) if os.path.splitext(x)[1].lower() in EXT]
+            files += [(os.path.join(a, x), os.path.relpath(os.path.join(a, x), d).replace(os.sep, '/')) for x in sorted(fs) if os.path.splitext(x)[1].lower() in EXT]
     seen = set(); files = [f for f in files if not (f[1] in seen or seen.add(f[1]))]
     if not files: print('No tabular data file found next to the code or in the data folder.'); return
     out = ['# Input data profile (made by a script before any review; facts about the files, not judgements)\n']; allkeys = {}

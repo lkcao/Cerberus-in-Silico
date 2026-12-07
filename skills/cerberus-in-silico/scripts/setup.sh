@@ -21,10 +21,31 @@
 # the repository; every other book is downloaded by the user's machine from the publisher's or author's own page.
 SK=$(cd "$(dirname "$0")/.." && pwd); . "$SK/scripts/agents.sh"
 SK=$(winpath "$SK"); export CERBERUS_BOOKS=$(winpath "${CERBERUS_BOOKS:-$HOME/.claude/reference_books}"); L=$CERBERUS_BOOKS
-BL() { "$PYBIN" "$SK/scripts/booklib.py" "$@"; }
+BL() { "$PYBIN" -X utf8 "$SK/scripts/booklib.py" "$@"; }
 save() { mkdir -p "$(dirname "$SETF")"; touch "$SETF"; grep -v "^$1=" "$SETF" > "$SETF.tmp" || true; echo "$1=$2" >> "$SETF.tmp"; mv "$SETF.tmp" "$SETF"; }
 get() { sed -n "s/^$1=//p" "$SETF" 2>/dev/null | tail -1; }
 ok() { "$PYBIN" -c "import $1" 2>/dev/null; }
+# The system this computer runs decides the track of the setup: what is checked, and what the user is told.
+system_track() {
+  case $SYSTEM in
+    macos)   echo "== System: macOS. Track: standard. Nothing further to check.";;
+    linux)   echo "== System: Linux. Track: standard."
+             echo "  The pipeline is written for Linux as for macOS, but the authors' runs with real models were made on macOS.";;
+    wsl)     echo "== System: Linux inside Windows (WSL). Track: standard, with one limit."
+             echo "  Programs installed on the Windows side (Stata, SPSS, R for Windows) cannot be started from here. Code in a"
+             echo "  language that is not installed inside WSL is reviewed by reading and is not run. TELL THE USER this only if"
+             echo "  their code is in such a language.";;
+    windows) echo "== System: Windows, in Git Bash. Track: Windows (experimental: not yet run on Windows by the authors)."
+             echo "  Shell: Git Bash $(bash --version | head -1 | sed 's/.*version //; s/ .*//') at $(winpath "$BASH")"
+             if p=$(base_python); then echo "  Python: $p"
+             else echo "  Python: NOT FOUND. TELL THE USER: install Python 3.9 or newer from python.org, tick \"Add python.exe to PATH\" in the installer, restart Claude Code, and say \"set up cerberus\" again. Stop here until that is done."; fi
+             echo "  Run every script with the Bash tool (Git Bash), never with PowerShell."
+             echo "  AFTER the three steps below and before  setup.sh done , run:  bash $SK/scripts/selftest.sh check"
+             echo "  (about a minute, no AI used). CHECK PASSED: go on. CHECK FAILED: show the user the lines it prints, say that"
+             echo "  Windows support is experimental, and ask them to report it at https://github.com/lkcao/Cerberus-in-Silico/issues";;
+    *)       echo "== System: $(uname -s). Track: none. This system is not supported (macOS, Linux, and Windows with Git Bash are)."
+             echo "  TELL THE USER that, and stop."; exit 1;;
+  esac; }
 case "${1:-status}" in
   guide)
     cat <<TXT
@@ -73,7 +94,8 @@ TXT
       bash "$0" deps || echo "The environment could not be built automatically; see the Environment section below."
       _CERB_DEPS_TRIED=1 exec bash "$0" status
     fi
-    echo "== Step 1 of 3. Reviewers"
+    system_track
+    echo; echo "== Step 1 of 3. Reviewers"
     bash "$SK/scripts/agents.sh" detect
     echo "  WHY TWO FAMILIES. The code is audited by two reviewers that do not see each other's work. Reviewers from two"
     echo "  different model families (for example Claude Code and Codex) share fewer blind spots than two models of one"
@@ -128,7 +150,7 @@ for l in sys.argv[2:]:
 print(' '.join(out))
 PY
     ) || exit 2
-    BL fetch $ids;;
+    BL fetch ${ids%$'\r'};;        # Python on Windows ends a printed line with a carriage return
   add) shift; mkdir -p "$L/inbox/added"
     if [ $# -gt 0 ]; then BL add "$@"
     else n=0   # no file named: take everything the user dropped into the inbox folder

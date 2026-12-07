@@ -14,8 +14,6 @@ mkdir -p "$SKD"
 if [ -L "$t" ]; then rm "$t"; elif [ -d "$t" ]; then mv "$t" "$t.bak.$(date +%Y%m%d%H%M%S)"; echo "existing $t moved to a .bak folder"; fi
 if [ "$MODE" = --link ]; then ln -s "$HERE/skills/cerberus-in-silico" "$t"; else cp -R "$HERE/skills/cerberus-in-silico" "$t"; fi
 chmod +x "$t"/scripts/*.sh; echo "skill: $t"
-old=$SKD/cerberus-lite   # superseded: lite is a mode of this skill
-if [ -L "$old" ]; then rm "$old"; elif [ -d "$old" ]; then mv "$old" "$old.bak.$(date +%Y%m%d%H%M%S)"; echo "the superseded skill cerberus-lite was moved to a .bak folder"; fi
 
 mkdir -p "$LIB/pdf" "$LIB/md" "$LIB/cards" "$LIB/index" "$LIB/inbox"
 for f in "$HERE"/reference_books/cards/*.md; do [ -e "$LIB/cards/$(basename "$f")" ] || cp "$f" "$LIB/cards/"; done
@@ -33,3 +31,8 @@ Installed. Next:
      It prepares what the skill needs and asks three short questions.
   2. Put your code, your data and, if you have it, your paper in one folder, and say:  run cerberus on <that folder>
 EOF2
+. "$t/scripts/platform.sh"
+case $SYSTEM in
+  windows) echo; echo "This computer runs Windows. Support for Windows is experimental: setup will run a one-minute check of the installation.";;
+  other)   echo; echo "Note: $(uname -s) is not a supported system (macOS, Linux, and Windows with Git Bash are).";;
+esac

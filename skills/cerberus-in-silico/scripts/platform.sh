@@ -1,7 +1,14 @@
 #!/bin/bash
 # What differs between operating systems, in one place. Sourced by the other scripts.
 # On Windows the scripts run in Git Bash, the shell that Claude Code itself uses there (it comes with Git for Windows).
-case "$(uname -s 2>/dev/null)" in MINGW*|MSYS*|CYGWIN*) WIN=1;; *) WIN=0;; esac
+# SYSTEM: macos | linux | wsl (Linux inside Windows) | windows (Git Bash) | other. WIN=1 only for windows.
+case "$(uname -s 2>/dev/null)" in
+  Darwin) SYSTEM=macos;; MINGW*|MSYS*|CYGWIN*) SYSTEM=windows;;
+  Linux) if grep -qi microsoft /proc/version 2>/dev/null; then SYSTEM=wsl; else SYSTEM=linux; fi;;
+  *) SYSTEM=other;; esac
+[ $SYSTEM = windows ] && WIN=1 || WIN=0
+# where the user types a command when one must be typed by hand (a login)
+case $SYSTEM in macos) TERMINAL="the Terminal app";; windows) TERMINAL="Git Bash (Start menu: Git Bash)";; *) TERMINAL="a terminal";; esac
 
 # winpath <path>: on Windows the form C:/Users/..., which bash, Python and the agents' own programs all accept
 # (the Git Bash form /c/Users/... is understood by bash alone). Elsewhere the path is returned as it is.

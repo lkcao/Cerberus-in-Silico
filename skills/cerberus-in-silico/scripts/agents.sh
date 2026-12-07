@@ -113,10 +113,10 @@ if [ "${BASH_SOURCE[0]}" = "$0" ]; then
       elif [ $n = 1 ]; then echo "  Only one family is usable ($av). ASK which two DIFFERENT models of it should fill the two reviewer seats, and say that two models of one family are less independent than two families (the certificate will say so). Suggestions: claude -> opus + sonnet; codex or gemini -> the user names two models they have access to. Then: agents.sh set single $av <MODEL_1> <MODEL_2>   (MODEL_1 also reads and fixes; put the stronger one first)"
       else echo "  No agent is usable."
         if _have "$CL"; then echo "  Claude Code is installed, but its command-line program is not logged in (the login of the desktop app does not carry over to it)."
-          echo "  TELL THE USER, in these words: open the Terminal app, type  claude auth login  and press Return, approve in the browser that opens, then say \"set up cerberus\" again."
+          echo "  TELL THE USER, in these words: open $TERMINAL, type  claude auth login  and press Return, approve in the browser that opens, then say \"set up cerberus\" again."
         else echo "  TELL THE USER: install Claude Code (https://claude.com/claude-code), log in, and say \"set up cerberus\" again."; fi; fi
       for v in codex gemini; do case $v in codex) b=$CX;; *) b=$GM;; esac
-        _have $b && ! _ok $v && echo "  Note: $v is installed but not logged in. To use it as a second family the user starts  $v  once in a terminal and signs in."; done;;
+        _have $b && ! _ok $v && echo "  Note: $v is installed but not logged in. To use it as a second family the user starts  $v  once in $TERMINAL and signs in."; done;;
     set)
       shift; mode=${1:-}; shift || true
       case "$mode" in
