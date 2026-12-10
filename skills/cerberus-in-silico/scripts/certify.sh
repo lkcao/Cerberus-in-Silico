@@ -15,6 +15,8 @@
 #   1 methods     no session: a script recognises the methods in the code and collects their principle cards -> METHOD_BRIEF.md
 #   2 audit       seat X ∥ seat C, separate, no discussion, evidence required; C holds the cards and is the method reviewer
 #                 then a script applies the materiality threshold                                   -> findings_X.md, findings_C.md
+#   2m method fit (both modes, advisory) one session judges, alongside the audit, whether the method suits the data and the
+#                 research question; no bearing on certification                                -> DATA_SHAPE.md, METHOD_FIT.md
 #   2b (full)     only if C names a method that has no card: seat S reads the books for it, writes the card, checks the code -> findings_S.md
 #   2c checks     no tokens   the reviewers' check scripts are run on the original; findings are grouped -> FINDINGS_MERGED.md
 #     (no finding and every reviewer PASS -> certified unchanged, stages 3-4 skipped)
@@ -23,12 +25,12 @@
 #   4 certify     full: new X ∥ new C sessions, both must PASS; lite: ONE new session whose model differs from the fixer's
 #                                                                                                  -> cert_r<k>_<X|C>.md
 #     (otherwise back to 3 with the certifiers' findings, up to MAX_ROUNDS)
-#   5 finish      no tokens   certified/, CHANGES.diff, CERTIFICATE.md, REPORT.docx
+#   5 finish      no tokens   certified/, CHANGES.diff, CERTIFICATE.md, REPORT.docx, METHOD_FIT.docx
 #
 # Agents: when Codex and Claude are both usable, Codex leads (reviewer C, who is also the method reviewer; seat S; the fixer) and Claude is reviewer X; on a machine with Claude Code only, two different
 #   Claude models (see agents.sh). Other arrangements: `agents.sh detect`, ASK THE USER, `agents.sh set ...` (saved once per machine).
 # env: CODEX_BIN, CLAUDE_BIN, GEMINI_BIN; CERBERUS_AGENTS (seat file, default ~/.claude/cerberus_agents.env);
-#      CERBERUS_BOOKS (default ~/.claude/reference_books); CERT_SKIP_METHOD=1 gives the auditors no principle cards and skips stage 2b;
+#      CERBERUS_BOOKS (default ~/.claude/reference_books); CERT_SKIP_METHOD=1 gives the auditors no principle cards and skips stages 2b and 2m; CERT_SKIP_FIT=1 skips stage 2m alone;
 #      CERT_NO_RUN=1 (driver runs nothing), CERT_ENTRY (entry file when there are several), CERT_RUN_TIMEOUT (s, default 900),
 #      CERT_COPY_LIMIT_GB (default 2: the driver runs code only against a private copy of the data);
 #      CERBERUS_PY (Python for the pipeline's own scripts; default the setup environment, else python3), CERT_PYTHON (Python that runs the code under review).
@@ -43,6 +45,7 @@ SPEC=""; DATA=""; OUT=""; MAXR=""; MODE=""
 while getopts "m:s:d:o:r:" o; do case $o in m) MODE=$OPTARG;; s) SPEC=$(abspath "$OPTARG");; d) DATA=$(abspath "$OPTARG");; o) OUT=$OPTARG;; r) MAXR=$OPTARG;; *) usage;; esac; done
 shift $((OPTIND-1)); [ $# -ge 1 ] || usage
 PY() { "$PYBIN" -X utf8 "$SK/scripts/cert.py" "$@"; }
+MF() { "$PYBIN" -X utf8 "$SK/scripts/methodfit.py" "$@"; }   # method fit (advisory): data shape, packet, check, one-page document
 SK=$(winpath "$SK"); export CERBERUS_BOOKS=$(winpath "${CERBERUS_BOOKS:-$HOME/.claude/reference_books}")
 export PYTHONDONTWRITEBYTECODE=1   # no __pycache__ in the run folder: compiled files are not part of the code under review
 SRC=(); for f in "$@"; do [ -e "$f" ] || { echo "not found: $f"; exit 1; }; SRC+=("$(abspath "$f")"); done
@@ -68,7 +71,7 @@ MAXR=${MAXR:-$([ $LITE = 1 ] && echo 2 || echo 3)}
 [[ "$MAXR" =~ ^[1-9]$ ]] || { echo "-r must be a number from 1 to 9"; exit 2; }
 
 say() { echo "$(date '+%H:%M:%S') $*" | tee -a $LG/driver.log; }
-finish() { say "Step 4 of 4 · Finish: writing the corrected code, the report and the certificate"; PY finish "$OUT" "$1" | tee -a $LG/driver.log; head -1 CERTIFICATE.md | grep -q '^# Certificate — CERTIFIED' && exit 0; exit "${2:-3}"; }
+finish() { say "Step 4 of 4 · Finish: writing the corrected code, the report and the certificate"; PY finish "$OUT" "$1" | tee -a $LG/driver.log; wait; [ "${FIT:-0}" = 1 ] && MF docx "$OUT" 2>&1 | tee -a $LG/driver.log; head -1 CERTIFICATE.md | grep -q '^# Certificate — CERTIFIED' && exit 0; exit "${2:-3}"; }
 "$PYBIN" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' 2>/dev/null || { echo "Python 3.9+ is needed ($PYBIN): run  bash $SK/scripts/setup.sh deps"; exit 1; }
 
 # seats: which agent (vendor and model) does which job; see agents.sh
@@ -135,6 +138,23 @@ fi
 
 # ---- 1 methods: a script recognises the methods the code uses and collects their principle cards (no tokens, both modes)
 if [ ! -s $RV/METHOD_BRIEF.md ]; then say "  matching the methods in the code to the reference cards"; PY cardmatch "$OUT" | tee -a $LG/driver.log; fi
+
+# ---- 2m method fit (advisory, both modes): one session (seat C's model) judges whether the method suits the data structure,
+#      the assumptions on the principle cards and the research question (the choice of method, not its implementation); it runs
+#      alongside the two auditors and ends with them (the audit's wait covers it). It changes no code, does not affect
+#      certification, and its failure does not stop the run. With neither data nor a paper there is no basis: no session runs and
+#      METHOD_FIT.docx says that the method fit was not assessed. -> review/DATA_SHAPE.md, review/METHOD_FIT.md, METHOD_FIT.docx.
+[ "${CERT_SKIP_FIT:-0}" = 1 ] || [ "${CERT_SKIP_METHOD:-0}" = 1 ] && FIT=0 || FIT=1
+[ $FIT = 1 ] && { [ -s $RV/DATA_SHAPE.md ] || MF shape "$OUT" >> $LG/driver.log 2>&1; }
+if [ $FIT = 1 ] && ! MF check "$OUT" > /dev/null 2>&1; then
+  if ! MF basis "$OUT" > /dev/null; then say "  method fit: not assessed (neither input data nor a paper was submitted)"
+  else
+    MF packet "$OUT" >> $LG/driver.log 2>&1
+    say "  method fit: one further reviewer ($LC) judges whether the method suits the data and the research question (alongside the audit)"
+    FITP="$HEAD Read $RV/packet_methodfit.md in full (it holds your instructions and all the material) and do what it says. You are reviewer M. Write $RV/METHOD_FIT.md; scratch in $RV/fit/."
+    ( run_C M "$FITP"; MF check "$OUT" > $RV/fit/check.txt 2>&1 || run_C M_retry "$FITP Your previous session left the output incomplete ($(cat $RV/fit/check.txt)). Continue from the file already written, supply what is missing, and finish." ) &
+  fi
+fi
 
 # ---- 2 independent audit: two seats in parallel, each in a private folder with a random name that the other is not told,
 #      so that neither can come across the other's work in progress. Outputs are collected when both have finished.

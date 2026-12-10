@@ -12,12 +12,14 @@ Practical knowledge about running, debugging and changing the pipeline: points t
   INTAKE.md  SPEC.md   what was submitted, how to run it here, which data files it names
   CERTIFICATE.md       the record: status, verdicts, mechanical checks, unverified items, author decisions, cost
   REPORT.docx          substantive changes for a human reader
+  METHOD_FIT.docx      one page: how well the method suits the data and the research question (advisory)
   CHANGES.diff         original -> certified, line by line
   .lock.d/             held while a driver is running in this folder (holds its process id)
   review/
     intake.json  SEATS.txt  MODE.txt       facts fixed at intake; which agent sat where; the mode
     BASELINE.md  DATA_PROFILE.md           original run twice, outputs compared; facts about the input data files
     METHOD_BRIEF.md  cards_matched.json    principle cards matched to the code by cert.py cardmatch
+    DATA_SHAPE.md  METHOD_FIT.md  fit/     distributions of the input columns; the method-fit assessment; its scratch folder
     findings_X.md  findings_C.md           audit findings (after the threshold script); findings_S.md only when stage 2b ran
     scratch_X/  scratch_C/                 each auditor's private folder (random name while the audit runs), moved here afterwards
     checks/  checks_r<k>.json  CHECKS_r<k>.md        reviewers' check scripts and their reruns (r0 = on the original)

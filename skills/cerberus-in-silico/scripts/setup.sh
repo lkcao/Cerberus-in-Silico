@@ -75,6 +75,8 @@ WHAT COMES BACK   (in <folder>_certified/; nothing in <folder> is modified)
     certified/       the corrected code: same language, same file names, same inputs and outputs. Every changed
                      place carries a comment that begins with FIX and says what was wrong and what the line does now.
     REPORT.docx      the short audit report: one bullet per change, with the file, the reason and the change.
+    METHOD_FIT.docx  one page: a score from 0 to 10 for how well the method suits the data and the research
+                     question; when it is clearly unsuitable, the violated assumptions and the alternatives.
     CERTIFICATE.md   who checked what, the verdicts, what was executed, what was not verified, what was set aside
                      as below the materiality threshold, and the decisions left to the author.
     CHANGES.diff     the line-by-line difference between the submitted and the corrected code.

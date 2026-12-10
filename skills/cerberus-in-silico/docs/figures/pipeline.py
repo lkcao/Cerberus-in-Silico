@@ -97,8 +97,8 @@ cylinder(14, 204, 98, 50)
 text(63, 226, "Reference library", 7.8, "bold"); text(63, 237, "principle cards · books", 6.9, color=SUB)
 path([(63, 204), (63, 178)], color=LIB_E); text(67, 191, "cards", 6.6, color=SUB, ha="left")
 
-# ================= 2  Audit (stages 2, 2b, 2c) =================
-panel(142, 248, 2, "Audit", "2 model sessions + script")
+# ================= 2  Audit (stages 2, 2b, 2c, 2m) =================
+panel(142, 248, 2, "Audit", "3 model sessions + script")
 # packets: X gets the list of matched cards, C the full cards (cert.py packet)
 path([(112, 159), (136, 159), (136, 66), (150, 66)])
 path([(136, 138), (150, 138)])
@@ -117,7 +117,9 @@ node(150, 198, 100, 58, "Seat S", ["if a method has no card:", "reads ≤3 book 
 path([(200, 164), (200, 198)], dashed=True); text(204, 181, "method without card", 6.5, color=SUB, ha="left")
 path([(112, 240), (150, 240)], color=LIB_E, dashed=True); text(131, 246, "books", 6.5, color=SUB)
 path([(150, 218), (112, 218)], color=LIB_E, dashed=True); text(131, 212, "card", 6.5, color=SUB)
-path([(250, 227), (329, 227), (329, 198)], dashed=True); text(290, 221, "findings_S", 6.5, color=SUB)
+path([(250, 210), (329, 210), (329, 198)], dashed=True); text(290, 204, "findings_S", 6.5, color=SUB)
+# method fit (stage 2m, both modes): alongside the audit, advisory; its one-page document is written at the finish
+node(262, 220, 92, 36, "Method fit (M)", ["data · paper · cards", "→ METHOD_FIT.docx"], "model")
 
 # ================= 3  Fix and verify (stages 3, 3b, 4) =================
 panel(406, 212, 3, "Fix and verify", "model sessions + script")
@@ -143,9 +145,10 @@ panel(626, 88, 4, "Finish", "script")
 path([(586, 217), (626, 217)]); text(606, 223, "all PASS", 6.5, color=SUB)
 node(634, 40, 72, 44, "certified/", ["corrected code", "CHANGES.diff"], "out")
 node(634, 96, 72, 62, "CERTIFICATE", ["verdicts · not verified", "below threshold", "author decisions"], "out")
-node(634, 170, 72, 30, "REPORT.docx", [], "out")
-text(670, 228, "else NOT CERTIFIED:", 6.5, color=SUB, style="italic")
-text(670, 238, "open items go", 6.5, color=SUB, style="italic"); text(670, 248, "to the author", 6.5, color=SUB, style="italic")
+node(634, 168, 72, 24, "REPORT.docx", [], "out")
+box(634, 200, 72, 24, OUT_F, OUT_E); text(670, 212, "METHOD_FIT.docx", 7.0, "bold")
+text(670, 234, "else NOT CERTIFIED:", 6.5, color=SUB, style="italic")
+text(670, 244, "open items go", 6.5, color=SUB, style="italic"); text(670, 254, "to the author", 6.5, color=SUB, style="italic")
 # early exit: no finding and every auditor PASS -> the original is certified unchanged
 path([(366, 198), (366, 272), (670, 272), (670, 264)])
 text(518, 278.5, "no finding, all PASS → original certified unchanged", 6.6, color=SUB)

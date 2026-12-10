@@ -1,5 +1,5 @@
 # Stand-in for an AI agent, used by "selftest.sh check". It calls no model and uses no subscription: it reads the prompt
-# of each session and writes a fixed, minimal answer (one finding, one correction, one PASS), so that every step of the
+# of each session and writes a fixed, minimal answer (one finding, one correction, one PASS, one method-fit score), so that every step of the
 # pipeline can be exercised on a computer in about a minute. It says nothing about what real reviewers find.
 import sys, os, re, json
 a = sys.argv[1:]
@@ -28,5 +28,8 @@ elif 'packet_fixer_r' in p:
 elif 'You are certifier' in p:
     w, k = re.search(r'You are certifier ([XC])', p).group(1), re.search(r'certification round (\d+)', p).group(1)
     open(f'{rv}/cert_r{k}_{w}.md', 'w').write(f'# Certifier {w}\n\n| row | verdict |\n|---|---|\n| X1, C1 | closed |\n\nCoverage: all\nExecuted: yes\nUnverified: none\n\nVerdict: PASS\n')
+elif 'You are reviewer M' in p:
+    open(rv + '/METHOD_FIT.md', 'w').write('# Method fit\nAnalysis: logistic regression of recovered (analysis.py:42-48)\nQuestion: which biomarkers predict recovery (source: SPEC)\nData examined: yes\nScore: 8\n'
+        'Assessment: ' + 'The outcome is binary and balanced, and logistic regression is a standard model for a binary outcome in a sample of this size. ' * 2 + '\n\nUnverified: none\n')
 else: sys.exit(1)
 print(json.dumps(dict(result='ok', usage=dict(input_tokens=1, output_tokens=1), total_cost_usd=0)))

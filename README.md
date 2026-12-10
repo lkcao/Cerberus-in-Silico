@@ -173,6 +173,14 @@ install.sh
 - The script that matches the methods in the code to reference cards covers Python, R and Stata. For SPSS and SAS the reviewer selects the cards itself.
 - Support for Gemini CLI follows its documented command line and has not been run by the authors.
 
+## Update notes
+
+New entries are added at the top.
+
+- **10 December 2026.**
+  - **Method-fit assessment.** Each run now also produces `METHOD_FIT.docx`, a one-page judgement of how well the statistical method suits the structure of the data and the research question. One further model session, running alongside the audit, compares the distribution of the data (for example, the share of zeros and the variance relative to the mean of a count outcome), the assumptions stated on the method's principle card and the research question in the paper, and gives a score from 0 to 10. When the method is suitable, the document gives the score and one paragraph. When it is clearly unsuitable (a score of 5 or less), the document also lists the violated model assumptions and the recommended alternative methods and models, such as a negative binomial model for an overdispersed count outcome with many zeros. The assessment concerns the choice of method only: errors in the implementation are corrected by the audit, as before, and do not affect the score. The input data and the paper are each a basis for the assessment; when only code is submitted, without either, the document states that the method fit could not be assessed and gives no score. The assessment is advisory: it changes no code and does not affect certification. It adds one model session to each run and can be switched off with `CERT_SKIP_FIT=1`. The overview figure shows the new step.
+  - **Plain Word reports.** `REPORT.docx` and `METHOD_FIT.docx` are now set in Times New Roman, 12 pt, black, with 1.5 line spacing and no other formatting.
+
 ## Licence
 
 Copyright © 2026 Likun Cao. The original material in this repository (the skill, its scripts and prompts, the documentation, the principle cards, the self-test examples and the notes under `design_literature/`) is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/); the full text is in [`LICENSE`](LICENSE). You may install it, run it on your own work, and share unmodified copies with attribution, for non-commercial purposes. You may adapt it for your own use; adapted versions may not be distributed. The licence does not cover third-party material, which is described in the next section.

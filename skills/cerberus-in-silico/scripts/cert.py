@@ -815,33 +815,31 @@ def report_docx(out, status, changed, ex, lab, two):
     from docx.shared import Pt, Cm, RGBColor
     from docx.oxml.ns import qn
     ch, sub, minor, dec, unread = changes(out)
-    INK, GOLD, GREY = (14, 17, 24), (110, 85, 32), (58, 56, 51)
-    d = Document(); st = d.styles['Normal']; st.font.name = 'Times New Roman'; st.font.size = Pt(12)
+    # plain document: Times New Roman 12 pt, black, line spacing 1.5; bold only for the title and the section headings
+    d = Document(); st = d.styles['Normal']; st.font.name = 'Times New Roman'; st.font.size = Pt(12); st.font.color.rgb = RGBColor(0, 0, 0)
     st.element.rPr.rFonts.set(qn('w:eastAsia'), 'Times New Roman'); st.paragraph_format.line_spacing = 1.5
     for s_ in d.sections: s_.left_margin = s_.right_margin = Cm(2.5); s_.top_margin = s_.bottom_margin = Cm(2.2)
-    def run(p, text, bold=False, italic=False, size=None, color=None, head=False):
-        r = p.add_run(text); r.bold = bold; r.italic = italic
-        if size: r.font.size = Pt(size)
-        if color: r.font.color.rgb = RGBColor(*color)
-        if head: r.font.name = 'Aptos'; r._element.rPr.rFonts.set(qn('w:eastAsia'), 'Aptos')
+    def run(p, text, bold=False):
+        r = p.add_run(text); r.bold = bold
+        r.font.name = 'Times New Roman'; r.font.size = Pt(12); r.font.color.rgb = RGBColor(0, 0, 0)
         return r
     def para(text='', after=6, **kw):
         p = d.add_paragraph(); run(p, text, **kw); p.paragraph_format.space_after = Pt(after); return p
-    def head(text): para(text, after=4, bold=True, size=14, color=GOLD, head=True)
+    def head(text): para(text, after=4, bold=True)
     def bullet(c, parts):
         p = d.add_paragraph(style='List Bullet'); p.paragraph_format.space_after = Pt(6)
         ln = str(c.get('lines') or ''); where = str(c.get('file') or '?') + (f', line{"s" if re.search(r"[-,–]", ln) else ""} {ln}' if ln else '')
-        run(p, where + '. ', bold=True)
+        run(p, where + '. ')
         for label, key in parts:
-            if c.get(key): run(p, label + ' ', bold=True, color=GREY); run(p, str(c[key]).strip().rstrip('.') + '. ')
+            if c.get(key): run(p, label + ' '); run(p, str(c[key]).strip().rstrip('.') + '. ')
     files = ', '.join(files_under(os.path.join(out, 'certified')))
     ok = status.startswith('CERTIFIED'); LITE = is_lite(out)
-    para('Audit report', after=0, bold=True, size=20, color=INK, head=True)
-    para(files, after=10, size=10.5, color=GREY)
-    if unread or (changed and not ch): para(f'The list of changes could not be read ({changed} lines of code were changed). See CHANGES.diff and CERTIFICATE.md; this report is incomplete.', bold=True, color=GOLD)
+    para('Audit report', after=0, bold=True)
+    para(files, after=10)
+    if unread or (changed and not ch): para(f'The list of changes could not be read ({changed} lines of code were changed). See CHANGES.diff and CERTIFICATE.md; this report is incomplete.')
     n = len(sub) + len(minor)
     para(('Result: certified. ' if ok else 'Result: NOT certified. ') + (f'{n} change{"s" if n != 1 else ""} to the code' if n else 'No change to the code was needed')
-         + (f', {len(sub)} of which can alter a result' if n and len(sub) != n else '') + (f'; {len(dec)} point{"s" if len(dec) != 1 else ""} left for you to decide.' if dec else '.'), bold=True, color=INK)
+         + (f', {len(sub)} of which can alter a result' if n and len(sub) != n else '') + (f'; {len(dec)} point{"s" if len(dec) != 1 else ""} left for you to decide.' if dec else '.'))
     pair = f'{lab["X"]} and {lab["C"]}' + ('' if two else ' (two models of one vendor)')
     ran = sorted({v for v in ex.values()})
     para('Your files were not modified. The corrected code is in certified/, and every changed place in it carries a comment that begins with FIX. '
@@ -859,7 +857,7 @@ def report_docx(out, status, changed, ex, lab, two):
         head('For you to decide (not changed in the code)')
         for c in dec: bullet(c, (('Issue:', 'problem'), ('Options:', 'options')))
     para('Line-by-line differences: CHANGES.diff. Who checked what, what was not verified and what was set aside as below the materiality threshold: CERTIFICATE.md. '
-         'A certificate records what was checked and by whom; it is not a proof that no error remains.', size=10, color=GREY, italic=True)
+         'A certificate records what was checked and by whom; it is not a proof that no error remains.')
     d.save(os.path.join(out, 'REPORT.docx'))
 
 def finish(out, status):

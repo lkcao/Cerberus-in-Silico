@@ -11,13 +11,14 @@ This folder is the Claude Code skill. `install.sh` in the repository root copies
 | `scripts/certify.sh` | The driver. Runs every stage in order and resumes an interrupted run. |
 | `scripts/cert.py` | Every step that needs no model: intake, running the code, comparing outputs, matching methods to cards, the materiality threshold, rerunning check scripts, building each session's packet, the certificate and the report. |
 | `scripts/dataprofile.py` | The profile of the input data: repeated identifiers, missing-value codes, merge keys. |
+| `scripts/methodfit.py` | The method-fit assessment: the distribution of every input column, the packet for the method-fit session, the check of its output, and the one-page `METHOD_FIT.docx`. |
 | `scripts/agents.sh` | Which agent and model fills which seat; detection of installed agents; the Codex sandbox setting. |
 | `scripts/booklib.py` | The reference library: splitting works into sections, search, verification of quotations, the catalog, adding documents. |
 | `scripts/catalog.json` | The 64 catalog entries: source page, licence, field, and whether the work ships with the repository. |
 | `scripts/method_signatures.json` | How each method is recognised in code (function names, commands, patterns). |
 | `scripts/build_cards.sh` | Writes principle cards ahead of time for the methods in the route table. |
 | `scripts/selftest.sh`, `selftest/` | One study in Python, R and Stata with five planted defects each, a sound version for counting false alarms, and labelled cases for the card-matching test. |
-| `prompts/` | The instructions for each model session (auditor, method reader, fixer, certifier), the rules common to all, the sixteen checks, and the card-writing instructions. |
+| `prompts/` | The instructions for each model session (auditor, method reader, method-fit reviewer, fixer, certifier), the rules common to all, the sixteen checks, and the card-writing instructions. |
 | `docs/DESIGN.md` | The design principles, the evidence for each, the basis of the materiality threshold, and the reference list. |
 | `docs/CONSENSUS.md` | The 20 conclusions from 144 papers that the design follows, each with its supporting studies and the evidence against. |
 | `docs/LITE.md` | What lite mode omits and when to use full mode instead. |
@@ -27,7 +28,7 @@ This folder is the Claude Code skill. `install.sh` in the repository root copies
 
 ## Output of a run
 
-`certified/` the corrected code, with a `FIX` comment at every change · `REPORT.docx` the short audit report · `CERTIFICATE.md` the record of the review · `CHANGES.diff` · `original/` a read-only copy of the submitted code · `review/` the working record.
+`certified/` the corrected code, with a `FIX` comment at every change · `REPORT.docx` the short audit report · `METHOD_FIT.docx` the one-page method-fit assessment · `CERTIFICATE.md` the record of the review · `CHANGES.diff` · `original/` a read-only copy of the submitted code · `review/` the working record.
 
 ## Limits
 
