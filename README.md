@@ -54,6 +54,7 @@ A run usually takes 10 to 40 minutes, and you are told when each of its four ste
 |---|---|
 | `certified/` | The corrected code: same language, file names, inputs and outputs. Only faulty lines are changed, and each changed place carries a comment beginning with `FIX` that states what was wrong and what the line does now. |
 | `REPORT.docx` | The audit report, one or two pages. One bullet per change: the file and lines, the reason, the change, and its effect on the results. Decisions that belong to the author are listed separately and are not made for you. |
+| `METHOD_FIT.docx` | The method-fit assessment, one page: a score from 0 to 10 for how well the statistical method suits the structure of the data and the research question. When the method is clearly unsuitable (5 or less), it also lists the violated model assumptions and the recommended alternative methods. It judges the choice of method, not the code, and is advisory. Without data or a paper it states that the fit could not be assessed. |
 | `CERTIFICATE.md` | The record of the review: who checked what, the verdicts, what was executed, what could not be verified, and what was set aside as immaterial. |
 | `CHANGES.diff` | The line-by-line difference between the submitted and the corrected code. |
 | `original/`, `review/` | A read-only copy of the submitted code, and the working record (findings, check scripts, logs). |
@@ -89,8 +90,9 @@ A defect that changes an output without meeting any criterion is corrected once 
 | Audit | two independent reviewers; methods checked against the principle cards | the same |
 | Method without a card | one further session reads the relevant textbook sections, writes the card and checks the code against it | the method is listed on the certificate as *not verified* |
 | Certification | two new reviewers, both must pass; the first round re-reads all of the code | one new reviewer, of a different model from the fixer; reviews the changes |
+| Method fit | one session judges whether the method suits the data and the research question; advisory | the same |
 | Rounds of fix and certify | up to 3 | up to 2 |
-| Model sessions in a one-round run | 5, or 6 when a method has no card | 4 |
+| Model sessions in a one-round run | 6, or 7 when a method has no card | 5 |
 | Intended for | results to be published or acted on; uncommon methods | routine checks, drafts, many scripts |
 
 **Coverage.** The two modes run the same audit, so they are expected to find the same errors in the submitted code, apart from methods without a card. Lite gives up the second, independent verification of the corrections, and it does not review methods outside the card library.
